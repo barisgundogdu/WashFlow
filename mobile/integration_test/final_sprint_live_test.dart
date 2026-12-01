@@ -561,6 +561,16 @@ void main() {
       await click(t, 'Onayla');
       await click(t, 'Özet');
       await capture(t, 'finance-report');
+      final unpaid = find.text('300,00 TL');
+      await t.scrollUntilVisible(
+        unpaid,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.ensureVisible(unpaid);
+      await t.pumpAndSettle();
+      expect(unpaid, findsOneWidget);
+      await capture(t, 'finance-unpaid-balance');
       final report = ok(await finance.report(business.businessId));
       expect(report.totals['earnedRevenue']!.wire, '450.00');
       expect(report.totals['collectedPayments']!.wire, '150.00');
