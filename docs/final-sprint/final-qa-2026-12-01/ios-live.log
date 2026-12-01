@@ -1,13 +1,12 @@
 00:00 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/integration_test/final_sprint_live_test.dart
 Running Xcode build...
-Xcode build done.                                           14,9s
+Xcode build done.                                           14,7s
 00:00 +0: live customer booking employee ordered execution overdue and owner finance remain integrated
 LIVE: actual accounts, published service, ordered resources and owned vehicle configured.
 LIVE_CAPTURE: customer-authenticated
 LIVE_CAPTURE: customer-confirmed
 LIVE_CAPTURE: owner-calendar
 LIVE_CAPTURE: owner-assigned-order
-LIVE: waiting for the real planned start.
 LIVE_CAPTURE: employee-authenticated
 LIVE_CAPTURE: employee-assigned-list
 LIVE_CAPTURE: employee-countdown
@@ -18,7 +17,8 @@ LIVE_CAPTURE: employee-overdue
 LIVE_CAPTURE: owner-warning
 LIVE_CAPTURE: employee-completed
 LIVE_CAPTURE: finance-report
+LIVE_CAPTURE: finance-unpaid-balance
 LIVE_CAPTURE: customer-completed-history
 LIVE PASSED: customer → owner calendar → ordered employee countdown/overdue/completion → partial payment + expense → exact finance → own history. Existing demo untouched.
-03:05 +1: (tearDownAll)
-03:06 +1: All tests passed!
+02:40 +1: (tearDownAll)
+02:40 +1: All tests passed!

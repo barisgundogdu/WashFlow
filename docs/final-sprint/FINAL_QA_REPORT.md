@@ -51,41 +51,40 @@ Final katalog: 34 public tablo, 342 sütun, 272 constraint (71 FK), 139 index, 1
 
 | Tablo | Eski kayıt (orijinalde hâlâ aynı) | İzole QA son sayım |
 |---|---:|---:|
-| AppointmentEvents | 9 | 23 |
-| AppointmentResourceReservations | 14 | 62 |
-| AppointmentStages | 0 | 24 |
-| Appointments | 6 | 18 |
-| BusinessMembershipRoles | 5 | 13 |
-| BusinessMemberships | 5 | 13 |
-| BusinessServices | 3 | 7 |
-| Businesses | 3 | 7 |
-| CustomerProfiles | 2 | 18 |
-| DeviceSessions | 15 | 47 |
-| EmailVerificationTokens | 6 | 26 |
-| EmployeeAvailabilities | 7 | 11 |
-| EmployeeInvitations | 3 | 7 |
-| Expenses | 0 | 3 |
+| AppointmentEvents | 9 | 25 |
+| AppointmentResourceReservations | 14 | 70 |
+| AppointmentStages | 0 | 28 |
+| Appointments | 6 | 20 |
+| BusinessMembershipRoles | 5 | 15 |
+| BusinessMemberships | 5 | 15 |
+| BusinessServices | 3 | 8 |
+| Businesses | 3 | 8 |
+| CustomerProfiles | 2 | 20 |
+| DeviceSessions | 15 | 53 |
+| EmailVerificationTokens | 6 | 29 |
+| EmployeeAvailabilities | 7 | 12 |
+| EmployeeInvitations | 3 | 8 |
+| Expenses | 0 | 4 |
 | LocalCustomers | 3 | 3 |
 | LocalVehicles | 3 | 3 |
 | ManualIncomes | 0 | 0 |
-| OwnedVehicles | 1 | 13 |
+| OwnedVehicles | 1 | 14 |
 | PasswordResetTokens | 0 | 0 |
-| PaymentMethods | 0 | 9 |
-| Payments | 0 | 3 |
-| RefreshTokens | 86 | 119 |
-| SchedulingCreateReceipts | 6 | 18 |
-| ServiceOfferings | 4 | 8 |
-| ServiceSchedulingRequirements | 3 | 7 |
-| ServiceStageTemplates | 0 | 8 |
-| Users | 5 | 25 |
-| WeeklyOpeningDays | 14 | 42 |
-| WorkAreas | 4 | 12 |
-| WorkOrderEvents | 0 | 16 |
-| WorkOrderStages | 0 | 8 |
-| WorkOrders | 0 | 4 |
-| WorkStageAssignments | 0 | 8 |
+| PaymentMethods | 0 | 12 |
+| Payments | 0 | 4 |
+| RefreshTokens | 86 | 125 |
+| SchedulingCreateReceipts | 6 | 20 |
+| ServiceOfferings | 4 | 9 |
+| ServiceSchedulingRequirements | 3 | 8 |
+| ServiceStageTemplates | 0 | 10 |
+| Users | 5 | 28 |
+| WeeklyOpeningDays | 14 | 49 |
+| WorkAreas | 4 | 14 |
+| WorkOrderEvents | 0 | 21 |
+| WorkOrderStages | 0 | 10 |
+| WorkOrders | 0 | 5 |
+| WorkStageAssignments | 0 | 10 |
 | __EFMigrationsHistory | 11 | 11 |
-
 
 Test verileri/audit kayıtları korunuyor. Yarışın başarılı son koşusundaki yalnız iki yeni QA randevusu API ile iptal edildi ve rezervasyonları bırakıldı; iki oturum kapatıldı. Başarısız fixture/native denemeleri de yalnız izole kopyada kaldı. Şema veya veri silerek cleanup yapılmadı; orijinal için cleanup gerekmedi.
 
@@ -96,3 +95,7 @@ Güvenlik commit’i `ed8981e`, native QA commit’i `e6089fa`. Testler bittikte
 Issue25 açık kalmalı, doğrulanmış fix PR inceleme/merge beklerken DOING. #6/#7/#11 için yalnız doğrulanan modül sonuçları paylaşılır; #4/#8/#10/#2 tamamlandı olarak kapatılmaz. Projects V2 aracı mevcut değil; milestone endpoint bağlayıcı allowlist’inde reddedildi, yerel gh CLI kurulu değil. Proje kimliği/yazma yetkisi/OAuth scope doğrulanamadı; Kanban’a yazıldı iddiası yok. Ayrıntılı manuel kontrol listesi runbook’ta.
 
 Yerel testler yukarıdaki loglarla doğrulandı. PR CI durumu ayrı GitHub check kanıtıdır; PR/check bağlantıları final teslim notunda güncellenir. Otomatik merge/push-force, deployment ve orijinale migration yapılmadı. Tüm sınırlar için [matris](FINAL_E2E_TEST_MATRIX.md), [bug register](FINAL_BUG_REGISTER.md), [sunum kararı](FINAL_PRESENTATION_READINESS.md), [runbook](FINAL_DEMO_RUNBOOK.md).
+
+## PR ve CI kanıtı
+
+[PR #26](https://github.com/barisgundogdu/WashFlow/pull/26) hedefi feature/phase10-ui-ux; merge edilmedi. İlk yayımlanan `868080d` için [CI run46621813508](https://github.com/barisgundogdu/WashFlow/actions/runs/46621813508) backend ve Flutter success:263+203 backend,381 Flutter,0 skip; analiz temiz. Son ek native assertion commit’i `6318f4f890ce274919f412d46d6331f7aa354416` ile300TL alacak da gerçek ekranda kaydırılarak doğrulandı; finance-unpaid-balance.png kanıtı eklendi ve tüm native yolculuk tekrar geçti. Bu ek source değişikliği yalnız E2E testidir; uygulama güvenlik kodu aynı. Son PR head check’leri teslim sırasında ayrıca doğrulanır.

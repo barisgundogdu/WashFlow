@@ -7,7 +7,7 @@ Gerçek iPhone 18 Pro’da müşteri rezervasyonu → owner takvimi → atanmı�
 Sunumdan önce:
 
 - [ ] Issue25 güvenlik fix PR’ı incele ve ayrı onayla merge et; bu sprint otomatik merge etmez.
-- [ ] Son PR CI durumunu kontrol et; yerel PASS ile GitHub CI’yı karıştırma.
+- [x] İlk yayımlanan868080d için PR CI backend/Flutter success doğrulandı; son ek native assertion ve rapor commit’lerinin güncel head check’leri teslimde ayrıca kontrol edilir.
 - [ ] Gösterimi izole QA API5199/kopyada yap; orijinal5432’ye yönlendirme veya mevcut normal auth Keychain oturumunu QA API’ye gönderme.
 - [x] Manuel izole kullanım için ayrı QA secure-storage anahtarlı yerel entrypoint ile uygulama welcome ekranında açık. Mevcut demo session anahtarı korunuyor; login gerekiyorsa kullanıcı parolayı yalnız uygulamada girer.
 - [ ] Test helper’ın sınırlı MemorySession kullanımı ile gerçek uygulama secure-storage kalıcılığını aynı sonuç sayma; manuel QA oturumu için process restart/persistence henüz doğrulanmadı.

@@ -4,59 +4,59 @@
   "cloneLegacyRowsUnchanged": {
     "AppointmentEvents": {
       "legacyPreserved": 9,
-      "afterCount": 23
+      "afterCount": 25
     },
     "AppointmentResourceReservations": {
       "legacyPreserved": 14,
-      "afterCount": 62
+      "afterCount": 70
     },
     "AppointmentStages": {
       "legacyPreserved": 0,
-      "afterCount": 24
+      "afterCount": 28
     },
     "Appointments": {
       "legacyPreserved": 6,
-      "afterCount": 18
+      "afterCount": 20
     },
     "BusinessMembershipRoles": {
       "legacyPreserved": 5,
-      "afterCount": 13
+      "afterCount": 15
     },
     "BusinessMemberships": {
       "legacyPreserved": 5,
-      "afterCount": 13
+      "afterCount": 15
     },
     "BusinessServices": {
       "legacyPreserved": 3,
-      "afterCount": 7
+      "afterCount": 8
     },
     "Businesses": {
       "legacyPreserved": 3,
-      "afterCount": 7
+      "afterCount": 8
     },
     "CustomerProfiles": {
       "legacyPreserved": 2,
-      "afterCount": 18
+      "afterCount": 20
     },
     "DeviceSessions": {
       "legacyPreserved": 15,
-      "afterCount": 47
+      "afterCount": 53
     },
     "EmailVerificationTokens": {
       "legacyPreserved": 6,
-      "afterCount": 26
+      "afterCount": 29
     },
     "EmployeeAvailabilities": {
       "legacyPreserved": 7,
-      "afterCount": 11
+      "afterCount": 12
     },
     "EmployeeInvitations": {
       "legacyPreserved": 3,
-      "afterCount": 7
+      "afterCount": 8
     },
     "Expenses": {
       "legacyPreserved": 0,
-      "afterCount": 3
+      "afterCount": 4
     },
     "LocalCustomers": {
       "legacyPreserved": 3,
@@ -72,7 +72,7 @@
     },
     "OwnedVehicles": {
       "legacyPreserved": 1,
-      "afterCount": 13
+      "afterCount": 14
     },
     "PasswordResetTokens": {
       "legacyPreserved": 0,
@@ -80,59 +80,59 @@
     },
     "PaymentMethods": {
       "legacyPreserved": 0,
-      "afterCount": 9
+      "afterCount": 12
     },
     "Payments": {
       "legacyPreserved": 0,
-      "afterCount": 3
+      "afterCount": 4
     },
     "RefreshTokens": {
       "legacyPreserved": 86,
-      "afterCount": 119
+      "afterCount": 125
     },
     "SchedulingCreateReceipts": {
       "legacyPreserved": 6,
-      "afterCount": 18
+      "afterCount": 20
     },
     "ServiceOfferings": {
       "legacyPreserved": 4,
-      "afterCount": 8
+      "afterCount": 9
     },
     "ServiceSchedulingRequirements": {
       "legacyPreserved": 3,
-      "afterCount": 7
+      "afterCount": 8
     },
     "ServiceStageTemplates": {
       "legacyPreserved": 0,
-      "afterCount": 8
+      "afterCount": 10
     },
     "Users": {
       "legacyPreserved": 5,
-      "afterCount": 25
+      "afterCount": 28
     },
     "WeeklyOpeningDays": {
       "legacyPreserved": 14,
-      "afterCount": 42
+      "afterCount": 49
     },
     "WorkAreas": {
       "legacyPreserved": 4,
-      "afterCount": 12
+      "afterCount": 14
     },
     "WorkOrderEvents": {
       "legacyPreserved": 0,
-      "afterCount": 16
+      "afterCount": 21
     },
     "WorkOrderStages": {
       "legacyPreserved": 0,
-      "afterCount": 8
+      "afterCount": 10
     },
     "WorkOrders": {
       "legacyPreserved": 0,
-      "afterCount": 4
+      "afterCount": 5
     },
     "WorkStageAssignments": {
       "legacyPreserved": 0,
-      "afterCount": 8
+      "afterCount": 10
     },
     "__EFMigrationsHistory": {
       "legacyPreserved": 11,
