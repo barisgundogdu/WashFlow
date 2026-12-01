@@ -1,0 +1,16 @@
+  WashFlow.Domain -> /Users/barisgundogdu/Developer/WashFlow/backend/src/WashFlow.Domain/bin/Debug/net10.0/WashFlow.Domain.dll
+  WashFlow.Application -> /Users/barisgundogdu/Developer/WashFlow/backend/src/WashFlow.Application/bin/Debug/net10.0/WashFlow.Application.dll
+  WashFlow.Infrastructure -> /Users/barisgundogdu/Developer/WashFlow/backend/src/WashFlow.Infrastructure/bin/Debug/net10.0/WashFlow.Infrastructure.dll
+  WashFlow.Api -> /Users/barisgundogdu/Developer/WashFlow/backend/src/WashFlow.Api/bin/Debug/net10.0/WashFlow.Api.dll
+  WashFlow.IntegrationTests -> /Users/barisgundogdu/Developer/WashFlow/backend/tests/WashFlow.IntegrationTests/bin/Debug/net10.0/WashFlow.IntegrationTests.dll
+/Users/barisgundogdu/Developer/WashFlow/backend/tests/WashFlow.IntegrationTests/bin/Debug/net10.0/WashFlow.IntegrationTests.dll (.NETCoreApp,Version=v10.0) için test çalıştırması
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+
+Başarılı!  - Başarısız:     0, Başarılı:   203, Atlanan:     0, Toplam:   203, Süre: 37 s - WashFlow.IntegrationTests.dll (net10.0)
+Sonuç Dosyası: /private/tmp/washflow-final-qa-20261201-_zc0rzdu/post-fix/backend-results/_Bars-MacBook-Air_2026-12-01_12_45_19_net10.0.trx
+  WashFlow.UnitTests -> /Users/barisgundogdu/Developer/WashFlow/backend/tests/WashFlow.UnitTests/bin/Debug/net10.0/WashFlow.UnitTests.dll
+/Users/barisgundogdu/Developer/WashFlow/backend/tests/WashFlow.UnitTests/bin/Debug/net10.0/WashFlow.UnitTests.dll (.NETCoreApp,Version=v10.0) için test çalıştırması
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+
+Başarılı!  - Başarısız:     0, Başarılı:   263, Atlanan:     0, Toplam:   263, Süre: 1 s - WashFlow.UnitTests.dll (net10.0)
+Sonuç Dosyası: /private/tmp/washflow-final-qa-20261201-_zc0rzdu/post-fix/backend-results/_Bars-MacBook-Air_2026-12-01_12_45_56_net10.0.trx

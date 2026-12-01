@@ -1,0 +1,1866 @@
+[
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsInvalidVehicle(field: \"Notes\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.WaitingIsSnapshottedWithoutReservingExtraTime(waiting: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.OffsetInputsBecomeUtcAndMustHaveMinutePrecision",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.UnknownWrongAndUnverifiedLoginsHaveTheSameFailure(exists: True, verified: False, wrongPassword: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.ActiveIntervalMustFitOneOpeningInterval(start: 1070, end: 1081, expected: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidTimezoneWithConfiguredHours(id: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.JwtNeverOutlivesAbsoluteSessionExpiry",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.PlateSearchIsCultureIndependentAndIgnoresSpacing",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.YearBoundariesAndAllCategoriesSupported(year: 2100)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"10000000\", valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.UpdatesRequireVersionAndSafeText",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingApiContractTests.DatedAvailabilityQueriesHaveExplicitBounds(days: 1, page: 10000, size: 1, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsDisplayNameEmailSyntax",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.JwtConfigurationFailsClosedWithoutEchoingASecret",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.NonpositiveCapacityHasSafeValidationError(capacity: -1)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"0.00\", valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.RandomRefreshCredentialsAreUniqueAndOnlyTheirDigestsAreStored",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.InvalidInputsNeverReachPersistence",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsDuplicateMissingAndNullDays",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.OverlapIsSymmetricAndHalfOpen(a: 20, b: 40, c: 0, d: 20, expected: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.LongWhitespaceIsNotANewPassword",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.AvailabilityRequiresCompleteCoverageAndNeverBridgesBreaks",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.LocalInputMustBeAnExactExistingMinute(local: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InvitationTests.MalformedCredentialsAreRejected(raw: \"short\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: null, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotRejectsForeignOrMismatchedRecordIdentities(changed: \"vehicle\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.IdentityModelTests.RolesDoNotIncludeGlobalOrCustomerGrants",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotPriceCannotBeNegativeOutOfRangeOrRounded(price: 10000000)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.ValidScheduleSupportsClosedDaysAndNonTurkishTimezone",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 8, closed: False, open: 540, close: 1020)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsInvalidVehicle(field: \"Year\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.RegistrationIssueBindsHashToUserEmailAndSecurityStamp",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.ContextAuthorizationTests.UnsupportedRolesFailClosedWithoutQuery(role: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsUnboundedPagination(page: 0, size: 20)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.MalformedVerificationCannotReachPersistence(value: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsUnboundedPagination(page: 1, size: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.WaitingIsSnapshottedWithoutReservingExtraTime(waiting: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.UnknownWrongAndUnverifiedLoginsHaveTheSameFailure(exists: False, verified: False, wrongPassword: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.ReschedulingAndCancellationPreserveSnapshotsAndOrderedHistory",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.WaitingIsSnapshottedWithoutReservingExtraTime(waiting: 120)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SchedulingRequirementMustMatchTheExactTenantServiceCategoryAndArea",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.OverlapIsSymmetricAndHalfOpen(a: 0, b: 20, c: 0, d: 20, expected: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CalendarRangeAndPaginationAreBounded(days: 31, page: 10000, size: 50, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"-1\", valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingPersistenceModelTests.SchedulingEntitiesHaveTenantKeysXminAndUtcMappings(type: typeof(WashFlow.Domain.Scheduling.WorkArea), table: \"WorkAreas\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotEstimateBoundsAreEnforced(active: 1, employees: 101, waiting: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.CountsPeakRatherThanAllOverlappingRows(capacity: 1, available: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingPersistenceModelTests.SchedulingEntitiesHaveTenantKeysXminAndUtcMappings(type: typeof(WashFlow.Domain.Scheduling.AppointmentResourceReservation), table: \"AppointmentResourceReservations\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotEstimateBoundsAreEnforced(active: 1, employees: 1, waiting: -1)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.VersionsAreOpaquePositiveValuesAndNeverSilentlyRefreshed",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsInvalidVehicle(field: \"Category\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.ReusesAllStableCategories(category: \"Other\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.PlatesPreserveForeignDisplayAndCanonicalizeRecognizedTurkishFormat(input: \" 06  ab  1234 \", expected: \"06 AB 1234\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidFields(field: \"Phone\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.WorkAreasRequirePositiveCapacity(capacity: -1)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotRejectsForeignOrMismatchedRecordIdentities(changed: \"offering\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.UnknownVerifiedThrottledAndEligibleResendsShareAcknowledgement",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.IdentityModelTests.SensitiveRecordsUseConcurrencyAndNoPlaintextTokenColumns",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.OverlapIsSymmetricAndHalfOpen(a: 0, b: 60, c: 20, d: 40, expected: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.UnconfiguredProfileNeedsNoInventedHoursOrTimezone",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \" 1\", valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.EmptyAndReversedIntervalsAreRejected(start: 20, end: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.RefreshDigestLookupAndSessionLockTranslateWithoutAConnection",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.OverlapIsSymmetricAndHalfOpen(a: 0, b: 20, c: 19, d: 40, expected: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidFields(field: \"Description\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.RequestHashMustBeASha256HexValue(hash: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingPersistenceModelTests.SchedulingEntitiesHaveTenantKeysXminAndUtcMappings(type: typeof(WashFlow.Domain.Scheduling.ServiceSchedulingRequirement), table: \"ServiceSchedulingRequirements\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.MalformedVerificationCannotReachPersistence(value: \"not-a-token\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.VerificationCredentialsAreRandomPurposeSeparatedAndNotLoggedByToString",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 1, closed: True, open: null, close: 1020)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.DefaultIntervalsCannotBypassAnyCalculation",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.ReservationsCanBeReleasedBeforeServiceButHistoryCannotBeReactivated",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.EstimateBounds(active: 1, employees: 101, waiting: null, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.CancelledAppointmentCannotBeCancelledAgainOrRescheduled",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsUnboundedPagination(page: 1, size: 51)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.InvalidTimezoneDoesNotFallBackToMachineLocal(id: \"Turkey Standard Time\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.RegistrationEnforcesApprovedBoundariesForBothRoles(length: 1025, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.CustomerOptionalFieldsAndVersionsAreValidated",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InvitationTests.MalformedCredentialsAreRejected(raw: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.AreaAvailabilityAndRequirementMutationsPreserveResourceIdentity",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.ProviderFailureLogsNeitherExceptionNorToken",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsUnboundedPagination(page: 10001, size: 20)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.OverlapIsSymmetricAndHalfOpen(a: 0, b: 20, c: 40, d: 60, expected: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.PlatesPreserveForeignDisplayAndCanonicalizeRecognizedTurkishFormat(input: \"81Z99\", expected: \"81 Z 99\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.ActiveIntervalMustFitOneOpeningInterval(start: 1080, end: 1100, expected: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingApiContractTests.DatedAvailabilityQueriesHaveExplicitBounds(days: 1, page: 0, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.LocalInputMustBeAnExactExistingMinute(local: \"2026-10-27T10:00Z\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.BookingRequiresIdsVersionsTimeAndDistinctEmployees",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.UnapprovedSourcesCannotEnterAValidatedRequest(source: \"OwnerManual\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InvitationTests.VerificationAndInvitationMailboxesDoNotOverwriteEachOther",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.InvalidTimezoneDoesNotFallBackToMachineLocal(id: \"Not/AZone\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.EmployeeAvailabilityAndConflictsAreBothRequired",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 1, closed: False, open: 1020, close: 540)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InvitationTests.TokensAreRandomAndPurposeSeparated",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InvitationTests.IssuanceNormalizesEmailQueuesRawCredentialAndReturnsOnlyMetadata",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.NonpositiveCapacityHasSafeValidationError(capacity: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotUsesExistingCurrencyCategoriesAndNormalizationRules",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.CapacityTwoRejectsThirdConcurrentVehicleButAcceptsAdjacency",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CalendarRangeAndPaginationAreBounded(days: 1, page: 1, size: 0, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.ContextAuthorizationTests.RoleChecksUseExactBusinessAndRoleAndNeverCacheDecisions",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.CanonicalMoneyDoesNotUseCurrentCulture",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingApiContractTests.DatedAvailabilityQueriesHaveExplicitBounds(days: 1, page: 1, size: 51, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.ReusesAllStableCategories(category: \"Car\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingPersistenceModelTests.SchedulingEntitiesHaveTenantKeysXminAndUtcMappings(type: typeof(WashFlow.Domain.Scheduling.EmployeeAvailability), table: \"EmployeeAvailabilities\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.YearBoundariesAndAllCategoriesSupported(year: 1886)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotEstimateBoundsAreEnforced(active: 10081, employees: 1, waiting: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.CustomerRequiresSafeName(value: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingApiContractTests.DatedAvailabilityQueriesHaveExplicitBounds(days: 32, page: 1, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.EstimateBounds(active: 1, employees: 1, waiting: -1, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.ReservationMustReferToExactlyOneResource(area: False, employee: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.EmployeeSelectionMustMatchExactlyAndContainDistinctNonemptyIds",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.PublicationAndDraftRules",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.ContextAuthorizationTests.UnsupportedRolesFailClosedWithoutQuery(role: 3)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.ExpiredJwtIsRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.UnapprovedSourcesCannotEnterAValidatedRequest(source: \"WalkIn\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.InvalidTimezoneDoesNotFallBackToMachineLocal(id: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.NameLimitUsesNormalizedValue(count: 100, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.LocalInputMustBeAnExactExistingMinute(local: \"2026-10-27T24:00\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.UnapprovedSourcesCannotEnterAValidatedRequest(source: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.RegistrationHashesPasswordAndNeverMarksEmailVerified",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.EmptyAndReversedIntervalsAreRejected(start: 0, end: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.PreviewAndVersionedCommandsAreValidatedBeforeFuturePersistence",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.MalformedVerificationCannotReachPersistence(value: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.CountsPeakRatherThanAllOverlappingRows(capacity: 2, available: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.OriginalUnsupportedNameCharactersRemainRejected(name: \"Yıkama\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"9999999.99\", valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotEstimateBoundsAreEnforced(active: 0, employees: 1, waiting: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.DevelopmentMailboxKeepsCredentialsOnlyInMemory",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.IdentityModelTests.MigrationsMatchCurrentModelWithoutAConnection",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsInvalidVehicle(field: \"Brand\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsInvalidVehicle(field: \"Plate\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.ContextAuthorizationTests.DiscoveryUsesOnlySuppliedIdentityAndPreservesEmptyContexts",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CalendarRangeAndPaginationAreBounded(days: 32, page: 1, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.InvalidUtf16IsRejectedBeforeNormalization",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.WorkOrderDomainTests.PauseResumeAndExplicitOwnerCancellationRetainHistory",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.VerificationHashesRawCredentialBeforePersistence",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.AuthoritativeSnapshotCopiesExistingCatalogAndLocalOwnershipValues",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.CustomerRequiresSafeName(value: \"\\0\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.RequestHashMustBeASha256HexValue(hash: \"private request body\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.CustomerRequiresSafeName(value: \" \")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.PlatesPreserveForeignDisplayAndCanonicalizeRecognizedTurkishFormat(input: \"34abc123\", expected: \"34 ABC 123\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsControlCharactersInProfileFields(control: \"\\0\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InvitationTests.MalformedAcceptanceNeverTouchesStoreAndRegistrationReturnsTurkishValidation",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CalendarRangeAndPaginationAreBounded(days: 1, page: 10001, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.PlatesPreserveForeignDisplayAndCanonicalizeRecognizedTurkishFormat(input: \"D-MÜ 123\", expected: \"D-MÜ 123\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.IdentityModelTests.TokenHashRejectsNonSha256Representations(value: \"plaintext-token\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.EstimateBounds(active: 1, employees: 1, waiting: 0, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CalendarRangeAndPaginationAreBounded(days: 1, page: 1, size: 51, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.UnknownWrongAndUnverifiedLoginsHaveTheSameFailure(exists: True, verified: True, wrongPassword: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.PeakIsIndependentOfInputOrderAndClipsOutsideLoad",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingApiContractTests.DatedAvailabilityQueriesHaveExplicitBounds(days: 1, page: 10001, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotAcceptsFreeAndMaximumExactPrices(price: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.ExistingShortPasswordLoginValidationRemainsCompatible(length: 11)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingPersistenceModelTests.SchedulingEntitiesHaveTenantKeysXminAndUtcMappings(type: typeof(WashFlow.Domain.Scheduling.AppointmentEvent), table: \"AppointmentEvents\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 0, closed: False, open: 540, close: 1020)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.InvalidRescheduleDoesNotChangeStateOrHistory",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.ActiveIntervalMustFitOneOpeningInterval(start: 539, end: 560, expected: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingPersistenceModelTests.AppointmentHasImmutableSnapshotPrecisionTenantOwnershipAndBusinessIdempotencyKeys",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.ActiveIntervalMustFitOneOpeningInterval(start: 540, end: 1980, expected: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidTimezoneWithConfiguredHours(id: \"Europe/Unknown\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.SmtpConfigurationErrorsNeverEchoCredentials",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InvitationTests.MalformedCredentialsAreRejected(raw: \"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.EstimateBounds(active: 0, employees: 1, waiting: null, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.RegistrationEnforcesApprovedBoundariesForBothRoles(length: 12, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.InvalidEmailDoesNotQueryPersistence",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.IdentityModelTests.TokenHashRejectsNonSha256Representations(value: \"gggggggggggggggggggggggggggggggggggggggggggggggggg\"···)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CanonicalRequestIdentityIgnoresEmployeeOrderButDetectsDifferentRequests",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.EmailVerificationTests.ProductionCannotEnableMemoryDeliveryOrOmitProvider",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InfrastructureTests.MissingConnectionStringFailsWithoutDisclosingSecrets(connectionString: \"   \")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 1, closed: False, open: null, close: 1020)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.RegistrationEnforcesApprovedBoundariesForBothRoles(length: 1024, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"01.00\", valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.SearchBoundedAndPhoneKeyIgnoresPunctuation",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.WorkAreasRequirePositiveCapacity(capacity: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.OriginalUnsupportedNameCharactersRemainRejected(name: \"\\tYıkama\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingApiContractTests.DatedAvailabilityQueriesHaveExplicitBounds(days: 0, page: 1, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.LocalInputMustBeAnExactExistingMinute(local: \"2026-02-30T10:00\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidFields(field: \"AddressLine1\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsInvalidVehicle(field: \"Model\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.ReschedulingRequiresVersionAndMinuteTimeButDoesNotAcceptNewCommercialValues",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.RegistrationEnforcesApprovedBoundariesForBothRoles(length: 1, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.EstimateBounds(active: 10080, employees: 100, waiting: 43200, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingApiContractTests.DatedAvailabilityQueriesHaveExplicitBounds(days: 31, page: 1, size: 50, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.IdentityModelTests.EmailNormalizationIsIndependentOfTurkishCurrentCulture",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 1, closed: False, open: 0, close: 1441)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.EstimateBounds(active: 10081, employees: 1, waiting: null, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotPriceCannotBeNegativeOutOfRangeOrRounded(price: 1,0009999999999999)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsInvalidVehicle(field: \"Color\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingPersistenceModelTests.ResourceIndexesSupportActiveOverlapQueriesAndUniqueResources",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.MissingClosedAndMalformedHoursFailClosed",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotRejectsForeignOrMismatchedRecordIdentities(changed: \"parent\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.LocalInputMustBeAnExactExistingMinute(local: \"2026-10-27T10:00:00\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.ExistingShortPasswordLoginValidationRemainsCompatible(length: 1)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.RequiredEmployeeCountMustBePositiveAndBounded(required: -1)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.ReusesAllStableCategories(category: \"Suv\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.RequiredEmployeeCountMustBePositiveAndBounded(required: 0)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.CreationPreservesOwnershipAndReservesOnlyActiveResources",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.DuplicateUnknownAndMissingOfferingsRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"1,00\", valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InfrastructureTests.MissingConnectionStringFailsWithoutDisclosingSecrets(connectionString: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.IdentityModelTests.HashesAreCanonicalAndRedacted",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"1e2\", valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.AppointmentResponseUsesExactPriceStringAndDetachedHistory",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.PlatesPreserveForeignDisplayAndCanonicalizeRecognizedTurkishFormat(input: \"ab-123-cd\", expected: \"ab-123-cd\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.ClosingAt2400IsTheExclusiveNextMidnightBoundary",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.RequestHashMustBeASha256HexValue(hash: \"abc\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CalendarRangeAndPaginationAreBounded(days: 0, page: 1, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidFields(field: \"CountryCode\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.EstimateBounds(active: 1, employees: 1, waiting: 43201, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.AcceptsWholeDayWithExclusiveMidnightBoundary",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.DstGapIsRejectedAndFoldRequiresAnExplicitValidOffset",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.ResourceContractsValidateNormalizedNamesVersionsAndIntervals",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"1.001\", valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.DescriptionLimitUsesNormalizedValue(count: 1000, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.IdentityModelTests.TokenHashRejectsNonSha256Representations(value: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.JwtIsFifteenMinutesAndHasNoTenantOrRoleClaims",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 1, closed: False, open: 540, close: 540)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.OverlapIsSymmetricAndHalfOpen(a: 0, b: 20, c: 20, d: 40, expected: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.ActiveIntervalMustFitOneOpeningInterval(start: 540, end: 1080, expected: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CoreAuthenticationTests.IdentityPasswordsAreSaltedAndPreserveWhitespace",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingApiContractTests.RequirementConfirmationMustBeExplicitEvenWhenFalse",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.ReservationMustReferToExactlyOneResource(area: True, employee: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.TransitionBoundariesAndUnrepresentableDatesFailSafely",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.MoneyIsExactAndBounded(value: \"0\", valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotPriceCannotBeNegativeOutOfRangeOrRounded(price: -0,01)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidFields(field: \"Version\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InvitationTests.MalformedCredentialsAreRejected(raw: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.CanonicalCompositionAndTrimmingPrecedeLengthValidation",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.UnapprovedSourcesCannotEnterAValidatedRequest(source: \"Customer\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 1, closed: True, open: 540, close: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InfrastructureTests.ContextUsesPostgresAndIsScopedWithoutOpeningAConnection",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.InvalidTimezoneDoesNotFallBackToMachineLocal(id: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidFields(field: \"ContactEmail\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingPersistenceModelTests.SchedulingEntitiesHaveTenantKeysXminAndUtcMappings(type: typeof(WashFlow.Domain.Scheduling.Appointment), table: \"Appointments\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.ReusesAllStableCategories(category: \"Pickup\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.RequiredEmployeeCountMustBePositiveAndBounded(required: 101)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CanonicalHashIsCultureIndependentAndDoesNotMutateInput",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.DescriptionLimitUsesNormalizedValue(count: 1001, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsControlCharactersInProfileFields(control: \"\\n\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.UnknownSourcesAndEmptyIdentitiesAreRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.PlatesPreserveForeignDisplayAndCanonicalizeRecognizedTurkishFormat(input: \"東京 123\", expected: \"東京 123\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotAcceptsFreeAndMaximumExactPrices(price: 9999999,9900000002)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.EstimateBounds(active: 1, employees: 0, waiting: null, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.ReusesAllStableCategories(category: \"Van\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.InfrastructureTests.MissingConnectionStringFailsWithoutDisclosingSecrets(connectionString: \"\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CalendarRangeAndPaginationAreBounded(days: -1, page: 1, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.CalendarRangeAndPaginationAreBounded(days: 1, page: 0, size: 20, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidIntervals(day: 1, closed: False, open: -1, close: 1020)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.RegistrationEnforcesApprovedBoundariesForBothRoles(length: 13, valid: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsControlCharactersInProfileFields(control: \"\\t\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotRejectsForeignOrMismatchedRecordIdentities(changed: \"customer\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidTimezoneWithConfiguredHours(id: \"Turkey Standard Time\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.OriginalUnsupportedNameCharactersRemainRejected(name: \"Yıkama \\ud83d\\ude97\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.NewPasswordValidationTests.RegistrationEnforcesApprovedBoundariesForBothRoles(length: 11, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.ReusesAllStableCategories(category: \"Motorcycle\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingContractsTests.UnapprovedSourcesCannotEnterAValidatedRequest(source: \"1\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotEstimateBoundsAreEnforced(active: 1, employees: 1, waiting: 43201)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.WorkOrderDomainTests.StagesEnforceSequenceAndCompletionDoesNotOccurAtEstimate",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.BusinessSettingsValidationTests.RejectsInvalidFields(field: \"Name\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingDomainTests.SnapshotEstimateBoundsAreEnforced(active: 1, employees: 0, waiting: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CustomerVehicleValidationTests.RejectsInvalidVehicle(field: \"Version\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.SchedulingRulesTests.IstanbulHoursUseBusinessTimezoneRatherThanUtcOrMachineLocal",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.UnitTests.CatalogValidationTests.NameLimitUsesNormalizedValue(count: 101, valid: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"clearHours\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.ApiFoundationTests.FailuresReturnSafeTurkishProblemDetails(path: \"/health/ready\", status: 503, code: \"unavailable\", title: \"Hizmet şu anda kullanılamıyor.\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.BearerAuthenticationTests.BearerMiddlewareValidatesIssuerAudienceSignatureExpiryAndSessionRevocation",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.CustomerCanHaveNoMembershipOrOwnTwoBusinessesWithBothRoles",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationLifecycleHttpPostgresTests.OwnerAndExistingRecipientCompleteRevokeResendAcceptRefreshAndLogoutThroughHttp",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.IdempotentMigrationScriptPostgresTests.GeneratedSchema7UpgradeExecutesThroughPsqlAndCanBeRepeatedWithoutDataOrCatalogDrift",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.RotationHashesCredentialsPreservesAbsoluteExpiryAndReplayRevokesOnlyThatDevice",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.RefreshRotationPreservesHistoryAndRejectsCrossSessionReplacement",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.AuthHttpTests.InvalidRequestsReturnTurkishValidationWithoutDatabaseAccess(endpoint: \"login\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.PublishedReadKeepsSnapshotDuringOfferingReplacement",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.ForeignOwnershipHiddenServiceAndRevokedSessionAreRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.TenantNestedIdAndRoleBoundariesAreEnforced",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.EmployeeAndCustomerCannotReadUpdateOrArchivePrivateService",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.ConcurrentRefreshHasAtMostOneSuccessAndReplayRevokesItsSession",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.NormalizedTextLimitsRejectPostAndPutWithoutChangingExistingData",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.BusinessSettingsPostgresTests.UpgradeKeepsLegacyBusinessNameAndDoesNotInventContactOrHours",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.DstGapAndFoldAreValidatedUsingBusinessZoneAndRetryDistinguishesOccurrences",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.StagedWorkOrderKeepsDistinctAreasAndStaffAndDeniesUnassignedStageActions",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.EmployeeConflictIsRejectedWithSpareAreaCapacityIncludingConcurrentRequests",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationPostgresTests.AcceptanceRacesWithResendAndRevocationWithoutInconsistentState",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ServerEnforcesOpeningAndExactClosingIndependentlyOfEmployeeCoverage(time: \"2030-01-02T07:59\", fault: \"outsideHours\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationPostgresTests.ForeignBusinessOwnerCannotReadOrMutateInvitations",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.AuthHttpTests.AllNewAccountEntrypointsRejectShortPasswordsBeforeDatabaseAccess(path: \"/api/v1/employee-invitations/register\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.UpgradeFromPopulatedStageSchemaPreservesOwnerAppointmentAndCustomizedPolicyBlocksDowngrade",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.AuthHttpTests.InvalidRequestsReturnTurkishValidationWithoutDatabaseAccess(endpoint: \"customers/register\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationPostgresTests.ExpiredRevokedWrongEmailAndWrongSecurityStampTokensAreRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.FinanceHttpPostgresTests.CompletedWashPartialPaymentsExpenseAndReportDoNotDoubleCountRevenue",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.StagedConcurrentRequestsHaveOneWinnerAndFullStageCoverageIsRequired",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpTests.EverySchedulingEndpointAndOpenApiRequireAuthenticationBeforeDatabaseAccess",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationPostgresTests.CustomerRegistrationTokenAndUserAreSavedTogether",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.UnsupportedRoleIsRejectedByDatabase",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.MigrationAppliesAndCanBeAppliedAgainWithoutDrift",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationLifecycleHttpPostgresTests.InvitationRegistrationRequiresVerificationAndExplicitAcceptanceWithoutCustomerOrOwner",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.OpenApiDiscoversEverySchedulingOperationAndItsSecurityAndContracts",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.RevokedMembershipWithOwnerGrantStillPresentCannotManageCatalog",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.TransactionRechecksOwnerGrantRevokedAfterApiBoundaryAuthorization",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.NewRegistrationPasswordBoundariesDoNotLeavePartialRecords(business: False, length: 11, accepted: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.AuthHttpTests.MalformedRefreshAndAnonymousLogoutReturnGenericUnauthorized",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.FinanceHttpPostgresTests.CorrectionsPreserveImmutableHistoryAndAtomicExpenseReplacementIsRetrySafe",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PostgresConnectivityTests.ConfiguredPostgresAcceptsAReadOnlyQuery",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.NewRegistrationPasswordBoundariesDoNotLeavePartialRecords(business: False, length: 1024, accepted: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"earlyClosing\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.InvitationCannotReferenceAnotherTenantsIssuer",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.NonDevelopmentDoesNotRegisterRouteEvenWithMemorySenderInTestDI(environment: \"Testing\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.ApiFoundationTests.DevelopmentAlsoHidesExceptionDetails",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.InvalidInputDoesNotConsumeMessage(body: \"{broken\", contentType: \"application/json\", status: 400)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.OnlyOneUnconsumedRefreshTokenCanExistPerSession",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.MembershipOwnerGrantAndSessionRevocationsAreCheckedOnEveryRequest",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.FinanceHttpPostgresTests.AdditiveFinanceUpgradePreservesExistingAppointmentAndRefusesLossyDowngrade",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.RevokedSessionCannotAccessAnyCatalogEndpoint",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.RevocationIsRecheckedAndInvalidWritesLeaveOfferingsUntouched",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.RescheduleAndCancelFailuresRollBackAlreadyFlushedReleasesAndKeepOriginalVersion",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.AvailabilityCoverageMergesAdjacentWindowsAndRejectsGapsAndStaleEdits",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.BusinessSettingsPostgresTests.AnonymousEmployeeCustomerAndForeignOwnerCannotAccessPrivateSettings",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.UserDeletionIsRestrictedWhileCustomerProfileExists",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.FailedOfferingReplacementRollsBackParentAndChildrenAtomically",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"192.0.2.1\", header: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.AuthHttpTests.AllNewAccountEntrypointsRejectShortPasswordsBeforeDatabaseAccess(path: \"/api/v1/auth/businesses/register\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.InvalidInputDoesNotConsumeMessage(body: \"{\\\"email\\\":\\\"local@example.test\\\"}\", contentType: \"text/plain\", status: 415)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.ExpiredVerificationRecordIsRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.PublishedReadKeepsSnapshotDuringArchival",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.ApiFoundationTests.FailuresReturnSafeTurkishProblemDetails(path: \"/__test/failure\", status: 500, code: \"unexpected\", title: \"İstek işlenemedi.\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.EmployeeExecutesOrderedStagesWithPauseOverdueAuditAndSafeRetries",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.PreviewCalendarHoursAndAvailabilityAreAuthoritativeButPreviewDoesNotReserve",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationHttpTests.ResendReturnsIdenticalAcknowledgementsAndIsIpRateLimited",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.FailedMoveKeepsOriginalReservationsAndPreparedWorkThenExplicitMoveRetiresOnlyUnstartedWork",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationPostgresTests.LostInviterGrantExpiryAndHistoricalOwnerMembershipFailClosed",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.PublishedReadKeepsSnapshotDuringDisablement",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.ApiFoundationTests.FailuresReturnSafeTurkishProblemDetails(path: \"/does-not-exist?secret=DO_NOT_ECHO\", status: 404, code: \"notFound\", title: \"Kaynak bulunamadı.\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationPostgresTests.VerificationUsesFreshClockAfterUserLockRatherThanRequestStartTime",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.InvalidInputDoesNotConsumeMessage(body: \"{}\", contentType: \"application/json\", status: 400)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.ConcurrentHttpBookingsForLastSlotHaveOneWinnerAcrossIndependentConnections",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.IdempotentRetryReturnsOriginalResponseAfterRescheduleAndConfigurationChanges",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerVehiclePostgresTests.VersionsPreventSilentOverwriteAndArchivedRowsCannotBeEdited",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.CapacityTwoAllowsTwoButRejectsThirdAndSameEmployeeCollision",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.SessionsCannotExceedThirtyDays",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.FailureAfterAggregateSaveRollsBackAppointmentEventsReservationsAndReceiptAndAllowsRetry",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.ReplayAndLogoutUsePostLockTimeWhenSuccessorWasCreatedAfterRequestStarted",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.RequirementListingUpsertDisableAndReenablePreserveHistoryAndGuardBookings",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ReusedSettingsStoreRejectsStaleVersionAfterAnotherEditorCommits",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ConcurrentShiftChangeAndBookingKeepConfirmedWorkCovered",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationPostgresTests.ConcurrentVerificationHasExactlyOneWinner",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerVehiclePostgresTests.TenantAndNestedIdsAreUntrustedAcrossAllOperations",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationPostgresTests.RegistrationIssuesOnlyHashAndVerificationEnablesLoginWithoutChangingTenantRoles",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"192.0.2.1\", header: \"X-Forwarded-For\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.LoopbackTakesLatestMessageOnceWithoutConsumingOtherRecipient(peer: \"::1\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.FinanceHttpPostgresTests.PaymentReversalRestoresCollectibleBalanceWithoutChangingEarnedRevenue",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.StartedConfirmedWorkBlocksHoursChangesUntilItsActiveEnd",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.CreatePersistsSnapshotsReservationsEventsAndOriginalRetryAfterLifecycleAndCatalogChanges",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.LogoutRevokesCurrentJwtAndRefreshButOtherDeviceRemainsValid",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.CrossBusinessResourcesReturnScopedErrorsWithoutLeakingIdentifiers",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.ConcurrentOwnerAndCustomerCannotDoubleBookEmployeeEvenWithSpareAreaCapacity",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.ContextAuthorizationPostgresTests.ContextsDiscloseOnlyOwnProfileAndActiveSupportedBusinessGrants",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.NewRequirementAndDatedEmployeeAvailabilityCrudAreSupported",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.StagedBookingReservesEachAreaAndRequiredEmployeesOnlyForItsOwnInterval",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationPostgresTests.HttpNewEmployeeVerifiesLogsInAndExplicitlyAccepts",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.BusinessSettingsPostgresTests.ExistingBusinessStaysUnconfiguredAndProfileAndHoursPersist",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.SameKeyDifferentRequestConflictsAndConcurrentIdenticalRequestsPersistOnce",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.DuplicateCustomerProfileIsRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.OwnerCrudOfferingsSearchFiltersAndArchivePreserveHistory",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.ContextAuthorizationPostgresTests.CustomerOnlyAndOwnerOnlyContextsRemainIndependent",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.LegacyShortPasswordsStillAuthenticateWithoutHashOrSecurityStampChanges(length: 11)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"127.0.0.1\", header: \"X-Forwarded-Host\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.NormalizedEmailIsUniqueAcrossAccounts",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.CompositeForeignKeysRejectCrossTenantServiceVehicleAreaEmployeeAndAppointmentReferences",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.MultipleRequiredEmployeesAllNeedFullCoverageAndDifferentAreasStillCheckEmployeeConflicts",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.AuthHttpTests.InvalidRequestsReturnTurkishValidationWithoutDatabaseAccess(endpoint: \"businesses/register\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationLifecycleHttpPostgresTests.MultiBusinessMembershipExpiryAndLostOwnerGrantAreRecheckedByEndpoints",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.TenantAndCustomerVehicleBoundariesAndOwnerSessionGrantsAreRechecked",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.StaleCatalogAndVehicleVersionsAndInactiveGrantsCannotCreate",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ClosedDayRejectsAvailableStaffAndShortShiftRejectsOpenBusiness",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.BusinessTimezoneDateBoundaryDeterminesClosedDayEvenWhenUtcDayIsOpen",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.ApiFoundationTests.LivenessDoesNotRequirePostgres",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerVehiclePostgresTests.AnonymousEmployeeAndCustomerCannotManageLocalRecords",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.DatabaseConstraintsAndRestrictedHistoryAreEnforced",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.OwnerLifecycleCalendarPreviewAndRetainedHistoryUseExistingEngine",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.StagedPlanEditsAreVersionedArchivedAndCannotInvalidateConfirmedReservations",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.InvalidInputDoesNotConsumeMessage(body: \"null\", contentType: \"application/json\", status: 400)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationPostgresTests.ExpiryIsRecheckedAfterWaitingForRecipientLock",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.OverdueWorkBlocksSameEmployeeButDoesNotDoubleCountAreaAndExplicitCancelReleasesExecution",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.ConcurrentIdenticalHttpRequestsHaveOne201AndOne200AndIdenticalBodies",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.LegacyShortPasswordsStillAuthenticateWithoutHashOrSecurityStampChanges(length: 1)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationPostgresTests.RegistrationCreatesIdentityAndVerificationOnlyWithoutConsumingInvitation",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ReschedulingAndCancellationCheckVersionsAndReleaseResourcesAtomically",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.AuthHttpTests.AllNewAccountEntrypointsRejectShortPasswordsBeforeDatabaseAccess(path: \"/api/v1/auth/customers/register\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.FinanceHttpPostgresTests.FailedExpenseReplacementRollsBackItsAlreadyInsertedReversal",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.BusinessSettingsPostgresTests.ConcurrentEditorsGetOneWinnerAndNoLostUpdate",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationHttpTests.InvitationOperationsRequireAuthenticationAndRegistrationValidatesInput",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.ConcurrentReadersCannotTakeTheSameMessageTwice",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.NewRegistrationPasswordBoundariesDoNotLeavePartialRecords(business: True, length: 1025, accepted: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.NonDevelopmentDoesNotRegisterRouteEvenWithMemorySenderInTestDI(environment: \"Staging\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.CustomerAndEmployeeCannotReadOrMutateOwnerScheduling",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.AuthHttpTests.MalformedJsonIsSafeAndTurkish",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.ConcurrentStageStartsAndCompletionsMutateOnlyOnceAndOwnerCanResolveInterruptedWork",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.StaleVersionsAndCapacityEmployeeConflictsHaveDeterministic409Responses",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"127.0.0.1\", header: \"X-Forwarded-For\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.InternalSchedulingFailureProducesSafe500ProblemDetails",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.NonDevelopmentDoesNotRegisterRouteEvenWithMemorySenderInTestDI(environment: \"Production\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.LoopbackTakesLatestMessageOnceWithoutConsumingOtherRecipient(peer: \"127.0.0.1\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.ConcurrentEditsAndArchiveRaceNeverSilentlyOverwrite",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationPostgresTests.ConcurrentCreationAndAcceptanceAreSingleUseAndEmployeeOnly",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"closed\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.DuplicateAndConcurrentRegistrationsHaveIdenticalAcknowledgementsAndNoOrphanBusinesses",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.DatabasePriceCurrencyEstimateAndForeignKeyChecksProtectWrites",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerVehiclePostgresTests.RequiredOwnershipForeignKeysAndRestrictDeletesAreEnforced",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerVehiclePostgresTests.OwnerCrudVehicleNormalizationSearchAndPaginationPersist",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.StagedConfigurationCanStartWithoutLegacyRequirementAndForeignAreaNeverPartiallyWrites",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.UnknownWrongAndUnverifiedAccountsReturnIdenticalLoginFailures",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ServerEnforcesOpeningAndExactClosingIndependentlyOfEmployeeCoverage(time: \"2030-01-02T19:31\", fault: \"outsideHours\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.RegistrationIsUnverifiedAndOwnerGrantBelongsOnlyToCreatedBusiness",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"127.0.0.1\", header: \"Via\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.StagedRescheduleConflictPreservesOriginalAndSuccessMovesAllStageReservations",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.InvalidShapesRequiredIdempotencyAndVersionsAndBoundsReturnSafe400",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationHttpTests.InvalidVerificationIsGenericTurkishAndDoesNotReturnSubmittedToken",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.InactiveResourcesAndMismatchedLocalCustomerCannotBeBooked",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.DevelopmentWithSmtpDoesNotRegisterMailboxRoute",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.ExactTwoHourBoundaryAllowsChangeAndOneTickLaterPreservesConfirmedAppointment",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.BusinessSpecificCutoffAndUnconfiguredHoursFailClosed",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.BusinessSettingsPostgresTests.SameOwnerMultipleBusinessesAreIndependentAndRevocationIsRechecked",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"timezone\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerVehiclePostgresTests.AccountVehiclesStayOwnedAndDuplicatesDoNotLinkAccountsOrLocalRecords",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.EventPersistenceFailureRollsBackStageAndRootVersion",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.BusinessSettingsPostgresTests.InvalidAndMalformedSchedulesFailWithoutPartialWrites",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationPostgresTests.ResendRevokesOldTokenAndConcurrentResendsObserveSharedCooldown",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"lateOpening\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.FinanceHttpPostgresTests.LocalDateRangesAreHalfOpenAndMalformedAmountsAndArchivedMethodsFailClosed",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ServerEnforcesOpeningAndExactClosingIndependentlyOfEmployeeCoverage(time: \"2030-01-02T19:30\", fault: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"2001:db8::1\", header: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ConcurrentLastSlotHasOneWinnerWithIndependentConnections",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerVehiclePostgresTests.MultiBusinessOwnerScopesAndGrantRevocationAreRechecked",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.DiscoverBookAndOwnerAgendaKeepOwnershipSeparateAndSafeReplayReturnsCurrentState",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.NewRegistrationPasswordBoundariesDoNotLeavePartialRecords(business: True, length: 12, accepted: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ConcurrentHoursChangeAndBookingCannotBothInvalidateEachOther",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.CompatibleHoursAllowExactBoundariesAndCancellationExplicitlyResolvesConflict",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.InvalidInputDoesNotConsumeMessage(body: \"{\\\"email\\\":\\\"invalid\\\"}\", contentType: \"application/json\", status: 400)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.DatabaseGuardsRejectCapacityIntervalsSnapshotAndHistoryMutation",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.HoursConflictHasDistinctSafeHttpCodeAndNeverChangesTheAppointment",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.NewRegistrationPasswordBoundariesDoNotLeavePartialRecords(business: False, length: 12, accepted: True)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.CancelledOrderRetainsItsPlannedTimeAfterExplicitAppointmentRescheduling",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.ContextAuthorizationPostgresTests.CurrentGrantsAreIsolatedAndRemovalOrRevocationAppliesEvenInSameScope",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"127.0.0.1\", header: \"X-Original-For\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ActualPeakAndHalfOpenAdjacencyAreUsedInsteadOfOverlapCount",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.DuplicateMembershipIsRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"::ffff:127.0.0.1\", header: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.PersistenceModelTests.ConcurrentTokenConsumptionCannotSilentlyOverwrite",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.WorkAreaCrudVersionsAndCapacityArchiveGuardsAreExposed",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.PublishedCatalogIsTenantScopedAndHasOnlyAvailableSafeFields",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.RotationRejectsSessionExpiredWhileWaitingForLock",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CoreAuthenticationPostgresTests.NewRegistrationPasswordBoundariesDoNotLeavePartialRecords(business: True, length: 11, accepted: False)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerVehiclePostgresTests.InvalidRequestsAreRejectedWithoutPartialRecords",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingHttpPostgresTests.CalendarUsesBusinessLocalDatesAndReturnsUtcInstantsWithBoundedPages",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.EmployeeOwnerAndTenantBoundariesAreEnforcedAndPricesAreNotExposed",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: null, header: null)",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.SameCustomerBooksOwnedVehicleAcrossBusinessesWithoutLeakingEitherHistory",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.SchedulingPostgresTests.ConfigurationGuardsKeepExistingReservationsCovered",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.CatalogPostgresTests.ListsBatchOnlyReturnedServicesAndPreservePagingAndTenantIsolation",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.FinanceHttpPostgresTests.OnlyCurrentOwnerCanReadOrWriteAndForeignRelationshipsAreRejected",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationPostgresTests.UpgradeMigrationRetainsOnlyNewestLegacyPendingToken",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.FinanceHttpPostgresTests.ConcurrentPaymentsCannotOverpayAndPriceChangesDoNotRewriteAmounts",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.DevelopmentEmailHttpTests.RejectsUnknownNonLoopbackAndProxyRequestsWithoutTakingMessage(peer: \"::1\", header: \"Forwarded\")",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.InvitationPostgresTests.ReplacementRevocationEmailMismatchAndTenantAuthorizationAreEnforced",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationHttpTests.ResendValidatesEmailWithoutCheckingAccountExistence",
+    "status": "Passed"
+  },
+  {
+    "name": "WashFlow.IntegrationTests.EmailVerificationPostgresTests.DuplicateRegistrationDoesNotGenerateExtraPendingTokensOrMemberships",
+    "status": "Passed"
+  }
+]
