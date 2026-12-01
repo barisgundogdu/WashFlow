@@ -21,6 +21,7 @@ import 'features/invitations/data/api_owner_invitation_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   const configured = String.fromEnvironment('API_BASE_URL');
+  const qaScope = String.fromEnvironment('WASHFLOW_QA_SESSION_SCOPE');
   if (configured.isEmpty) {
     runApp(
       const WashFlowApp(
@@ -33,7 +34,9 @@ Future<void> main() async {
   try {
     final service = ApiAuthService(
       baseUrl: Uri.parse(configured),
-      store: const SecureTokenStore(),
+      store: qaScope.isEmpty
+          ? const SecureTokenStore()
+          : const SecureTokenStore.isolated(qaScope),
     );
     final result = await service.restoreSession();
     runApp(
