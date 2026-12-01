@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../auth/domain/auth_service.dart';
+import '../../auth/domain/new_password_policy.dart';
 import '../../auth/domain/context_service.dart';
 import '../../auth/domain/session_service.dart';
 import '../domain/invitation_redemption_service.dart';
@@ -170,12 +171,15 @@ class InvitationRedemptionController extends ChangeNotifier {
     if (fullName.trim().isEmpty ||
         fullName.trim().length > 200 ||
         email.trim().isEmpty ||
-        email.trim().length > 320 ||
-        password.trim().isEmpty ||
-        password.length > 1024) {
+        email.trim().length > 320) {
       message = redemptionErrorMessage(
         AuthError(code: AuthErrorCode.validation),
       );
+      _notify();
+      return;
+    }
+    if (!NewPasswordPolicy.isValid(password)) {
+      message = NewPasswordPolicy.message;
       _notify();
       return;
     }

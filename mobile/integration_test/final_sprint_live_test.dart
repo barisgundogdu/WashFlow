@@ -28,6 +28,10 @@ import 'package:washflow/features/work_orders/work_order_screen.dart';
 // Opt-in real socket test. A NEW database on the disposable container must back this URL.
 // No normal app token-store access, database reset, response-body or credential diagnostics.
 const base = String.fromEnvironment('FINAL_SPRINT_API_URL');
+const qaPrefix = String.fromEnvironment(
+  'FINAL_QA_PREFIX',
+  defaultValue: 'Sprint Prova',
+);
 
 class MemorySession implements TokenStore {
   String? value;
@@ -144,6 +148,27 @@ Widget app(ApiAuthService auth) => WashFlowApp(
   ),
   financeService: ApiFinanceService(apiClient: auth.apiClient, session: auth),
 );
+
+// Exercise the actual login form without reading or changing the demo Keychain.
+Future<void> loginThroughUi(
+  WidgetTester t,
+  ApiAuthService auth,
+  String email,
+  String password,
+) async {
+  await t.pumpWidget(const SizedBox.shrink());
+  ok(await auth.logout());
+  await t.pumpWidget(app(auth));
+  await settleApi(t);
+  await t.enterText(find.byKey(const ValueKey('email')), email);
+  await t.enterText(find.byKey(const ValueKey('password')), password);
+  final submit = find.byKey(const ValueKey('submit'));
+  await t.ensureVisible(submit);
+  await t.tap(submit);
+  await settleApi(t);
+  expect(find.byKey(const ValueKey('password')), findsNothing);
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
@@ -160,12 +185,12 @@ void main() {
       final ownerEmail = 'owner-$suffix@example.test',
           customerEmail = 'customer-$suffix@example.test',
           employeeEmail = 'employee-$suffix@example.test',
-          businessName = 'Sprint Prova $suffix';
+          businessName = '$qaPrefix $suffix';
       ok(
         await owner.registerBusiness(
           BusinessRegistrationRequest(
             businessName: businessName,
-            ownerFullName: 'Prova sahibi',
+            ownerFullName: '$qaPrefix sahibi',
             email: ownerEmail,
             password: password,
           ),
@@ -176,8 +201,8 @@ void main() {
         await owner.login(LoginRequest(email: ownerEmail, password: password)),
       );
       for (final pair in [
-        (auth: customer, email: customerEmail, name: 'Prova müşterisi'),
-        (auth: employee, email: employeeEmail, name: 'Prova çalışanı'),
+        (auth: customer, email: customerEmail, name: '$qaPrefix müşterisi'),
+        (auth: employee, email: employeeEmail, name: '$qaPrefix çalışanı'),
       ]) {
         ok(
           await pair.auth.registerCustomer(
@@ -333,6 +358,8 @@ void main() {
       debugPrint(
         'LIVE: actual accounts, published service, ordered resources and owned vehicle configured.',
       );
+      await loginThroughUi(t, customer, customerEmail, password);
+      await capture(t, 'customer-authenticated');
       await t.pumpWidget(app(customer));
       await settleApi(t);
       await click(t, 'Randevularım ve işletmeler');
@@ -421,10 +448,17 @@ void main() {
           (name: 'İç temizlik', minutes: 1),
         ], workRequestId()),
       );
-      await t.pumpWidget(app(owner));
+      await loginThroughUi(t, owner, ownerEmail, password);
+      await settleApi(t);
+      await click(t, 'Planlama ve randevular');
+      expect(find.text('34 LIVE 25'), findsWidgets);
+      await capture(t, 'owner-calendar');
+      // WidgetTester's pageBack searches the English tooltip, unlike this Turkish UI.
+      await t.tap(find.byTooltip('Geri'));
       await settleApi(t);
       await click(t, 'İş emirleri');
       expect(find.textContaining('34 LIVE 25'), findsWidgets);
+      await capture(t, 'owner-assigned-order');
       final wait = booking.start.difference(DateTime.now().toUtc());
       if (wait > Duration.zero) {
         debugPrint('LIVE: waiting for the real planned start.');
@@ -436,6 +470,12 @@ void main() {
         apiClient: employee.apiClient,
         session: employee,
       );
+      await loginThroughUi(t, employee, employeeEmail, password);
+      await click(t, '$businessName · Çalışan');
+      await capture(t, 'employee-authenticated');
+      await click(t, 'Atanan işlerim');
+      expect(find.textContaining('34 LIVE 25'), findsWidgets);
+      await capture(t, 'employee-assigned-list');
       Widget detail(bool ownerMode) => MaterialApp(
         debugShowCheckedModeBanner: false,
         home: WorkOrderDetailScreen(
@@ -453,6 +493,13 @@ void main() {
       await click(t, 'Onayla');
       expect(find.text('Aşamayı tamamla'), findsOneWidget);
       expect(find.textContaining('kaldı'), findsWidgets);
+      await capture(t, 'employee-countdown');
+      debugPrint('LIVE_BACKGROUND: employee-countdown');
+      await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 6)));
+      await settleApi(t);
+      expect(find.text('Aşamayı tamamla'), findsOneWidget);
+      expect(find.textContaining('kaldı'), findsWidgets);
+      await capture(t, 'employee-resumed-countdown');
       await t.pumpWidget(const SizedBox.shrink());
       await t.pumpWidget(detail(false));
       await settleApi(t);
@@ -490,6 +537,7 @@ void main() {
         completed.stages.every((stage) => stage.status == 'Completed'),
         isTrue,
       );
+      await capture(t, 'employee-completed');
       final finance = ApiFinanceService(
         apiClient: owner.apiClient,
         session: owner,
@@ -513,6 +561,16 @@ void main() {
       await click(t, 'Onayla');
       await click(t, 'Özet');
       await capture(t, 'finance-report');
+      final unpaid = find.text('300,00 TL');
+      await t.scrollUntilVisible(
+        unpaid,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.ensureVisible(unpaid);
+      await t.pumpAndSettle();
+      expect(unpaid, findsOneWidget);
+      await capture(t, 'finance-unpaid-balance');
       final report = ok(await finance.report(business.businessId));
       expect(report.totals['earnedRevenue']!.wire, '450.00');
       expect(report.totals['collectedPayments']!.wire, '150.00');
@@ -526,6 +584,7 @@ void main() {
       await click(t, 'Randevularım');
       await click(t, 'Geçmiş randevular');
       expect(find.textContaining('Tamamlandı'), findsWidgets);
+      await capture(t, 'customer-completed-history');
       expect(t.takeException(), isNull);
       debugPrint(
         'LIVE PASSED: customer → owner calendar → ordered employee countdown/overdue/completion → partial payment + expense → exact finance → own history. Existing demo untouched.',

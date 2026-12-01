@@ -1,0 +1,21 @@
+{
+  "exitCode": 0,
+  "screenshots": [
+    "customer-authenticated",
+    "customer-completed-history",
+    "customer-confirmed",
+    "employee-assigned-list",
+    "employee-authenticated",
+    "employee-completed",
+    "employee-countdown",
+    "employee-overdue",
+    "employee-resumed-countdown",
+    "finance-report",
+    "finance-unpaid-balance",
+    "owner-assigned-order",
+    "owner-calendar",
+    "owner-warning"
+  ],
+  "device": "B46C9E93-8E89-47E1-AA7F-DA92D7C7987C",
+  "isolatedApi": "http://127.0.0.1:5199"
+}

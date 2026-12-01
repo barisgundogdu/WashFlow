@@ -1,0 +1,17 @@
+{
+  "runId": 46621813508,
+  "url": "https://github.com/barisgundogdu/WashFlow/actions/runs/46621813508",
+  "headSha": "868080d44a079184d050d42863e27abc2b4f5834",
+  "status": "completed",
+  "conclusion": "success",
+  "backend": {
+    "unitPassed": 263,
+    "integrationPassed": 203,
+    "skipped": 0
+  },
+  "flutter": {
+    "passed": 381,
+    "analysis": "No issues found"
+  },
+  "note": "Verified run for first published code/evidence commit. Later native-only assertions and documentation use subsequent head checks."
+}

@@ -1,0 +1,154 @@
+{
+  "originalAll34TableChecksumsAndSchemaUnchanged": true,
+  "existingUntrackedFilesUnchanged": true,
+  "cloneLegacyRowsUnchanged": {
+    "AppointmentEvents": {
+      "legacyPreserved": 9,
+      "afterCount": 25
+    },
+    "AppointmentResourceReservations": {
+      "legacyPreserved": 14,
+      "afterCount": 70
+    },
+    "AppointmentStages": {
+      "legacyPreserved": 0,
+      "afterCount": 28
+    },
+    "Appointments": {
+      "legacyPreserved": 6,
+      "afterCount": 20
+    },
+    "BusinessMembershipRoles": {
+      "legacyPreserved": 5,
+      "afterCount": 15
+    },
+    "BusinessMemberships": {
+      "legacyPreserved": 5,
+      "afterCount": 15
+    },
+    "BusinessServices": {
+      "legacyPreserved": 3,
+      "afterCount": 8
+    },
+    "Businesses": {
+      "legacyPreserved": 3,
+      "afterCount": 8
+    },
+    "CustomerProfiles": {
+      "legacyPreserved": 2,
+      "afterCount": 20
+    },
+    "DeviceSessions": {
+      "legacyPreserved": 15,
+      "afterCount": 53
+    },
+    "EmailVerificationTokens": {
+      "legacyPreserved": 6,
+      "afterCount": 29
+    },
+    "EmployeeAvailabilities": {
+      "legacyPreserved": 7,
+      "afterCount": 12
+    },
+    "EmployeeInvitations": {
+      "legacyPreserved": 3,
+      "afterCount": 8
+    },
+    "Expenses": {
+      "legacyPreserved": 0,
+      "afterCount": 4
+    },
+    "LocalCustomers": {
+      "legacyPreserved": 3,
+      "afterCount": 3
+    },
+    "LocalVehicles": {
+      "legacyPreserved": 3,
+      "afterCount": 3
+    },
+    "ManualIncomes": {
+      "legacyPreserved": 0,
+      "afterCount": 0
+    },
+    "OwnedVehicles": {
+      "legacyPreserved": 1,
+      "afterCount": 14
+    },
+    "PasswordResetTokens": {
+      "legacyPreserved": 0,
+      "afterCount": 0
+    },
+    "PaymentMethods": {
+      "legacyPreserved": 0,
+      "afterCount": 12
+    },
+    "Payments": {
+      "legacyPreserved": 0,
+      "afterCount": 4
+    },
+    "RefreshTokens": {
+      "legacyPreserved": 86,
+      "afterCount": 125
+    },
+    "SchedulingCreateReceipts": {
+      "legacyPreserved": 6,
+      "afterCount": 20
+    },
+    "ServiceOfferings": {
+      "legacyPreserved": 4,
+      "afterCount": 9
+    },
+    "ServiceSchedulingRequirements": {
+      "legacyPreserved": 3,
+      "afterCount": 8
+    },
+    "ServiceStageTemplates": {
+      "legacyPreserved": 0,
+      "afterCount": 10
+    },
+    "Users": {
+      "legacyPreserved": 5,
+      "afterCount": 28
+    },
+    "WeeklyOpeningDays": {
+      "legacyPreserved": 14,
+      "afterCount": 49
+    },
+    "WorkAreas": {
+      "legacyPreserved": 4,
+      "afterCount": 14
+    },
+    "WorkOrderEvents": {
+      "legacyPreserved": 0,
+      "afterCount": 21
+    },
+    "WorkOrderStages": {
+      "legacyPreserved": 0,
+      "afterCount": 10
+    },
+    "WorkOrders": {
+      "legacyPreserved": 0,
+      "afterCount": 5
+    },
+    "WorkStageAssignments": {
+      "legacyPreserved": 0,
+      "afterCount": 10
+    },
+    "__EFMigrationsHistory": {
+      "legacyPreserved": 11,
+      "afterCount": 11
+    }
+  },
+  "catalog": {
+    "foreignKeys": 71,
+    "unvalidatedConstraints": 0,
+    "invalidIndexes": 0,
+    "userTriggers": 10,
+    "disabledUserTriggers": 0
+  },
+  "originalTestWash": {
+    "businesses": 1,
+    "services": 2,
+    "appointments": 2
+  }
+}

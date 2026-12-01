@@ -1,0 +1,32 @@
+from pathlib import Path
+import json,os,subprocess,time,re,sys
+os.umask(0o077)
+root=Path('/Users/barisgundogdu/Developer/WashFlow')
+out=Path(json.loads(Path('/private/tmp/washflow-final-qa-current.json').read_text())['directory'])
+if len(sys.argv)>1:
+ out=out/sys.argv[1];out.mkdir(exist_ok=False)
+device='B46C9E93-8E89-47E1-AA7F-DA92D7C7987C'
+shots=out/'screenshots';shots.mkdir(exist_ok=True)
+with (out/'ios-live.log').open('x') as log:
+ p=subprocess.Popen(['flutter','test','integration_test/final_sprint_live_test.dart','-d',device,'--no-pub','--dart-define=FINAL_SPRINT_API_URL=http://127.0.0.1:5199','--dart-define=FINAL_QA_PREFIX=QA-20261201','--reporter','expanded'],cwd=root/'mobile',stdout=log,stderr=subprocess.STDOUT)
+ seen=set();backgrounded=False
+ while p.poll() is None:
+  data=(out/'ios-live.log').read_text(errors='replace')
+  if 'LIVE_BACKGROUND: employee-countdown' in data and not backgrounded:
+   backgrounded=True
+   r=subprocess.run(['xcrun','simctl','launch',device,'com.apple.mobilesafari','about:blank'],capture_output=True)
+   assert r.returncode==0
+   time.sleep(2)
+   r=subprocess.run(['xcrun','simctl','launch',device,'com.example.washflow'],capture_output=True)
+   assert r.returncode==0
+   (out/'native-background.json').write_text(json.dumps({'openedOtherApp':True,'returnedToSameRunningWashFlow':True,'simulatedLifecycleOnly':False})+'\n')
+   print('Actual simulator background/foreground completed',flush=True)
+  for name in re.findall(r'LIVE_CAPTURE: ([a-z-]+)',data):
+   if name in seen:continue
+   seen.add(name)
+   r=subprocess.run(['xcrun','simctl','io',device,'screenshot',str(shots/(name+'.png'))],capture_output=True)
+   print(json.dumps({'checkpoint':name,'screenshotExit':r.returncode}),flush=True)
+  time.sleep(.2)
+ result={'exitCode':p.returncode,'screenshots':sorted(seen),'device':device,'isolatedApi':'http://127.0.0.1:5199'}
+ (out/'ios-result.json').write_text(json.dumps(result,indent=2)+'\n')
+ print(json.dumps(result),flush=True);sys.exit(p.returncode)
