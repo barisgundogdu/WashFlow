@@ -214,6 +214,7 @@ Prices differ for SUV, commercial/pickup, minivan, and motorcycle categories. Th
 | NFR-12 | Public business discovery exposes only intended published information, not tenant financial or employee data. | Public API disclosure tests |
 | NFR-13 | Customer identity and tenant-local records are linked only after verified authorization. | Account linking tests |
 | NFR-14 | Role/context switching does not bypass backend authorization. | Role-switch security tests |
+| NFR-15 | Newly chosen passwords require 12–1024 characters, including customer, owner and invitation registration and any future password change/reset flow. Preserve existing password hashes and login compatibility; no forced resets. Approved by the project owner on 2026-12-01. | New-password boundary, no-partial-write, legacy-login and Turkish Flutter validation tests; password change/reset flows remain unimplemented. |
 
 **Initial implementation assumption:** Internet connectivity is required for the MVP. Offline synchronization is a potential future feature. Sensitive personal data collection and retention rules must be reviewed before deployment.
 

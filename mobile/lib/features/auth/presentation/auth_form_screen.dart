@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../domain/new_password_policy.dart';
+
 import '../../../app/routing/app_router.dart';
 import '../../../app/widgets/inline_error.dart';
 import '../domain/auth_submission.dart';
@@ -133,6 +135,7 @@ class _AuthFormScreenState extends State<AuthFormScreen> {
       },
       decoration: InputDecoration(
         labelText: confirmation ? 'Şifre tekrarı' : 'Şifre',
+        helperText: !_login && !confirmation ? NewPasswordPolicy.message : null,
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
           tooltip: hidden ? 'Şifreyi göster' : 'Şifreyi gizle',
@@ -156,6 +159,9 @@ class _AuthFormScreenState extends State<AuthFormScreen> {
         }
         if (confirmation && value != _password.text) {
           return 'Şifreler eşleşmiyor.';
+        }
+        if (!_login && !confirmation && !NewPasswordPolicy.isValid(value)) {
+          return NewPasswordPolicy.message;
         }
         return null;
       },

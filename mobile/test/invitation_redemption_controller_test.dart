@@ -30,6 +30,22 @@ void main() {
     session.dispose();
   });
 
+  test(
+    'short invitation registration stays editable without sending a request',
+    () async {
+      await controller.begin(redemptionFixture());
+      controller.showRegistration();
+      await controller.register(
+        fullName: 'QA kişi',
+        email: 'qa@example.test',
+        password: 'x' * 11,
+      );
+      expect(service.registrations, 0);
+      expect(controller.step, RedemptionStep.registration);
+      expect(controller.message, contains('en az 12'));
+    },
+  );
+
   test('existing signed-in account requires explicit acceptance, then discards credential and reloads contexts', () async {
     session.signedIn = true;
     await controller.begin(redemptionFixture());
@@ -52,7 +68,7 @@ void main() {
       await controller.register(
         fullName: 'Test',
         email: 'new@example.test',
-        password: 'fixture',
+        password: 'new test password',
       );
       expect(controller.step, RedemptionStep.verification);
       expect(controller.authenticated, isFalse);
@@ -112,12 +128,12 @@ void main() {
     final first = controller.register(
       fullName: 'Test',
       email: 'a@example.test',
-      password: 'fixture',
+      password: 'new test password',
     );
     await controller.register(
       fullName: 'Test',
       email: 'a@example.test',
-      password: 'fixture',
+      password: 'new test password',
     );
     expect(service.registrations, 1);
     registration.complete(const AuthSuccess(null));
@@ -167,7 +183,7 @@ void main() {
     await controller.register(
       fullName: 'Test',
       email: 'a@example.test',
-      password: 'fixture',
+      password: 'new test password',
     );
     expect(controller.registrationUncertain, isTrue);
     expect(service.registrations, 1);
@@ -206,7 +222,7 @@ void main() {
       final pending = controller.register(
         fullName: 'Test',
         email: 'a@example.test',
-        password: 'fixture',
+        password: 'new test password',
       );
       controller.cancel();
       registration.complete(const AuthSuccess(null));

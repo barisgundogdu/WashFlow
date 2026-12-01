@@ -413,8 +413,14 @@ void main() {
         find.byKey(const ValueKey('email')),
         'a@example.com',
       );
-      await tester.enterText(find.byKey(const ValueKey('password')), 'p');
-      await tester.enterText(find.byKey(const ValueKey('confirmation')), 'p');
+      await tester.enterText(
+        find.byKey(const ValueKey('password')),
+        'new test password',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('confirmation')),
+        'new test password',
+      );
       await tester.ensureVisible(find.byKey(const ValueKey('submit')));
       await tester.tap(find.byKey(const ValueKey('submit')));
       await tester.pumpAndSettle();
