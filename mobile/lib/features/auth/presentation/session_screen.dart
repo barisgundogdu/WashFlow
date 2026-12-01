@@ -1,3 +1,5 @@
+import '../../employees/employees.dart';
+import '../../employees/employee_screen.dart';
 import '../../finance/finance.dart';
 import '../../finance/finance_screen.dart';
 import '../../customer_booking/customer_booking.dart';
@@ -43,6 +45,7 @@ class SessionScreen extends StatefulWidget {
     this.workOrderService,
     this.customerBookingService,
     this.financeService,
+    this.employeeService,
     this.redemptionEnabled = false,
   });
   final SessionService? service;
@@ -54,6 +57,7 @@ class SessionScreen extends StatefulWidget {
   final WorkOrderService? workOrderService;
   final CustomerBookingService? customerBookingService;
   final FinanceService? financeService;
+  final EmployeeService? employeeService;
   final CustomerVehicleService? customerVehicleService;
   final bool redemptionEnabled;
   @override
@@ -107,6 +111,7 @@ class _SessionScreenState extends State<SessionScreen>
         !identical(oldWidget.schedulingService, widget.schedulingService) ||
         !identical(oldWidget.workOrderService, widget.workOrderService) ||
         !identical(oldWidget.financeService, widget.financeService) ||
+        !identical(oldWidget.employeeService, widget.employeeService) ||
         !identical(
           oldWidget.customerBookingService,
           widget.customerBookingService,
@@ -202,6 +207,9 @@ class _SessionScreenState extends State<SessionScreen>
         : controller.logout;
     if (owner && selected != null) {
       return OwnerHomeScreen(
+        onEmployees: widget.employeeService == null
+            ? null
+            : () => _openOwner('/employees'),
         onFinance: widget.financeService == null
             ? null
             : () => _openOwner('/finance'),
@@ -351,6 +359,7 @@ class _SessionScreenState extends State<SessionScreen>
         (switch (route) {
           '/work-orders' => widget.workOrderService == null,
           '/finance' => widget.financeService == null,
+          '/employees' => widget.employeeService == null,
           '/employee-invitations' => widget.invitationService == null,
           '/business-settings' => widget.settingsService == null,
           '/service-catalog' => widget.catalogService == null,
@@ -441,6 +450,20 @@ class _SessionScreenState extends State<SessionScreen>
                         selected.id.split(':').last,
                       ),
                       isCurrent: () => currentScope(ExperienceRole.customer),
+                      onAuthorizationFailure: (error) =>
+                          controller.handleAuthorizationFailure(
+                            error,
+                            generation: generation,
+                          ),
+                    );
+                  }
+                  if (settings.name == '/employees' &&
+                      currentOwner() &&
+                      widget.employeeService != null) {
+                    return EmployeeScreen(
+                      service: widget.employeeService!,
+                      business: selected.business!.businessId,
+                      isCurrent: currentOwner,
                       onAuthorizationFailure: (error) =>
                           controller.handleAuthorizationFailure(
                             error,
