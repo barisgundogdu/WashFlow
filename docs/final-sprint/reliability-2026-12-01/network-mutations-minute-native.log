@@ -1,0 +1,9 @@
+00:00 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/integration_test/network_mutations_live_test.dart
+Xcode build done.                                           24,8s
+00:00 +0: real lost booking and finance responses keep safe explicit idempotent retries
+LIVE_CAPTURE: lost-booking-response-pending
+LIVE_CAPTURE: booking-recovered-same-reservation
+LIVE_CAPTURE: lost-finance-response-pending
+LIVE_CAPTURE: finance-recovered-one-entry
+00:34 +1: (tearDownAll)
+00:35 +1: All tests passed!

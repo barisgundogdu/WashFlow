@@ -1,0 +1,449 @@
+00:00 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart
+00:01 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart
+00:02 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart
+00:02 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_service_test.dart
+00:02 +0: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_service_test.dart: hours conflict explains explicit resolution without exposing server text
+00:02 +1: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_service_test.dart: hours conflict explains explicit resolution without exposing server text
+00:02 +2: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_service_test.dart: hours conflict explains explicit resolution without exposing server text
+00:02 +3: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_service_test.dart: hours conflict explains explicit resolution without exposing server text
+00:02 +4: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +5: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +6: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +7: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +8: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +9: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +10: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +11: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +12: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +13: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +14: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +15: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +16: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +17: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +18: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +19: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +20: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +21: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +22: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +23: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +24: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +25: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +26: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: adapter scopes slots and rejects foreign owned vehicle
+00:02 +27: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_controller_test.dart: ... returns to active flow login while retaining credential, never silently retrying
+00:02 +28: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_controller_test.dart: ... returns to active flow login while retaining credential, never silently retrying
+00:02 +29: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_service_test.dart: 429 safely mapped
+00:02 +30: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: create accepts replay 200 and retains original request id
+00:02 +31: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: create accepts replay 200 and retains original request id
+00:02 +32: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +33: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +34: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +35: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +36: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +37: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +38: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +39: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +40: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +41: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +42: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +43: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +44: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +45: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +46: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +47: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +48: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +49: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +50: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:02 +51: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +51: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +52: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +53: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +54: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +55: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +56: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +57: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +58: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +59: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +60: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +61: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +62: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +63: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +64: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +65: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +66: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +67: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +68: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +69: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +70: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +71: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +72: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:03 +73: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:04 +73: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:05 +73: /Users/barisgundogdu/Developer/WashFlow/mobile/test/new_password_policy_test.dart: AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries
+00:05 +74: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_booking_test.dart: select business own car and price before explicit confirmation
+00:05 +75: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:06 +75: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:06 +76: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:06 +77: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:06 +78: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:07 +78: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:07 +79: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:07 +80: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:07 +81: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:07 +82: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:07 +83: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +83: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +84: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +85: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +86: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +87: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +88: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +89: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +90: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +91: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:08 +92: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:09 +92: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:09 +93: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:09 +94: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:09 +95: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:09 +96: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +97: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +98: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +99: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +100: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +101: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +102: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +103: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +104: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +105: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +106: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +107: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +108: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +109: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +110: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +111: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +112: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +113: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:10 +114: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:11 +114: /Users/barisgundogdu/Developer/WashFlow/mobile/test/customer_vehicle_widget_test.dart: Owner creates customer opens details and adds edits archives local vehicle
+00:11 +115: /Users/barisgundogdu/Developer/WashFlow/mobile/test/catalog_widget_test.dart: unsupported text shows Turkish field feedback without saving
+00:11 +116: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:11 +117: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:11 +118: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:11 +119: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:11 +120: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:11 +121: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:12 +121: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:12 +122: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:12 +123: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +123: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +124: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +125: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +126: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +127: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +128: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +129: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +130: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +131: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +132: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +133: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:13 +134: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:14 +134: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:14 +135: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:14 +136: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:14 +137: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:15 +137: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:15 +138: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:15 +139: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:16 +139: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: Owner route revalidates selected business and saves actual settings
+00:16 +140: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:17 +140: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:17 +141: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:17 +142: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:17 +143: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:17 +144: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:17 +145: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:17 +146: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:18 +146: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:18 +147: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:18 +148: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant
+00:18 +149: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:18 +150: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:19 +150: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:19 +151: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:19 +152: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:19 +153: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:20 +153: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:20 +154: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:20 +155: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:21 +155: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: weekly editor shows seven days, closed flags and time input
+00:21 +156: /Users/barisgundogdu/Developer/WashFlow/mobile/test/catalog_widget_test.dart: only server-authorized Owner navigation opens catalog and logout clears it
+00:21 +157: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: new user uses invitation registration, shared verification, login and explicit acceptance
+00:21 +158: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: new user uses invitation registration, shared verification, login and explicit acceptance
+00:22 +158: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: new user uses invitation registration, shared verification, login and explicit acceptance
+00:22 +159: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: new user uses invitation registration, shared verification, login and explicit acceptance
+00:22 +160: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: new user uses invitation registration, shared verification, login and explicit acceptance
+00:22 +161: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: new user uses invitation registration, shared verification, login and explicit acceptance
+00:22 +162: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +162: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +163: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +164: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +165: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +166: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +167: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +168: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +169: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +170: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:23 +171: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:24 +171: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:24 +172: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:24 +173: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:24 +174: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:24 +175: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:24 +176: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:24 +177: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:25 +177: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:25 +178: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:25 +179: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_api_flow_test.dart: real adapters complete new-user flow with session-only secure storage and no credential URLs
+00:25 +180: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: API rejects foreign tenant entries and keeps server conflict reason
+00:25 +181: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: employee/customer and forged root settings route stay blocked false
+00:25 +182: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: context failure after confirmed acceptance allows only context retry, no duplicate accept
+00:25 +183: /Users/barisgundogdu/Developer/WashFlow/mobile/test/invitation_redemption_widget_test.dart: context failure after confirmed acceptance allows only context retry, no duplicate accept
+00:25 +184: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +185: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +186: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +187: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +188: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +189: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +190: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +191: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +192: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +193: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +194: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +195: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +196: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +197: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +198: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:25 +199: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +199: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +200: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +201: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +202: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +203: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +204: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +205: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +206: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +207: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +208: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +209: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:26 +210: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:27 +210: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:27 +211: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:28 +211: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:28 +212: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:28 +213: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: summary distinguishes earned collected and cash without double counting
+00:28 +214: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: back navigation requires discard confirmation
+00:29 +214: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: back navigation requires discard confirmation
+00:29 +215: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: back navigation requires discard confirmation
+00:29 +216: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: back navigation requires discard confirmation
+00:29 +217: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: back navigation requires discard confirmation
+00:29 +218: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: back navigation requires discard confirmation
+00:29 +219: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: back navigation requires discard confirmation
+00:29 +220: /Users/barisgundogdu/Developer/WashFlow/mobile/test/widget_test.dart: Welcome is Turkish and fits a small screen with large text
+00:30 +220: /Users/barisgundogdu/Developer/WashFlow/mobile/test/widget_test.dart: Welcome is Turkish and fits a small screen with large text
+00:31 +220: /Users/barisgundogdu/Developer/WashFlow/mobile/test/widget_test.dart: Welcome is Turkish and fits a small screen with large text
+00:31 +221: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +222: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +223: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +224: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +225: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +226: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +227: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +228: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +229: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense explicit confirmation persists decimal and supporting reference
+00:31 +230: /Users/barisgundogdu/Developer/WashFlow/mobile/test/auth_service_test.dart: App injection reaches form without changing Turkish unavailable behavior
+00:31 +231: /Users/barisgundogdu/Developer/WashFlow/mobile/test/auth_service_test.dart: App injection reaches form without changing Turkish unavailable behavior
+00:32 +231: /Users/barisgundogdu/Developer/WashFlow/mobile/test/auth_service_test.dart: App injection reaches form without changing Turkish unavailable behavior
+00:32 +232: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: partial payment shows remaining and chosen payment method
+00:32 +233: /Users/barisgundogdu/Developer/WashFlow/mobile/test/business_settings_widget_test.dart: settings remain usable with compact screen large text and keyboard
+00:32 +234: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +235: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +236: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +237: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +238: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +239: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +240: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +241: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +242: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +243: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +244: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +245: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +246: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +247: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +248: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +249: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +250: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +251: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +252: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +253: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +254: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +255: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +256: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +257: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +258: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +259: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +260: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +261: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +262: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +263: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +264: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +265: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +266: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +267: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +268: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:32 +269: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +269: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +270: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +271: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +272: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +273: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +274: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +275: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +276: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +277: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +278: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +279: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +280: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +281: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +282: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +283: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +284: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +285: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +286: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +287: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:33 +288: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:34 +288: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:34 +289: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:34 +290: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:34 +291: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:34 +292: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:34 +293: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:35 +293: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: owner entry revalidates context; empty list and record-only create success
+00:35 +294: /Users/barisgundogdu/Developer/WashFlow/mobile/test/finance_test.dart: expense correction retains original id and requires reason
+00:35 +295: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +295: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +296: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +297: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +298: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +299: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +300: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +301: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +302: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +303: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +304: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +305: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +306: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +307: /Users/barisgundogdu/Developer/WashFlow/mobile/test/employee_invitations_widget_test.dart: revoke requires confirmation; cancel is harmless; resend returns replacement ID
+00:36 +308: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:36 +309: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +309: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +310: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +311: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +312: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +313: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +314: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +315: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +316: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +317: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +318: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +319: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +320: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +321: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +322: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +323: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +324: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +325: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +326: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +327: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +328: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +329: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +330: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +331: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +332: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:37 +333: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:38 +333: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:38 +334: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:38 +335: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: owner recovers persisted request without new selections
+00:38 +336: /Users/barisgundogdu/Developer/WashFlow/mobile/test/verification_regression_test.dart: rapid callbacks before rebuild send one request while pending
+00:38 +337: /Users/barisgundogdu/Developer/WashFlow/mobile/test/verification_regression_test.dart: rapid callbacks before rebuild send one request while pending
+00:39 +337: /Users/barisgundogdu/Developer/WashFlow/mobile/test/verification_regression_test.dart: rapid callbacks before rebuild send one request while pending
+00:39 +338: /Users/barisgundogdu/Developer/WashFlow/mobile/test/verification_regression_test.dart: rapid callbacks before rebuild send one request while pending
+00:39 +339: /Users/barisgundogdu/Developer/WashFlow/mobile/test/verification_regression_test.dart: rapid callbacks before rebuild send one request while pending
+00:39 +340: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:39 +341: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:39 +342: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:39 +343: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:39 +344: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:39 +345: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:39 +346: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:39 +347: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:40 +347: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:40 +348: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:40 +349: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:40 +350: /Users/barisgundogdu/Developer/WashFlow/mobile/test/stage_template_test.dart: owner saves ordered stage durations, areas and staff using expected version
+00:40 +351: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +352: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +353: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +354: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +355: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +356: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +357: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +358: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +359: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +360: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +361: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +362: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:40 +363: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:41 +363: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:41 +364: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: settings menu opens all sections and agenda keeps pagination
+00:41 +365: /Users/barisgundogdu/Developer/WashFlow/mobile/test/owner_home_widget_test.dart: owner dashboard actions fit compact viewport at large text
+00:41 +366: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: booking validates then selects customer vehicle offering employee and previews
+00:41 +367: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: booking validates then selects customer vehicle offering employee and previews
+00:41 +367: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: booking from calendar loads detail despite delayed calendar refresh
+00:41 +368: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: booking from calendar loads detail despite delayed calendar refresh
+00:41 +368: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: detail initial loading failure and retry are visible
+00:41 +369: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: detail initial loading failure and retry are visible
+00:41 +369: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: booking timeout locks edits and retries identical key and payload
+00:42 +369: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: booking timeout locks edits and retries identical key and payload
+00:42 +370: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: booking timeout locks edits and retries identical key and payload
+00:42 +370: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: stale booking requires reloading catalog and vehicle before new attempt
+00:42 +371: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: stale booking requires reloading catalog and vehicle before new attempt
+00:42 +371: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: unconfirmed requirement prevents booking and failed vehicle options can retry
+00:42 +372: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: unconfirmed requirement prevents booking and failed vehicle options can retry
+00:42 +372: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: detail shows history; cancellation requires confirmation and current version
+00:42 +373: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: detail shows history; cancellation requires confirmation and current version
+00:42 +373: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: successful cancel does not claim a failed detail refresh succeeded
+00:42 +374: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: successful cancel does not claim a failed detail refresh succeeded
+00:42 +374: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: reschedule echoes version and refreshes details (conflict=false)
+00:42 +375: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: reschedule echoes version and refreshes details (conflict=false)
+00:42 +375: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: reschedule echoes version and refreshes details (conflict=true)
+00:43 +375: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: reschedule echoes version and refreshes details (conflict=true)
+00:43 +376: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: reschedule echoes version and refreshes details (conflict=true)
+00:43 +376: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: work area validates capacity and updates using version; archive confirmation
+00:43 +377: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: work area validates capacity and updates using version; archive confirmation
+00:43 +377: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: requirement selects API work area and explicit single stage confirmation
+00:43 +378: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: requirement selects API work area and explicit single stage confirmation
+00:43 +378: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: removed service on configuration refresh clears selection safely
+00:43 +379: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: removed service on configuration refresh clears selection safely
+00:43 +379: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: availability uses bounded business-local week and versioned UTC editor
+00:43 +380: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: availability uses bounded business-local week and versioned UTC editor
+00:43 +380: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: availability errors do not show empty success and can retry
+00:43 +381: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: availability errors do not show empty success and can retry
+00:43 +381: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: late options after disposal never update widget state
+00:43 +382: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: late options after disposal never update widget state
+00:43 +382: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: scheduling navigation is owner only (Owner)
+00:43 +383: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: scheduling navigation is owner only (Owner)
+00:43 +383: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: scheduling navigation is owner only (Employee)
+00:43 +384: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: scheduling navigation is owner only (Employee)
+00:43 +384: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: scheduling navigation is owner only (Customer)
+00:43 +385: /Users/barisgundogdu/Developer/WashFlow/mobile/test/scheduling_widget_test.dart: scheduling navigation is owner only (Customer)
+00:43 +385: All tests passed!

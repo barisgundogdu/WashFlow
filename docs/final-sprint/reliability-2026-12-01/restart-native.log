@@ -1,0 +1,6 @@
+00:00 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/integration_test/session_reliability_live_test.dart
+Xcode build done.                                           14,7s
+00:00 +0: real secure-storage process phase restart
+00:09 +0 -1: real secure-storage process phase restart [E]
+00:09 +0 -1: (tearDownAll)
+00:10 +0 -1: Some tests failed.

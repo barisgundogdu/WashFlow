@@ -1,0 +1,15 @@
+00:00 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/test/session_controller_test.dart
+00:00 +0: background resume retains role preference only after fresh server authorization
+00:00 +0 -1: background resume retains role preference only after fresh server authorization [E]
+  Expected: '22222222-2222-2222-2222-222222222222:33333333-3333-3333-3333-333333333333:employee'
+    Actual: <null>
+     Which: not an <Instance of 'String'>
+
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/session_controller_test.dart 39:5              main.<fn>
+
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /Users/barisgundogdu/Developer/WashFlow/mobile/test/session_controller_test.dart: background resume retains role preference only after fresh server authorization

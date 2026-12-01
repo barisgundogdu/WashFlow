@@ -1,0 +1,6 @@
+00:00 +0: loading /Users/barisgundogdu/Developer/WashFlow/mobile/integration_test/session_reliability_live_test.dart
+Xcode build done.                                           43,4s
+00:00 +0: real secure-storage process phase expiry
+LIVE_CAPTURE: secure-session-expired-token-recovered
+00:06 +1: (tearDownAll)
+00:08 +1: All tests passed!

@@ -1,0 +1,11 @@
+{
+  "phase": "network-mutations",
+  "exitCode": 0,
+  "actualSecureStorage": true,
+  "screenshots": [
+    "booking-recovered-same-reservation",
+    "finance-recovered-one-entry",
+    "lost-booking-response-pending",
+    "lost-finance-response-pending"
+  ]
+}
