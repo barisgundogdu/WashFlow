@@ -2,7 +2,7 @@
 
 ## Sürüm ve güvenli hedef
 
-Entegre uygulama: `feature/phase10-ui-ux`, `84d9a7d44c640bebc325b91035fd5bad91a0c285`; [entegrasyon CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46839718536). Launcher düzeltmesi ayrı `codex/final-demo-launcher` PR'sinde gözden geçirilir; otomatik merge yoktur. Bu runbook, launcher v2 kaynakları bulunan checkout içindir.
+Entegre uygulama: `feature/phase10-ui-ux`, `84d9a7d44c640bebc325b91035fd5bad91a0c285`; [entegrasyon CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46839718536). Doğrulanan launcher kaynak commit’i: `9af764a62f602765d6a3557c8cebab3a2f38d81f`; [PR #30](https://github.com/barisgundogdu/WashFlow/pull/30), `codex/final-demo-launcher`. Sonraki kanıt/dokümantasyon commit’leri PR head’inde izlenir; otomatik merge yoktur. [Launcher push CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46846606220), [PR CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46846680793); bu bağlantıların güncel sonucunu PR Checks üzerinden doğrulayın. Bu runbook, launcher v2 kaynakları bulunan checkout içindir.
 
 QA: `washflow_qa_p1_20261202_ce7e0a23`, `127.0.0.1:55440`, schema 11. Container `washflow-p1-qa-20261202-ce7e0a23`; cluster `7714608068893929515`; kalıcı volume `washflow-p1-qa-data-20261202-ce7e0a23`. Tam container ID özel config içinde ayrıca sabitlenmiştir.
 
