@@ -4,7 +4,7 @@
 
 Entegre uygulama: `feature/phase10-ui-ux`, `84d9a7d44c640bebc325b91035fd5bad91a0c285`; [entegrasyon CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46839718536). Doğrulanan launcher kaynak commit’i: `9af764a62f602765d6a3557c8cebab3a2f38d81f`; [PR #30](https://github.com/barisgundogdu/WashFlow/pull/30), `codex/final-demo-launcher`. Sonraki kanıt/dokümantasyon commit’leri PR head’inde izlenir; otomatik merge yoktur. [Launcher push CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46846606220), [PR CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46846680793); bu bağlantıların güncel sonucunu PR Checks üzerinden doğrulayın. Bu runbook, launcher v2 kaynakları bulunan checkout içindir.
 
-QA: `washflow_qa_p1_20261202_ce7e0a23`, `127.0.0.1:55440`, schema 11. Container `washflow-p1-qa-20261202-ce7e0a23`; cluster `7714608068893929515`; kalıcı volume `washflow-p1-qa-data-20261202-ce7e0a23`. Tam container ID özel config içinde ayrıca sabitlenmiştir.
+QA: `<QA_DATABASE_FROM_PRIVATE_CONFIG>`, `127.0.0.1:55440`, schema 11. Container `<QA_CONTAINER_FROM_PRIVATE_CONFIG>`; cluster `<QA_CLUSTER_ID_FROM_PRIVATE_CONFIG>`; kalıcı volume `<QA_VOLUME_FROM_PRIVATE_CONFIG>`. Tam container ID özel config içinde ayrıca sabitlenmiştir.
 
 Orijinal `washflow_phase9e_db:5432` kullanılmaz; eski 55439 reddedilir. Migration/reset/restore komutu çalıştırmayın. Simülatör veya Keychain silmeyin.
 
@@ -13,10 +13,12 @@ Orijinal `washflow_phase9e_db:5432` kullanılmaz; eski 55439 reddedilir. Migrati
 Launcher v2 checkout kökünde, Docker Desktop açıkken:
 
 ```sh
-python3 scripts/demo_launcher.py check --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
-python3 scripts/demo_launcher.py start --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
+# Yer tutucuyu mevcut doğrulanmış repo dışı QA config dosyanızın mutlak yoluyla değiştirin.
+export WASHFLOW_QA_CONFIG="/absolute/private/qa-runtime.json"
+python3 scripts/demo_launcher.py check --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
+python3 scripts/demo_launcher.py start --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
 curl --fail http://127.0.0.1:5080/health/ready
-python3 scripts/demo_launcher.py status --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
+python3 scripts/demo_launcher.py status --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
 ```
 
 Mevcut iPhone 18 Pro kullanılır. Flutter URL'si loopback 5080; QA oturumu ayrı secure-storage scope'tadır. Tekrarlı start sağlıklı sahipli süreçleri yeniden kullanır. API portu doluysa başka süreci kapatmadan açık hata verir.
@@ -24,14 +26,14 @@ Mevcut iPhone 18 Pro kullanılır. Flutter URL'si loopback 5080; QA oturumu ayr�
 Sunum sonunda:
 
 ```sh
-python3 scripts/demo_launcher.py stop --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
+python3 scripts/demo_launcher.py stop --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
 ```
 
 Bu işlem yalnız launcher'a ait API/Flutter/Runner'ı kapatır; PostgreSQL, volume, kayıtlar ve Keychain korunur. Kaynak değişince önce stop, sonra start gerekir.
 
 ## Sunum sırası
 
-Yeni ve açıkça işaretlenmiş `QA SUNUM` fixture'larını kullanın. Giriş bilgileri yalnız kullanıcıya özel `~/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/presentation-accounts.json` dosyasındadır; sohbete, ekrana veya rapora kopyalamayın. Mevcut TEST WASH kayıtlarına yazmayın.
+Yeni ve açıkça işaretlenmiş `QA SUNUM` fixture'larını kullanın. Giriş bilgileri yalnız kullanıcıya özel `<PRIVATE_QA_RUNTIME_DIRECTORY>/presentation-accounts.json` dosyasındadır; sohbete, ekrana veya rapora kopyalamayın. Mevcut TEST WASH kayıtlarına yazmayın.
 
 1. Owner: `İşletme sahibi`, `Planlama ve randevular`; QA rezervasyonu ve `34 SUNUM 27` görünür. `Finans yönetimi` rapor ekranını açar. Bu yeni fixture'da tahsilat/gider henüz yoktur.
 2. Çıkış yapıp QA worker hesabına giriş: rol seçiminden `Müşteri`; `Randevularım ve işletmeler` içinde aynı rezervasyon görünür. Yeni rezervasyon gerekiyorsa yalnız QA işletmesini seçin.
@@ -51,3 +53,7 @@ Sayaç, gecikme, ödeme/gider ve çalışan devre dışı bırakma kapsamlı P1 
 ## Sınırlar ve takip
 
 Yerel loopback Development/Memory email ortamıdır; üretim deployment değildir. Kalıcı volume yedek yerine geçmez; mevcut doğrulanmış yedekler korunur. Linux CI native iOS testi çalıştırmaz; gerçek iPhone simülatörü kanıtı yerel rapordadır. GitHub Projects yazma aracı mevcut değilse Kanban güncellendi denmez; Issue #27 doğrulanmış launcher PR review aşamasında DOING önerilir. SRS'deki parola kurtarma/profil ve diğer açık kapsamlar tamamlanmış sayılmaz.
+
+## Dokümantasyon gizliliği
+
+Gerçek QA database/container/cluster/volume kimlikleri ve makineye özel runtime yolu yayımlanmaz; `<...FROM_PRIVATE_CONFIG>` alanlarını yalnız mevcut özel config içinden yerelde okuyun. Config dosyasını değiştirmeyin veya terminale dökmeyin. Bu belge ileriye dönük arındırılmıştır; önceki commit’lerdeki operasyonel kimlikler Git geçmişinde erişilebilir kalabilir. History rewrite yapılmamıştır.

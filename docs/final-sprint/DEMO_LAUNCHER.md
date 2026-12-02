@@ -24,10 +24,12 @@ Manifest alanları: `database`, `host`, `port`, `container`, `containerId`, `clu
 Repo kökünde:
 
 ```sh
-python3 scripts/demo_launcher.py check --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
-python3 scripts/demo_launcher.py start --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
-python3 scripts/demo_launcher.py status --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
-python3 scripts/demo_launcher.py stop --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
+# Yer tutucuyu mevcut doğrulanmış repo dışı QA config dosyanızın mutlak yoluyla değiştirin.
+export WASHFLOW_QA_CONFIG="/absolute/private/qa-runtime.json"
+python3 scripts/demo_launcher.py check --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
+python3 scripts/demo_launcher.py start --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
+python3 scripts/demo_launcher.py status --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
+python3 scripts/demo_launcher.py stop --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
 ```
 
 Yalnız API için `start --api-only` kullanın. Flutter mevcut iPhone 18 Pro'da normal `lib/main.dart` ile `API_BASE_URL=http://127.0.0.1:5080` ve ayrı QA secure-storage scope kullanır. Orijinal Keychain anahtarı temizlenmez. JWT anahtarı her başlatmada değişmez; refresh ve fixture yazmaları yalnız QA database'e gider.
@@ -41,3 +43,7 @@ Port 5080 başka süreçteyse launcher onu öldürmez veya sahiplenmez. Kendi sa
 ## Doğrulama
 
 `python3 -m unittest discover -s scripts/tests -v`: 25 güvenlik testi. Gerçek ortam testleri ayrıca ilk/tekrarlı API açılışı, olumsuz config'ler, güvenli kapanış ve yalnız QA Docker container'ının restart sonrası aynı cluster/volume/veriyle geri gelmesini doğrular. Güncel native ve sunum sonuçları launcher recovery raporunda kaydedilir. Testler otomatik deployment veya PR merge yetkisi vermez.
+
+## Dokümantasyon gizliliği
+
+Gerçek QA database/container/cluster/volume kimlikleri ve makineye özel runtime yolu yayımlanmaz; `<...FROM_PRIVATE_CONFIG>` alanlarını yalnız mevcut özel config içinden yerelde okuyun. Config dosyasını değiştirmeyin veya terminale dökmeyin. Bu belge ileriye dönük arındırılmıştır; önceki commit’lerdeki operasyonel kimlikler Git geçmişinde erişilebilir kalabilir. History rewrite yapılmamıştır.

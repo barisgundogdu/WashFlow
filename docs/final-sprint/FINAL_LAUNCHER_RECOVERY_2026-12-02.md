@@ -14,17 +14,17 @@ Private config600/parent700, process ownership, healthy reuse, atomic state and 
 
 | Property | Value |
 | --- | --- |
-| Database | washflow_qa_p1_20261202_ce7e0a23 |
+| Database | `<QA_DATABASE_FROM_PRIVATE_CONFIG>` |
 | Host/port | 127.0.0.1:55440 |
-| Container | washflow-p1-qa-20261202-ce7e0a23 |
-| Container ID | f03f925fc53718357393151a2ffe5e19f3194bfc3ab31215cfe32a6b95866524 |
-| Cluster system identifier | 7714608068893929515 |
-| Persistent volume | washflow-p1-qa-data-20261202-ce7e0a23 |
+| Container | `<QA_CONTAINER_FROM_PRIVATE_CONFIG>` |
+| Container ID | `<QA_CONTAINER_ID_FROM_PRIVATE_CONFIG>` |
+| Cluster system identifier | `<QA_CLUSTER_ID_FROM_PRIVATE_CONFIG>` |
+| Persistent volume | `<QA_VOLUME_FROM_PRIVATE_CONFIG>` |
 | PGDATA | /var/lib/postgresql/data |
 | Migration count | 11 |
 | API | http://127.0.0.1:5080 |
 
-Private runtime: `~/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json`. Previous runtime/config files were preserved. Config values are not included in this repository.
+Private runtime: `<PRIVATE_QA_CONFIG>`. Previous runtime/config files were preserved. Current documentation uses placeholders for private operational identities. Exact values remain in the existing private QA config; do not print that file. Previous commits may still expose identifiers through Git history; no complete erasure or history rewrite is claimed.
 
 ## Actual execution
 
