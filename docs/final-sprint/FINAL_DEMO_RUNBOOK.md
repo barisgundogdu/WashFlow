@@ -1,56 +1,59 @@
-# FINAL DEMO RUNBOOK — 2026-12-01
+# FINAL DEMO RUNBOOK — 2026-12-02
 
-## Güvenli hedef
+## Sürüm ve güvenli hedef
 
-Orijinal: `washflow_phase9e_db` /127.0.0.1:5432 — bu QA için salt okunur. İzole: `washflow_qa_20261201_852be3ad4d` /127.0.0.1:55439, container `washflow-final-sprint-tests`. API5199 yalnız bu yeni kopyaya bağlıdır; healthy API’yi gereksiz yeniden başlatma. Port5000 AirPlay içindir. Hiçbir migration komutu orijinale çalıştırılmaz.
+Entegre uygulama: `feature/phase10-ui-ux`, `84d9a7d44c640bebc325b91035fd5bad91a0c285`; [entegrasyon CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46839718536). Doğrulanan launcher kaynak commit’i: `9af764a62f602765d6a3557c8cebab3a2f38d81f`; [PR #30](https://github.com/barisgundogdu/WashFlow/pull/30), `codex/final-demo-launcher`. Sonraki kanıt/dokümantasyon commit’leri PR head’inde izlenir; otomatik merge yoktur. [Launcher push CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46846606220), [PR CI](https://github.com/barisgundogdu/WashFlow/actions/runs/46846680793); bu bağlantıların güncel sonucunu PR Checks üzerinden doğrulayın. Bu runbook, launcher v2 kaynakları bulunan checkout içindir.
 
-Mevcut API süreç kimliği private `/private/tmp/washflow-final-qa-20261201-_zc0rzdu/post-fix-api/qa-api.pid` içindedir. Sağlık:
+QA: `<QA_DATABASE_FROM_PRIVATE_CONFIG>`, `127.0.0.1:55440`, schema 11. Container `<QA_CONTAINER_FROM_PRIVATE_CONFIG>`; cluster `<QA_CLUSTER_ID_FROM_PRIVATE_CONFIG>`; kalıcı volume `<QA_VOLUME_FROM_PRIVATE_CONFIG>`. Tam container ID özel config içinde ayrıca sabitlenmiştir.
 
-```sh
-curl --fail http://127.0.0.1:5199/health/ready
-```
+Orijinal `washflow_phase9e_db:5432` kullanılmaz; eski 55439 reddedilir. Migration/reset/restore komutu çalıştırmayın. Simülatör veya Keychain silmeyin.
 
-Başlatma gerektiğinde bu makinedeki özel `/private/tmp/washflow_qa_20261201_run.py` scripti manifest’in clone adı/55439/container kontrolünü yapar, secret değerlerini Docker’dan process belleğine alır ve yalnız127.0.0.1:5199’a bind eder. `api <yeni-kanit-klasoru>` alt komutu yeni log dizini ister; önce canlı süreç/port kontrol edilmelidir. API için Development/Memory email ve güvenli rastgele QA JWT kullanılır. Credential/JWT değerlerini terminale veya GitHub’a yazma. Bu host scripti paylaşılan çalıştırılabilir bir deployment aracı değildir.
+## Başlatma ve kapatma
 
-## Gerçek iOS yeniden üretimi
-
-Manuel kullanım için son durumda iPhone welcome ekranında ayrı QA secure-storage anahtarıyla açık bırakıldı. Yerel entrypoint `/private/tmp/washflow-final-qa-20261201-_zc0rzdu/qa_entry_20261201.dart`; mevcut uygulama bileşimini kullanır, yalnız API5199 kabul eder, normal demo auth anahtarına dokunmaz. Gerekirse mobile dizininden `flutter run --no-pub -d B46C9E93-8E89-47E1-AA7F-DA92D7C7987C -t /private/tmp/washflow-final-qa-20261201-_zc0rzdu/qa_entry_20261201.dart --dart-define=API_BASE_URL=http://127.0.0.1:5199` ile çalıştırılır. Var olan parola yalnız cihazda manuel girilir; tüm auth yazmaları izole kopyaya gider. Entry kaynak arşivi ve host capture runner kanıt klasöründedir; /private/tmp kalıcı bir deployment konumu değildir.
-
-Önce doğru API/clone kimliği/health doğrulanır. iPhone18Pro mevcut cihazını silmeden boot et. Normal `lib/main.dart` uygulamasını QA URL’siyle açma: standart auth storage anahtarı mevcut demo session’ını içerir. Harness özel MemorySession kullanır ve URL5199 dışında durur.
+Launcher v2 checkout kökünde, Docker Desktop açıkken:
 
 ```sh
-cd /Users/barisgundogdu/Developer/WashFlow/mobile
-flutter test integration_test/final_sprint_live_test.dart \
-  -d B46C9E93-8E89-47E1-AA7F-DA92D7C7987C --no-pub \
-  --dart-define=FINAL_SPRINT_API_URL=http://127.0.0.1:5199 \
-  --dart-define=FINAL_QA_PREFIX=QA-20261201 --reporter expanded
+# Yer tutucuyu mevcut doğrulanmış repo dışı QA config dosyanızın mutlak yoluyla değiştirin.
+export WASHFLOW_QA_CONFIG="/absolute/private/qa-runtime.json"
+python3 scripts/demo_launcher.py check --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
+python3 scripts/demo_launcher.py start --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
+curl --fail http://127.0.0.1:5080/health/ready
+python3 scripts/demo_launcher.py status --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
 ```
 
-Gerçek OS background kontrolü/screenshot host runner’ı `/private/tmp/washflow_qa_20261201_ios.py <yeni-klasor>` ile yapılır. `LIVE_BACKGROUND` işaretinde Safari about:blank açılır,2sn sonra aynı çalışan WashFlow öne getirilir; ekran/assertion doğrulanır. Runner olmadan yalnız Dart komutu bu ek OS eylemini yapmaz; native background PASS yeniden üretmek için host runner gerekir. LIVE_CAPTURE işaretleri parola ekranından sonra simctl screenshot alır. Süre testinin en az62sn gerçek beklemesi normaldir. Harness Europe/Istanbul gün sonunda son10dk içinde çalıştırılmamalıdır; saat seçimi bilinçli yakın gelecektir.
+Mevcut iPhone 18 Pro kullanılır. Flutter URL'si loopback 5080; QA oturumu ayrı secure-storage scope'tadır. Tekrarlı start sağlıklı sahipli süreçleri yeniden kullanır. API portu doluysa başka süreci kapatmadan açık hata verir.
 
-## Kontrol sırası
+Sunum sonunda:
 
-1. QA owner/customer/employee API kaydı ve Memory e-posta doğrulaması; gerçek giriş formundan üç rol.
-2. Customer: işletme, kendi araç, yayımlanan450TL hizmet, uygun saat, açık onay.
-3. Owner: aynı rezervasyon takvimde; yanlış kapalı saat değişimi ret ve mevcut randevu koruması; iş emri API hazırlığı.
-4. Employee: yetkili çalışan bağlamı, Atanan işlerim, ilk aşama başlat, sayaç; background/foreground;62sn sonra gecikme.
-5. Owner: çakışma uyarısı ve sonraki randevu aynı saatte; employee iki aşamayı açık komutla bitirir.
-6. Owner:150TL ödeme,100TL gider, gelir450/nakit50/alacak300; customer tamamlanmış geçmişi.
-7. Testler yalnız yeni QA aktörlerini logout eder; tarihçe ve fixture’lar izole DB’de kalır. Silme/DB reset cleanup yoktur. Supplemental yarışın son iki randevusu API ile iptal edilip kaynak bırakma doğrulanmıştır.
+```sh
+python3 scripts/demo_launcher.py stop --config "${WASHFLOW_QA_CONFIG:?Özel QA config yolunu seçin}"
+```
 
-## Regresyonlar
+Bu işlem yalnız launcher'a ait API/Flutter/Runner'ı kapatır; PostgreSQL, volume, kayıtlar ve Keychain korunur. Kaynak değişince önce stop, sonra start gerekir.
 
-Backend: `dotnet test backend/WashFlow.sln --no-restore -m:1 -nr:false`. Gerçek PG testleri için WASHFLOW_TEST_POSTGRES yalnız disposable `washflow_final_test` /55439 olmalıdır; secret değeri komut satırına/loga yazılmaz. WASHFLOW_TEST_PSQL_CONTAINER=washflow-final-sprint-tests gerçek psql SQL regresyonunu etkinleştirir. Private `washflow_qa_20261201_run.py backend <yeni-klasor>` güvenli env yüklemesini sağlar. Test fixture’ları yalnız benzersiz disposable şemalar oluşturur/siler; uygulamanın public şeması hedeflenmez.
+## Sunum sırası
 
-Flutter: `flutter analyze --no-pub`, `flutter test --no-pub`; repo kökünde `git diff --check`. Yeni şifre sınırları12–1024; var olan kısa şifre girişlerinde minimum kontrolü yok. Şifre reset/change ekranı bulunmadığından bunları gösterim adımı diye ekleme.
+Yeni ve açıkça işaretlenmiş `QA SUNUM` fixture'larını kullanın. Giriş bilgileri yalnız kullanıcıya özel `<PRIVATE_QA_RUNTIME_DIRECTORY>/presentation-accounts.json` dosyasındadır; sohbete, ekrana veya rapora kopyalamayın. Mevcut TEST WASH kayıtlarına yazmayın.
 
-## GitHub/Kanban manuel eşitleme
+1. Owner: `İşletme sahibi`, `Planlama ve randevular`; QA rezervasyonu ve `34 SUNUM 27` görünür. `Finans yönetimi` rapor ekranını açar. Bu yeni fixture'da tahsilat/gider henüz yoktur.
+2. Çıkış yapıp QA worker hesabına giriş: rol seçiminden `Müşteri`; `Randevularım ve işletmeler` içinde aynı rezervasyon görünür. Yeni rezervasyon gerekiyorsa yalnız QA işletmesini seçin.
+3. `Hesap değiştir` ile QA işletmesinin `Çalışan` rolü; `Atanan işlerim` içinde sunum iş emri görünür. Aşamayı başlatmak/bitirmek QA verisini değiştirir; sunumda bilinçli yapın.
+4. Uygulamayı tamamen kapatıp tekrar açın: QA oturumu korunur, yetkili rol seçimi gelir. Finans için tekrar owner hesabını kullanın.
 
-- [ ] Issue25: fix PR review/merge beklerken DOING; CI/acceptance kanıtı ekli, hedef dalda merge edilmeden DONE deme.
-- [ ] #6/#7/#11: mevcut kapalı modüllere güncel QA kanıtını iliştir; doğrulanmış kapsamlarını DONE tut.
-- [ ] #2/#10: parola kurtarma/profil kalanlarını açık tut.
-- [ ] #4: telefon/self-service/conflict kısmı doğrulandı; walk-in/geç geliş eksik, tüm issue’yu DONE yapma.
-- [ ] #8: davet/tarihli uygunluk var; tüm çalışan yaşam döngüsünü DONE yapma.
-- [ ] ProjectsV2 read/write ve mevcut board kimliğini yetkili kullanıcıyla doğrula. Bağlayıcıda Projects aracı yok, milestone GET reddedildi, gh kurulu değil; gerçek OAuth kapsamı bilinmiyor. Eksik iznin kesin project scope olduğu ölçülmeden iddia etme.
+Sayaç, gecikme, ödeme/gider ve çalışan devre dışı bırakma kapsamlı P1 testlerinde ayrıca doğrulanmıştır; bu launcher smoke testinin kapsamı gezinme, gerçek giriş, roller ve kalıcı oturumdur. Henüz yapılmamış bir sunum işlemini yapılmış diye raporlamayın.
 
-Orijinal kayıtlar/hesaplar/yedekler veya deployment için yeni bir yazma talebi gelirse bu runbook otomatik izin vermez. Merge için de ayrı açık onay gerekir.
+## Acil kurtarma
+
+- Docker kapalıysa Docker Desktop'ı açın, `check` tekrarlayın. Launcher hiçbir DB/container/volume oluşturmaz. Orijinal PostgreSQL container'ını restart etmeyin.
+- Kimlik/volume/migration uyuşmazsa durun; config'i rastgele canlı değere güncellemeyin. Doğrulanmış restore manifest'iyle araştırma gerekir.
+- Port 5080 başka süreçteyse `lsof -nP -iTCP:5080 -sTCP:LISTEN` ile sahibini belirleyin. Bilinmeyen süreci öldürmeyin, başka DB'ye geçmeyin.
+- Launcher'a ait API başarısızsa özel logu yerelde inceleyin; `stop`, `check`, `start` kullanın. Parola/JWT'yi logdan paylaşmayın.
+- Yönetilmeyen eski QA Runner açıksa yalnız ilgili WashFlow uygulamasını kapatın; simülatör erase/uninstall veya Keychain reset kullanmayın.
+
+## Sınırlar ve takip
+
+Yerel loopback Development/Memory email ortamıdır; üretim deployment değildir. Kalıcı volume yedek yerine geçmez; mevcut doğrulanmış yedekler korunur. Linux CI native iOS testi çalıştırmaz; gerçek iPhone simülatörü kanıtı yerel rapordadır. GitHub Projects yazma aracı mevcut değilse Kanban güncellendi denmez; Issue #27 doğrulanmış launcher PR review aşamasında DOING önerilir. SRS'deki parola kurtarma/profil ve diğer açık kapsamlar tamamlanmış sayılmaz.
+
+## Dokümantasyon gizliliği
+
+Gerçek QA database/container/cluster/volume kimlikleri ve makineye özel runtime yolu yayımlanmaz; `<...FROM_PRIVATE_CONFIG>` alanlarını yalnız mevcut özel config içinden yerelde okuyun. Config dosyasını değiştirmeyin veya terminale dökmeyin. Bu belge ileriye dönük arındırılmıştır; önceki commit’lerdeki operasyonel kimlikler Git geçmişinde erişilebilir kalabilir. History rewrite yapılmamıştır.

@@ -1,0 +1,38 @@
+{
+  "firstStartHealthy": true,
+  "repeatedStartSameApiPid": true,
+  "negativeCases": {
+    "wrong-cluster": {
+      "exit": 2,
+      "message": "Veritabanı/cluster/veri dizini kimliği doğrulanamadı; işlem durdu."
+    },
+    "missing-container": {
+      "exit": 2,
+      "message": "QA container bulunamadı veya Docker erişilemiyor. Hiçbir kaynak otomatik oluşturulmaz."
+    },
+    "missing-database": {
+      "exit": 2,
+      "message": "Seçilen QA veritabanı bulunamadı. Restore/migration otomatik yapılmaz."
+    },
+    "wrong-volume": {
+      "exit": 2,
+      "message": "Doğrulanmış kalıcı PostgreSQL volume eşleşmiyor; tmpfs/bind kabul edilmez."
+    },
+    "obsolete-port": {
+      "exit": 2,
+      "message": "QA PostgreSQL loopback ve ayrı port gerektirir; 5432 ve eski 55439 yasaktır."
+    },
+    "original-db": {
+      "exit": 2,
+      "message": "Yalnız açıkça izole washflow_qa_* hedefi kabul edilir; orijinal demo yasaktır."
+    }
+  },
+  "negativeCasesDidNotStopHealthyApi": true,
+  "safeShutdownApiPortClosed": true,
+  "repeatedShutdownSafe": true,
+  "restartAndHealthyReuseSamePid": true,
+  "actualQaDockerRestart": true,
+  "persistentQaAll34TableDataAndClusterUnchanged": true,
+  "apiRecoveredWithoutDuplicateOrKeyRotation": true,
+  "originalPostgresStartTimeUnchanged": true
+}

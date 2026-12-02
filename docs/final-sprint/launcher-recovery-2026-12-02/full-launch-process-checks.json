@@ -1,0 +1,10 @@
+{
+  "firstFullLaunch": true,
+  "repeatedFullLaunchIdenticalApiFlutterRunnerPidBirth": true,
+  "safeFullStopPortClosed": true,
+  "fullRestartAndRepeat": true,
+  "finalApiPid": "<PROCESS_ID_RECORDED_PRIVATELY>",
+  "finalFlutterPid": "<PROCESS_ID_RECORDED_PRIVATELY>",
+  "finalRunnerPid": "<PROCESS_ID_RECORDED_PRIVATELY>",
+  "keychainNotReset": true
+}

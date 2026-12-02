@@ -1,0 +1,11 @@
+{
+  "phase": "reopen",
+  "exit": 0,
+  "actualKeychain": true,
+  "fixturePrivateCopy": true,
+  "osBackground": false,
+  "screenshots": [
+    "launcher-persisted-role-picker",
+    "launcher-presentation-owner-ready"
+  ]
+}
