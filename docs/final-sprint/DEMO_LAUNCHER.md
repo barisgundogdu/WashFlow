@@ -1,31 +1,43 @@
 # Güvenli yerel QA demo launcher
 
-Issue #27. `scripts/demo_launcher.py`, macOS/Python3.9+, Docker CLI, .NET10, Flutter ve Xcode/simctl kullanır. Mevcut iPhone18Pro ve port5080. İlk sürüm yalnız önceden doğrulanmış izole QA kopyasını çalıştırır; `washflow_phase9e_db` açıkça reddedilir. Yeni DB yaratma/restore, migration, seed veya reset komutu içermez.
+Issue #27. macOS, Python 3.9+, Docker CLI, .NET 10, Flutter ve Xcode/simctl gerekir. Launcher yalnız açıkça seçilen, önceden restore edilip doğrulanmış izole QA ortamını çalıştırır. Database yaratma, restore, migration, seed veya reset yapmaz.
 
-## Mevcut özel yapılandırmayla kullanım
+## Özel v2 yapılandırma
+
+Container adı veya port tek başına kimlik kanıtı değildir. Repo dışındaki kullanıcıya özel JSON (0600, üst klasör 0700) şu pinleri içerir: QA database adı, loopback host/port, tam container ID, PostgreSQL system identifier, kalıcı Docker volume adı, PGDATA ve sıralı migration ID listesi. PostgreSQL bağlantı bilgileri, mevcut JWT signing key ve ayrı QA Keychain scope aynı özel dosyada kalır. Bunları Git'e veya komut satırına yazmayın.
+
+Yeni kayıt yalnız gözden geçirilmiş restore manifest'i ve aynı QA hedefine ait mevcut özel secrets kaynağıyla yapılır:
+
+```sh
+python3 scripts/demo_launcher.py init-qa \
+  --manifest /absolute/private/verified-restore-manifest.json \
+  --secrets /absolute/private/existing-qa-runtime.json \
+  --runtime /absolute/private/new-runtime-directory
+```
+
+Manifest alanları: `database`, `host`, `port`, `container`, `containerId`, `cluster`, `volume`, `migrations`. JWT key ve scope mevcut secrets kaynağından korunur. Canlı ortam doğrulanmadan dosya oluşturulmaz; mevcut runtime üzerine yazılmaz. Eski v1 config sessizce yükseltilmez. Herhangi bir kimlik değişikliği yeniden araştırma ve doğrulanmış manifest gerektirir; canlı sunucuyu otomatik güvenilir kabul etmez.
+
+`washflow_phase9e_db`, port 5432 ve eski 55439 açıkça reddedilir. API sabit loopback 5080 kullanır. Yanlış hedefe fallback yoktur. Kalıcı local named volume, container ID, port mapping ve gerçek salt okunur TCP PostgreSQL sorgusu ile cluster/DB/PGDATA/11 migration eşleştirilir. Tmpfs, bind mount ve PGDATA altındaki gölge mount kabul edilmez.
+
+## Çalıştırma
 
 Repo kökünde:
 
 ```sh
-python3 scripts/demo_launcher.py check --config "$HOME/Library/Application Support/WashFlow/Runtime/reliability-qa-20261201-7_67vjq5/qa-runtime.json"
-python3 scripts/demo_launcher.py start --config "$HOME/Library/Application Support/WashFlow/Runtime/reliability-qa-20261201-7_67vjq5/qa-runtime.json"
-python3 scripts/demo_launcher.py status --config "$HOME/Library/Application Support/WashFlow/Runtime/reliability-qa-20261201-7_67vjq5/qa-runtime.json"
+python3 scripts/demo_launcher.py check --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
+python3 scripts/demo_launcher.py start --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
+python3 scripts/demo_launcher.py status --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
+python3 scripts/demo_launcher.py stop --config "$HOME/Library/Application Support/WashFlow/Runtime/launcher-v2-20261202-ce7e0a23/qa-runtime.json"
 ```
 
-Yalnız API için `start` sonuna `--api-only` eklenir. Flutter `API_BASE_URL=http://127.0.0.1:5080` ve ayrı QA Keychain scope ile başlar. iOS simülatöründe localhost aynı makineye gider. `stop --config ...` yalnız launcher'ın kaydettiği PID/başlangıç zamanı/komutu eşleşen QA API, Flutter ve Runner süreçlerini durdurur; PostgreSQL'i durdurmaz, dosya/DB silmez.
+Yalnız API için `start --api-only` kullanın. Flutter mevcut iPhone 18 Pro'da normal `lib/main.dart` ile `API_BASE_URL=http://127.0.0.1:5080` ve ayrı QA secure-storage scope kullanır. Orijinal Keychain anahtarı temizlenmez. JWT anahtarı her başlatmada değişmez; refresh ve fixture yazmaları yalnız QA database'e gider.
 
-Yapılandırma repo dışında özel klasörde0700, dosya0600. Mevcut güvenli Docker QA kimlik bilgileri okunup environment üzerinden aktarılır; persistent rastgele48-byte Base64 JWT anahtarı yalnız bu özel dosyada kalır. Anahtar her restart'ta değişmez. Parola/token/key komut satırına, rapora veya Git'e yazılmaz. Loglar özel runtime klasöründe0600; paylaşmadan önce redakte edilmelidir. API'nin Memory e-posta provider'ı yalnız loopback Development QA içindir; gerçek e-posta veya üretim değildir.
+## Süreç güvenliği
 
-## Başka bir doğrulanmış QA kopyası için ilk kurulum
+Port 5080 başka süreçteyse launcher onu öldürmez veya sahiplenmez. Kendi sağlıklı API/Flutter süreçlerini PID, process birth, komut, kaynak/config fingerprint ve Runner eşleşmesiyle yeniden kullanır. Başka Runner açıksa durur. Kaynak/config değiştiyse açık `stop`, ardından `start` gerekir. Başlatma kilidi kopya süreçleri engeller; state atomik ve özel izinlerle yazılır.
 
-`init-qa --manifest <özel-doğrulanmış-QA-manifest.json> --runtime <yeni-repo-dışı-özel-klasör>`; klasör daha önce var olmamalı. Manifest `clone`, `clonePort`, `cloneContainer`, `migrations` içerir. Bu örnek port55439 ve `washflow-final-sprint-tests` container'ı ile sınırlandırılmıştır. Kimlik, cluster ID, Docker loopback mapping, canlı11 migration ID'si ve kaynak migration dosyaları aynı değilse durur. Varsayılan/orijinal DB'ye fallback yok; Docker/DB kapalıysa açık hata verir, otomatik oluşturmaz.
+`stop` yalnız sahipliği doğrulanmış süreçlere SIGTERM gönderir ve kapanışı bekler. PostgreSQL'i durdurmaz, Keychain temizlemez veya dosya silmez; Docker kapalıyken de kendi süreçlerini kapatabilir. Zaman aşımında force kill yapmaz. API başlangıcı başarısızsa yalnız yeni oluşturduğu sahipli süreç durdurulur. Türkçe hata mesajları provider detayları veya secrets göstermez. API/Flutter logları özel runtime klasöründedir; doğrudan paylaşmayın.
 
-## Süreç güvenliği ve doğrulama
+## Doğrulama
 
-- Port5080 başka süreçteyse ne öldürür ne yeniden kullanır. Kendi sağlıklı API'sini aynı kaynak/config fingerprint ve process-birth eşleşmesinde yeniden kullanır.
-- Kaynak/config değişmişse eski süreci sessizce kullanmaz: açık stop, sonra start gerekir. Mevcut başka uygulama/simülatör Runner'ı varsa kapatmaz; `--api-only` veya o QA uygulamasını elle kapatma önerir.
-- Dosya kilidi eşzamanlı start'ları serileştirir. Yeniden start API/Flutter kopyası oluşturmaz.
-- Her check/start/status DB kimliğini salt okunur SQL ile doğrular. Secret/config/state dosyası izinleri ve symlink kontrolü var.
-- Gerçek çalıştırma: init, check, API-only start, ikinci API reuse, native testler sonrasında tam Flutter start ve ikinci start/status kaydı yeni kanıt klasöründedir. Unit güvenlik testleri8 PASS; `python3 -m unittest discover -s scripts/tests -v`.
-
-Bu launcher bağımsız employee PR'sini birleştirmez. İki PR ayrı ayrı onaylandıktan sonra kaynak sürümü değişeceğinden aynı QA runtime için launcher'a ait süreçleri kontrollü stop/start ile yenileyin. Sunumdan önce QA hesabıyla elle giriş ve dar smoke kontrolü yapın; şifreyi sohbete/loga yazmayın.
+`python3 -m unittest discover -s scripts/tests -v`: 25 güvenlik testi. Gerçek ortam testleri ayrıca ilk/tekrarlı API açılışı, olumsuz config'ler, güvenli kapanış ve yalnız QA Docker container'ının restart sonrası aynı cluster/volume/veriyle geri gelmesini doğrular. Güncel native ve sunum sonuçları launcher recovery raporunda kaydedilir. Testler otomatik deployment veya PR merge yetkisi vermez.

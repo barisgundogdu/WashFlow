@@ -1,0 +1,6 @@
+LIVE_CAPTURE: launcher-owner-calendar
+LIVE_CAPTURE: launcher-owner-finance
+LIVE_CAPTURE: launcher-customer-booking-access
+LIVE_CAPTURE: launcher-employee-context
+LIVE_BACKGROUND: launcher-smoke
+00:35 +1: All tests passed!

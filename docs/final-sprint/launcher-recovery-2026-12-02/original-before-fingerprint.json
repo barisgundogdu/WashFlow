@@ -1,0 +1,147 @@
+{
+  "identity": {
+    "database": "washflow_phase9e_db",
+    "port": 5432,
+    "cluster": "7699094263337476134",
+    "readOnly": "on"
+  },
+  "schemaSha256": "23132bf982445c9fdccee5dc377195bf2d619a2f671887388efd0f41ea5c6bac",
+  "rows": {
+    "AppointmentEvents": {
+      "count": 9,
+      "sha256": "4c7dc5628fa6b4d7419bb4608ffb1230d507023ea236e6462df18d4fad6ed12b"
+    },
+    "AppointmentResourceReservations": {
+      "count": 14,
+      "sha256": "89a9843a02f9a58a672eb01362a6a6eb21b3b9cd2f2e581b90758b7a46407015"
+    },
+    "AppointmentStages": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Appointments": {
+      "count": 6,
+      "sha256": "a1a71d86e5c83e50f5e095f63e71086ce29adb3f6df6856214dd3d09fb49ab0c"
+    },
+    "BusinessMembershipRoles": {
+      "count": 5,
+      "sha256": "d97cd18c5ae743740f0863ab5740921f6ad9e247ff2b45534c251c0332ac913f"
+    },
+    "BusinessMemberships": {
+      "count": 5,
+      "sha256": "e0b09e4304374d1a3b1e437ad5eb3be0ec446f77865c25d04fa22a2f47353ef1"
+    },
+    "BusinessServices": {
+      "count": 3,
+      "sha256": "acc965f7405f4faff3b52a0ed7b85e65ecb49b0e4e587f5035fac59b943ed4a7"
+    },
+    "Businesses": {
+      "count": 3,
+      "sha256": "daece6e4008e3035b4bd285ae08568d0e4b587bc95aa07848f1ab25c17c8c3c4"
+    },
+    "CustomerProfiles": {
+      "count": 2,
+      "sha256": "2b4ea1ec87756953add5af46ee9384cdf5b9b9005184628eab575e828b44f5dc"
+    },
+    "DeviceSessions": {
+      "count": 15,
+      "sha256": "9e647266e9120cb7b91f497ca8e323d10efc81eeaffc9a495ca12f813ecae260"
+    },
+    "EmailVerificationTokens": {
+      "count": 6,
+      "sha256": "9f40fadf7ed021eba1eb108c3d80bd3b4c18edbbdd304db7f2333afae9d505f5"
+    },
+    "EmployeeAvailabilities": {
+      "count": 7,
+      "sha256": "2c83b68d2f165c3a32803ef1dbb8e91ca97916f5998e070d8cb73ee44ff1ab97"
+    },
+    "EmployeeInvitations": {
+      "count": 3,
+      "sha256": "10ff231043c716ddf6b85f33e267038ef9265b31ad0247957bd2b7eff818ea7b"
+    },
+    "Expenses": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "LocalCustomers": {
+      "count": 3,
+      "sha256": "7bdd40049c5ed2dd55c27bfe2fc16001a7694d42da0460ebc97b32f4c9fd06ac"
+    },
+    "LocalVehicles": {
+      "count": 3,
+      "sha256": "168891f2f24811a6d0d8a6881a99ebbb87d358cc2c56e716463676aae7dd2cde"
+    },
+    "ManualIncomes": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "OwnedVehicles": {
+      "count": 1,
+      "sha256": "39511190fb154095d790b8d2acb3ccf3fdf785b946c3cca4715632b99ed5f643"
+    },
+    "PasswordResetTokens": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "PaymentMethods": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Payments": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "RefreshTokens": {
+      "count": 86,
+      "sha256": "26de08b4de4989b6d108f786e9b122c0ccf8374d50fe9cca31a85948c0aa0fe7"
+    },
+    "SchedulingCreateReceipts": {
+      "count": 6,
+      "sha256": "38c2a1d51e741e3ae1cffaecb66075df6a49691074b63980fb564d83dd1a0aaf"
+    },
+    "ServiceOfferings": {
+      "count": 4,
+      "sha256": "8261cdb527424176642efc7a9020bc56aab288d7244cba0ce2700634875f751a"
+    },
+    "ServiceSchedulingRequirements": {
+      "count": 3,
+      "sha256": "dbcae93319fcb5d3f9b3973e3cd5534b6086217bc1efaf81169036fc458427f2"
+    },
+    "ServiceStageTemplates": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Users": {
+      "count": 5,
+      "sha256": "f37e223d2c0403090afb54cddaf5cc77e35fe2597134c59f5ae4637070438ad1"
+    },
+    "WeeklyOpeningDays": {
+      "count": 14,
+      "sha256": "475e0e0a745b82f4592ff710462b6597fb9d456fa90227421ff8b005f1b8bec5"
+    },
+    "WorkAreas": {
+      "count": 4,
+      "sha256": "7613f4d3d3017d7a723710baafba63515a884755798796f6db86f4afd040444b"
+    },
+    "WorkOrderEvents": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "WorkOrderStages": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "WorkOrders": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "WorkStageAssignments": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "__EFMigrationsHistory": {
+      "count": 11,
+      "sha256": "e8d9f7b597ad7e4626a0ef843e5688d7129237628733825ad2b174e722830459"
+    }
+  }
+}

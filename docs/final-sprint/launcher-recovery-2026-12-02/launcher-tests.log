@@ -1,0 +1,30 @@
+test_api_build_failure_does_not_start_a_process (test_demo_launcher.LauncherSafetyTests) ... ok
+test_api_startup_exit_preserves_log_and_stops_only_owned_process (test_demo_launcher.LauncherSafetyTests) ... ok
+test_changed_source_or_unhealthy_api_is_not_silently_reused (test_demo_launcher.LauncherSafetyTests) ... ok
+test_database_cluster_history_and_readonly_identity_are_all_required (test_demo_launcher.LauncherSafetyTests) ... ok
+test_database_restart_with_same_persistent_identity_is_accepted_but_replacement_is_not (test_demo_launcher.LauncherSafetyTests) ... ok
+test_flutter_healthy_matching_runner_is_reused_without_duplicate (test_demo_launcher.LauncherSafetyTests) ... ok
+test_legacy_config_requires_explicit_registration (test_demo_launcher.LauncherSafetyTests) ... ok
+test_missing_database_is_reported_without_provider_details_or_creation (test_demo_launcher.LauncherSafetyTests) ... ok
+test_missing_docker_cli_is_clear (test_demo_launcher.LauncherSafetyTests) ... ok
+test_missing_or_changed_volume_fails_before_sql (test_demo_launcher.LauncherSafetyTests) ... ok
+test_missing_or_unavailable_container_is_clear_and_never_created (test_demo_launcher.LauncherSafetyTests) ... ok
+test_original_obsolete_and_unsafe_targets_fail_before_any_docker_call (test_demo_launcher.LauncherSafetyTests) ... ok
+test_owned_starting_api_is_not_duplicated_before_it_listens (test_demo_launcher.LauncherSafetyTests) ... ok
+test_pid_birth_match_alone_cannot_authorize_stopping_unrelated_process (test_demo_launcher.LauncherSafetyTests) ... ok
+test_private_source_rejects_public_permissions_symlinks_and_repository_paths (test_demo_launcher.LauncherSafetyTests) ... ok
+test_registration_preserves_key_scope_and_expected_manifest_pins (test_demo_launcher.LauncherSafetyTests) ... ok
+test_registration_rejects_different_secret_target_before_any_live_enrollment (test_demo_launcher.LauncherSafetyTests) ... ok
+test_replaced_stopped_publicly_exposed_or_ephemeral_container_is_rejected (test_demo_launcher.LauncherSafetyTests) ... ok
+test_safe_shutdown_waits_and_never_signals_unowned_process (test_demo_launcher.LauncherSafetyTests) ... ok
+test_same_owned_healthy_api_is_reused_without_duplicate (test_demo_launcher.LauncherSafetyTests) ... ok
+test_shutdown_timeout_never_escalates_to_force_kill (test_demo_launcher.LauncherSafetyTests) ... ok
+test_state_is_written_atomically_with_private_permissions (test_demo_launcher.LauncherSafetyTests) ... ok
+test_unmanaged_port_is_never_reused_stopped_or_overwritten (test_demo_launcher.LauncherSafetyTests) ... ok
+test_unmanaged_simulator_app_is_never_terminated_or_erased (test_demo_launcher.LauncherSafetyTests) ... ok
+test_verified_private_identity_is_accepted_readonly_without_environment_hardcoding (test_demo_launcher.LauncherSafetyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.018s
+
+OK
