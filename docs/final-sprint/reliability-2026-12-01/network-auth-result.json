@@ -1,0 +1,9 @@
+{
+  "phase": "network-auth",
+  "exitCode": 0,
+  "actualSecureStorage": true,
+  "screenshots": [
+    "api-unavailable-no-role-success",
+    "network-auth-explicit-relogin"
+  ]
+}

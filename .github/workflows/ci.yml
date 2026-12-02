@@ -6,6 +6,13 @@ permissions:
   contents: read
 
 jobs:
+  launcher:
+    name: Local launcher safety guards
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test launcher guards without databases or secrets
+        run: python3 -m unittest discover -s scripts/tests -v
   backend:
     name: Backend (.NET and PostgreSQL)
     runs-on: ubuntu-24.04

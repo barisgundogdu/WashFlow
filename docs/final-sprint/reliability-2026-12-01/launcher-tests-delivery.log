@@ -1,0 +1,13 @@
+test_changed_source_is_not_silently_reused (test_demo_launcher.LauncherSafetyTests) ... ok
+test_cluster_or_migration_mismatch_stops_readonly_check (test_demo_launcher.LauncherSafetyTests) ... ok
+test_original_or_wrong_server_is_rejected_before_process_start (test_demo_launcher.LauncherSafetyTests) ... ok
+test_pid_birth_match_alone_cannot_authorize_stopping_unrelated_process (test_demo_launcher.LauncherSafetyTests) ... ok
+test_private_source_rejects_public_permissions_and_symlinks (test_demo_launcher.LauncherSafetyTests) ... ok
+test_repository_secret_file_is_rejected_even_for_relative_paths (test_demo_launcher.LauncherSafetyTests) ... ok
+test_same_owned_healthy_api_is_reused_without_duplicate (test_demo_launcher.LauncherSafetyTests) ... ok
+test_unmanaged_port_is_never_reused_stopped_or_overwritten (test_demo_launcher.LauncherSafetyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
