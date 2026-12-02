@@ -155,6 +155,9 @@ class ApiClient {
           problemCode:
               const {
                 'resourceConflict',
+                'employeeHasAssignments',
+                'employeeVersionConflict',
+                'ownerMembershipProtected',
                 'bookingChangeCutoff',
                 'slotUnavailable',
                 'vehicleChanged',

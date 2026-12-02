@@ -1,3 +1,4 @@
+import '../features/employees/employees.dart';
 import '../features/finance/finance.dart';
 import '../features/customer_booking/customer_booking.dart';
 import '../features/work_orders/work_orders.dart';
@@ -32,6 +33,7 @@ class WashFlowApp extends StatelessWidget {
     this.workOrderService,
     this.customerBookingService,
     this.financeService,
+    this.employeeService,
     this.redemptionService,
     this.authService = const UnavailableAuthService(),
   });
@@ -41,6 +43,7 @@ class WashFlowApp extends StatelessWidget {
   final WorkOrderService? workOrderService;
   final CustomerBookingService? customerBookingService;
   final FinanceService? financeService;
+  final EmployeeService? employeeService;
   final AuthService authService;
   final ContextService? contextService;
   final OwnerInvitationService? invitationService;
@@ -65,6 +68,7 @@ class WashFlowApp extends StatelessWidget {
         workOrderService,
         customerBookingService,
         financeService,
+        employeeService,
         redemptionService,
       )),
       title: 'WashFlow',
@@ -103,6 +107,7 @@ class WashFlowApp extends StatelessWidget {
         workOrderService: workOrderService,
         customerBookingService: customerBookingService,
         financeService: financeService,
+        employeeService: employeeService,
         sessionService: authService is SessionService
             ? authService as SessionService
             : null,

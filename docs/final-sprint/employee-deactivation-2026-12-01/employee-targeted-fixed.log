@@ -1,0 +1,9 @@
+WashFlow.Domain -> /Users/barisgundogdu/.codex/worktrees/employee-deactivation/WashFlow/backend/src/WashFlow.Domain/bin/Debug/net10.0/WashFlow.Domain.dll
+  WashFlow.Application -> /Users/barisgundogdu/.codex/worktrees/employee-deactivation/WashFlow/backend/src/WashFlow.Application/bin/Debug/net10.0/WashFlow.Application.dll
+  WashFlow.Infrastructure -> /Users/barisgundogdu/.codex/worktrees/employee-deactivation/WashFlow/backend/src/WashFlow.Infrastructure/bin/Debug/net10.0/WashFlow.Infrastructure.dll
+  WashFlow.Api -> /Users/barisgundogdu/.codex/worktrees/employee-deactivation/WashFlow/backend/src/WashFlow.Api/bin/Debug/net10.0/WashFlow.Api.dll
+  WashFlow.IntegrationTests -> /Users/barisgundogdu/.codex/worktrees/employee-deactivation/WashFlow/backend/tests/WashFlow.IntegrationTests/bin/Debug/net10.0/WashFlow.IntegrationTests.dll
+/Users/barisgundogdu/.codex/worktrees/employee-deactivation/WashFlow/backend/tests/WashFlow.IntegrationTests/bin/Debug/net10.0/WashFlow.IntegrationTests.dll (.NETCoreApp,Version=v10.0) için test çalıştırması
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+
+Başarılı!  - Başarısız:     0, Başarılı:     5, Atlanan:     0, Toplam:     5, Süre: 4 s - WashFlow.IntegrationTests.dll (net10.0)

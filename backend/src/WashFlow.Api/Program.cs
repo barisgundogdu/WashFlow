@@ -58,6 +58,7 @@ builder.Services.AddOpenApi("v1", options =>
 });
 
 var app = builder.Build();
+WashFlow.Api.Features.Employees.EmployeeLifecycleEndpoints.MapEmployeeLifecycleEndpoints(app);
 app.MapCatalogEndpoints();
 // Keep safe problem responses in Development too; never enable the developer exception page.
 app.UseExceptionHandler();

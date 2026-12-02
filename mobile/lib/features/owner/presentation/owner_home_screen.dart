@@ -14,6 +14,7 @@ class OwnerHomeScreen extends StatelessWidget {
     this.onScheduling,
     this.onWorkOrders,
     this.onFinance,
+    this.onEmployees,
   });
 
   final String businessName;
@@ -24,7 +25,8 @@ class OwnerHomeScreen extends StatelessWidget {
       onCatalog,
       onScheduling,
       onWorkOrders,
-      onFinance;
+      onFinance,
+      onEmployees;
 
   @override
   Widget build(BuildContext context) {
@@ -145,10 +147,20 @@ class OwnerHomeScreen extends StatelessWidget {
                           ),
                       ],
                     ),
-                  if (onSettings != null || onInvitations != null)
+                  if (onSettings != null ||
+                      onInvitations != null ||
+                      onEmployees != null)
                     _Section(
                       title: 'İşletme yönetimi',
                       children: [
+                        if (onEmployees case final action?)
+                          Card(
+                            child: ListTile(
+                              leading: const Icon(Icons.people_outline),
+                              title: const Text('Çalışan yönetimi'),
+                              onTap: action,
+                            ),
+                          ),
                         if (onSettings case final action?)
                           Card(
                             margin: EdgeInsets.zero,

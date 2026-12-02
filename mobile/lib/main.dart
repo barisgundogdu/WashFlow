@@ -1,3 +1,4 @@
+import 'features/employees/employees.dart';
 import 'features/finance/finance.dart';
 import 'features/customer_booking/customer_booking.dart';
 import 'features/work_orders/work_orders.dart';
@@ -47,6 +48,10 @@ Future<void> main() async {
           session: service,
         ),
         customerBookingService: ApiCustomerBookingService(
+          apiClient: service.apiClient,
+          session: service,
+        ),
+        employeeService: ApiEmployeeService(
           apiClient: service.apiClient,
           session: service,
         ),

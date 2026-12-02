@@ -1,0 +1,8 @@
+00:00 +0: loading /Users/barisgundogdu/.codex/worktrees/employee-deactivation/WashFlow/mobile/integration_test/employee_deactivation_live_test.dart
+Xcode build done.                                           22,8s
+00:00 +0: owner safely resolves an assignment before isolated employee deactivation
+LIVE_CAPTURE: employee-deactivation-conflict
+LIVE_CAPTURE: employee-deactivated-history-preserved
+LIVE_EMPLOYEE_VERIFIED: business=01a231c4-0d21-7e4c-bc45-3c7b6342f95e appointment=01a231c4-116e-7c6e-a4a1-771c0e052fb6 originalDatabaseAccess=false
+00:14 +1: (tearDownAll)
+00:14 +1: All tests passed!
