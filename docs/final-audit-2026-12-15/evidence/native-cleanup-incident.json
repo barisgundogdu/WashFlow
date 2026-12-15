@@ -1,0 +1,16 @@
+{
+  "recordedAt": "2026-12-15T11:44:10.894494+00:00",
+  "type": "Flutter integration runner default uninstall cleanup",
+  "firstNativeFlowPassed": true,
+  "firstHostExportFailedAfterDefaultCleanup": true,
+  "appUnavailableAfterFirstTest": true,
+  "existingLauncherSessionLaterReadAsNull": true,
+  "preFirstFlowSessionPresenceNotRecorded": true,
+  "originalTokenRecoveryClaimed": false,
+  "databaseReset": false,
+  "keychainResetCommandUsed": false,
+  "containerLifecycleCommandsUsed": false,
+  "correctiveFlag": "--no-uninstall",
+  "qaReauthentication": "PASS: normal login to existing private QA account; new session; no password change",
+  "defaultOriginalSessionReauthentication": false
+}
