@@ -79,6 +79,83 @@ public sealed class CustomerBookingHttpPostgresTests(PostgresModelFixture fixtur
     {using(r){Assert.Equal(status,r.StatusCode);if(code!=null)Assert.Contains($"\"code\":\"{code}\"",await r.Content.ReadAsStringAsync());}}
     private static async Task<CustomerBookingView> Book(HttpClient c,Data d,DateTimeOffset start)=>await Json<CustomerBookingView>(await c.PostAsJsonAsync(d.Root+"/appointments",d.Input(start)),HttpStatusCode.Created);
 
+    private sealed class LastAreaSlotGate : Microsoft.EntityFrameworkCore.Diagnostics.DbCommandInterceptor
+    {
+        private int arrivals;
+        private readonly TaskCompletionSource ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public System.Collections.Concurrent.ConcurrentBag<int> Connections { get; } = [];
+
+        public override async ValueTask<Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<System.Data.Common.DbDataReader>> ReaderExecutingAsync(
+            System.Data.Common.DbCommand command, Microsoft.EntityFrameworkCore.Diagnostics.CommandEventData eventData,
+            Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<System.Data.Common.DbDataReader> result,
+            CancellationToken cancellationToken = default)
+        {
+            if (command.CommandText.Contains("FROM \"Businesses\"", StringComparison.Ordinal) &&
+                command.CommandText.Contains("FOR UPDATE", StringComparison.Ordinal))
+            {
+                Connections.Add(((NpgsqlConnection)command.Connection!).ProcessID);
+                if (Interlocked.Increment(ref arrivals) == 2) ready.TrySetResult();
+                await ready.Task.WaitAsync(TimeSpan.FromSeconds(20), cancellationToken);
+            }
+            return result;
+        }
+    }
+
+    [PostgresFact]
+    public async Task TwoCustomersWithDifferentVehiclesAndTwoEmployeesCannotOverbookLastAreaSlot()
+    {
+        var clock = new Clock();
+        var d = await Seed(clock);
+        Guid otherVehicle;
+        uint otherVersion;
+        await using (var db = Db())
+        {
+            var otherProfile = await db.CustomerProfiles.SingleAsync(x => x.UserId == d.Stranger.UserId);
+            var vehicle = new OwnedVehicle { CustomerProfileId = otherProfile.Id, Plate = "34 OWN 2", NormalizedPlate = "34OWN2", Brand = "Test", Model = "Test", Category = "Car" };
+            var worker = new User("İkinci çalışan", $"{Guid.NewGuid():N}@example.test", "hash") { EmailVerifiedAt = DateTimeOffset.UtcNow };
+            var membership = new BusinessMembership { BusinessId = d.Business, UserId = worker.Id };
+            db.AddRange(vehicle, worker, membership,
+                new BusinessMembershipRole { BusinessMembershipId = membership.Id, Role = MembershipRole.Employee },
+                EmployeeAvailability.Create(d.Business, membership.Id, new(clock.Now.AddDays(-1), clock.Now.AddDays(3)), clock.Now));
+            await db.SaveChangesAsync();
+            var area = await db.WorkAreas.SingleAsync(x => x.BusinessId == d.Business);
+            // No booking exists yet; isolate the physical-area constraint from employee capacity.
+            area.Update(area.Name, 1, clock.Now);
+            await db.SaveChangesAsync();
+            otherVehicle = vehicle.Id;
+            otherVersion = db.Entry(vehicle).Property<uint>("Version").CurrentValue;
+            Assert.Equal(2, await db.EmployeeAvailabilities.CountAsync(x => x.BusinessId == d.Business));
+        }
+        var gate = new LastAreaSlotGate();
+        var options = new DbContextOptionsBuilder<WashFlowDbContext>(fixture.Options).AddInterceptors(gate).Options;
+        using var root = new ApiFactory();
+        using var baseApi = Api(root, clock);
+        using var api = baseApi.WithWebHostBuilder(b => b.ConfigureServices(s =>
+        {
+            s.RemoveAll<WashFlowDbContext>();
+            s.AddScoped(_ => new WashFlowDbContext(options));
+        }));
+        using var first = Client(api, d.Customer);
+        using var second = Client(api, d.Stranger);
+        var start = clock.Now.AddHours(3);
+        var responses = await Task.WhenAll(
+            first.PostAsJsonAsync(d.Root + "/appointments", d.Input(start)),
+            second.PostAsJsonAsync(d.Root + "/appointments", d.Input(start) with { OwnedVehicleId = otherVehicle, ExpectedVehicleVersion = otherVersion }));
+        try
+        {
+            Assert.Single(responses, x => x.StatusCode == HttpStatusCode.Created);
+            var rejected = Assert.Single(responses, x => x.StatusCode == HttpStatusCode.Conflict);
+            Assert.Contains("\"code\":\"resourceConflict\"", await rejected.Content.ReadAsStringAsync());
+            Assert.Equal(2, gate.Connections.Distinct().Count());
+            await using var verify = Db();
+            var booking = Assert.Single(await verify.Appointments.Where(x => x.BusinessId == d.Business).ToListAsync());
+            Assert.Equal(AppointmentStatus.Confirmed, booking.Status);
+            Assert.Equal(2, await verify.AppointmentResourceReservations.CountAsync(x => x.AppointmentId == booking.Id && x.ReleasedAt == null));
+            Assert.Equal(1, await verify.SchedulingCreateReceipts.CountAsync(x => x.BusinessId == d.Business));
+        }
+        finally { foreach (var response in responses) response.Dispose(); }
+    }
+
     [PostgresFact]
     public async Task DiscoverBookAndOwnerAgendaKeepOwnershipSeparateAndSafeReplayReturnsCurrentState()
     {

@@ -135,7 +135,21 @@ public sealed class WorkOrderHttpPostgresTests(PostgresModelFixture fixture) : I
         await Fault(await other.GetAsync($"{d.EmployeePath}/{order.Id}"),HttpStatusCode.NotFound);
         await Fault(await other.PostAsJsonAsync($"{d.EmployeePath}/{order.Id}/stages/{order.Stages[0].Id}/start",new WorkActionInput(Guid.NewGuid(),order.Version)),HttpStatusCode.NotFound);
         await Fault(await foreignOwner.GetAsync($"{d.Owner}/{order.Id}"),HttpStatusCode.Forbidden);
-        var text=await employee.GetStringAsync($"{d.EmployeePath}/{order.Id}"); Assert.DoesNotContain("price",text,StringComparison.OrdinalIgnoreCase); Assert.DoesNotContain("450",text);
+        var text=await employee.GetStringAsync($"{d.EmployeePath}/{order.Id}");
+        Assert.DoesNotContain("price",text,StringComparison.OrdinalIgnoreCase);
+        using var payload = System.Text.Json.JsonDocument.Parse(text);
+        // A price's digits can legitimately occur inside a random UUID. Enforce the
+        // complete non-financial JSON contract instead of searching identifier text.
+        static void Fields(System.Text.Json.JsonElement value, params string[] expected) =>
+            Assert.Equal(expected.Order(), value.EnumerateObject().Select(p => p.Name).Order());
+        Fields(payload.RootElement, "id", "businessId", "appointmentId", "version", "vehiclePlate", "serviceName",
+            "status", "plannedStartUtc", "serverNowUtc", "completedAtUtc", "stages", "events", "potentialConflict",
+            "timeZoneId", "plannedStartLocal", "businessDateLocal");
+        foreach (var stage in payload.RootElement.GetProperty("stages").EnumerateArray())
+            Fields(stage, "id", "sequence", "name", "estimatedMinutes", "status", "startedAtUtc", "completedAtUtc",
+                "pausedAtUtc", "pausedMilliseconds", "employeeMembershipIds", "workAreaId", "workAreaName");
+        foreach (var item in payload.RootElement.GetProperty("events").EnumerateArray())
+            Fields(item, "requestId", "stageId", "actorUserId", "action", "atUtc");
     }
 
     [PostgresFact]

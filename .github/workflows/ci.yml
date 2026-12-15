@@ -42,9 +42,13 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/washflow-dotnet
         with:
-          dotnet-version: '10.0.402'
-      - name: Restore
-        run: dotnet restore WashFlow.sln
+          dotnet-version: '10.0.405'
+      - name: Verify patched SDK and runtime
+        run: dotnet --info
+      - name: Restore with NuGet security audit
+        run: dotnet restore WashFlow.sln -p:NuGetAudit=true -p:NuGetAuditMode=all
+      - name: Audit resolved NuGet dependencies
+        run: dotnet list WashFlow.sln package --vulnerable --include-transitive
       - name: Build
         run: dotnet build WashFlow.sln --configuration Release --no-restore
       - name: Install PostgreSQL script runner

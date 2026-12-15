@@ -1,0 +1,19 @@
+{
+  "phase": "reopen",
+  "noUninstallFlag": true,
+  "databaseIdentityVerified": true,
+  "postgresHostPort": 55440,
+  "sourceCommit": "d6518f86e45a0458b4911fd497cf510d0d87fd41",
+  "processBoundary": "previous Runner absent; a new Flutter test process launches",
+  "newFixtureWritesExplicitlyRequested": false,
+  "nativeExitCode": 0,
+  "appStillInstalled": true,
+  "screenshots": [
+    "p0-reopened-owner-finance"
+  ],
+  "realBackgroundAndReturn": false,
+  "privateOutputOnly": true,
+  "normalLauncherHealthy": true,
+  "toolchainPersistent": true,
+  "noNewFinancialFixtureCreated": true
+}
