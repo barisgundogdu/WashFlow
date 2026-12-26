@@ -24,7 +24,7 @@ spec.loader.exec_module(launcher)
 
 
 def validate_request(phase, create_new, config, state, output):
-    if phase not in {'flow', 'reopen'} or create_new != (phase == 'flow'):
+    if phase not in {'flow', 'reopen', 'prepare-session', 'screenshots'} or create_new != (phase == 'flow'):
         raise launcher.GuardError('Yeni akış yalnız açık --create-new-fixtures ile; reopen bu bayrağı kabul etmez.')
     if config.is_symlink() or state.is_symlink() or output.is_symlink():
         raise launcher.GuardError('Private yollar symlink olamaz.')
@@ -34,12 +34,12 @@ def validate_request(phase, create_new, config, state, output):
             raise launcher.GuardError('State ve çıktı mevcut private runtime altında, repository dışında olmalıdır.')
     if output.exists() or state.resolve().is_relative_to(output.resolve()) or output.resolve().is_relative_to(state.resolve()):
         raise launcher.GuardError('Yeni, state dosyasından ayrı bir private çıktı klasörü seçin; eski kanıtın üzerine yazılmaz.')
-    if (phase == 'flow' and state.exists()) or (phase == 'reopen' and not state.is_file()):
+    if (phase == 'flow' and state.exists()) or (phase in {'reopen', 'prepare-session', 'screenshots'} and not state.is_file()):
         raise launcher.GuardError('Flow yeni state, reopen mevcut state gerektirir; oturum üzerine yazılmaz.')
 
 
 def command(config, scope, phase):
-    if phase not in {'flow', 'reopen'} or not re.fullmatch(r'p0_\d{8}_[a-f0-9]{16}', scope):
+    if phase not in {'flow', 'reopen', 'prepare-session', 'screenshots'} or not re.fullmatch(r'p0_\d{8}_[a-f0-9]{16}', scope):
         raise launcher.GuardError('Geçerli ayrı prova scope ve phase gereklidir.')
     return ['flutter', 'test', 'integration_test/supervisor_rehearsal_live_test.dart',
             '--no-pub', '--no-uninstall', '-d', config['device'],
@@ -155,7 +155,7 @@ def main():
     parser.add_argument('--dotnet-root', type=Path, required=True)
     parser.add_argument('--state', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--phase', choices=['reopen', 'flow'], default='reopen')
+    parser.add_argument('--phase', choices=['reopen', 'flow', 'prepare-session', 'screenshots'], default='reopen')
     parser.add_argument('--create-new-fixtures', action='store_true')
     try:
         return run(parser.parse_args())

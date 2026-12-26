@@ -62,3 +62,21 @@ class SupervisorSafetyTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class MissingSessionPreparationTests(unittest.TestCase):
+    def test_explicit_missing_session_preparation_keeps_no_uninstall_and_no_credentials(self):
+        cmd = runner.command({'device': 'synthetic-device', 'sessionScope': 'launcher_0123456789abcdef'}, 'p0_20261222_0123456789abcdef', 'prepare-session')
+        self.assertIn('--no-uninstall', cmd)
+        self.assertIn('--dart-define=P0_PHASE=prepare-session', cmd)
+        self.assertFalse(any('password' in x.lower() for x in cmd))
+
+    def test_missing_session_preparation_cannot_create_fixtures_or_replace_evidence(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            (p / 'state').write_text('preserved')
+            with self.assertRaises(runner.launcher.GuardError):
+                runner.validate_request('prepare-session', True, p / 'config', p / 'state', p / 'output')
+            (p / 'output').mkdir()
+            with self.assertRaises(runner.launcher.GuardError):
+                runner.validate_request('prepare-session', False, p / 'config', p / 'state', p / 'output')
+            self.assertEqual('preserved', (p / 'state').read_text())

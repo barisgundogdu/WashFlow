@@ -43,10 +43,7 @@ void main() {
     pending.complete(AuthSuccess(grants(customer: true)));
     await tester.pumpAndSettle();
     expect(find.text('Müşteri alanı'), findsOneWidget);
-    expect(
-      find.text('Müşteri alanı'),
-      findsOneWidget,
-    );
+    expect(find.text('Müşteri alanı'), findsOneWidget);
   });
 
   for (final role in ['Owner', 'Employee']) {
@@ -110,6 +107,7 @@ void main() {
       expect(contexts.calls, 2);
       expect(find.text('Çalışan alanı'), findsOneWidget);
       expect(find.text('İşletme sahibi'), findsNothing);
+      await tester.ensureVisible(find.text('Hesap değiştir'));
       await tester.tap(find.text('Hesap değiştir'));
       await tester.pumpAndSettle();
       expect(contexts.calls, 3);
@@ -137,9 +135,11 @@ void main() {
       );
       expect(find.textContaining('Davet'), findsNothing);
       expect(find.byType(AuthorizedContextPicker), findsNothing);
+      await tester.ensureVisible(find.text('Yenile'));
       await tester.tap(find.text('Yenile'));
       await tester.pumpAndSettle();
       expect(contexts.calls, 2);
+      await tester.ensureVisible(find.text('Çıkış yap'));
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       expect(find.text('Tekrar hoş geldiniz'), findsOneWidget);
@@ -171,6 +171,7 @@ void main() {
       await tester.pumpAndSettle();
       final pending = Completer<AuthResult<UserContexts>>();
       contexts.handler = () => pending.future;
+      await tester.ensureVisible(find.text('Hesap değiştir'));
       await tester.ensureVisible(find.text('Hesap değiştir'));
       await tester.tap(find.text('Hesap değiştir'));
       await tester.pump();
@@ -247,6 +248,7 @@ void main() {
     final session = FakeSession();
     await open(tester, session, contexts, settle: false);
     await tester.pump();
+    await tester.ensureVisible(find.text('Çıkış yap'));
     await tester.tap(find.text('Çıkış yap'));
     await tester.pumpAndSettle();
     expect(session.logouts, 1);
@@ -283,11 +285,13 @@ void main() {
       expect(find.textContaining('Sunucuya ulaşılamadı.'), findsOneWidget);
       contexts.handler = null;
       contexts.value = grants(customer: true);
+      await tester.ensureVisible(find.text('Yenile'));
       await tester.tap(find.text('Yenile'));
       await tester.pumpAndSettle();
       expect(find.text('Müşteri alanı'), findsOneWidget);
       contexts.handler = () async =>
           AuthFailure(AuthError(code: AuthErrorCode.unauthenticated));
+      await tester.ensureVisible(find.text('Yenile'));
       await tester.tap(find.text('Yenile'));
       await tester.pumpAndSettle();
       expect(find.text('Müşteri alanı'), findsNothing);
@@ -301,11 +305,13 @@ void main() {
       final session = FakeSession()
         ..logoutResult = AuthFailure(AuthError(code: AuthErrorCode.storage));
       await open(tester, session, FakeContexts(grants(customer: true)));
+      await tester.ensureVisible(find.text('Çıkış yap'));
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       expect(find.text('Müşteri alanı'), findsNothing);
       expect(find.textContaining('Güvenli oturum kaydı'), findsOneWidget);
       session.logoutResult = const AuthSuccess(null);
+      await tester.ensureVisible(find.text('Çıkış yap'));
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       expect(find.text('Tekrar hoş geldiniz'), findsOneWidget);
@@ -327,6 +333,7 @@ void main() {
       FakeContexts(grants(businesses: [businessContext()])),
     );
     expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.text('Çıkış yap'));
     await tester.ensureVisible(find.text('Çıkış yap'));
     await tester.tap(find.text('Çıkış yap'));
     await tester.pumpAndSettle();
@@ -375,6 +382,7 @@ void main() {
       final session = FakeSession()
         ..logoutResult = AuthFailure(AuthError(code: AuthErrorCode.network));
       await open(tester, session, FakeContexts(grants(customer: true)));
+      await tester.ensureVisible(find.text('Çıkış yap'));
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       expect(find.text('Müşteri alanı'), findsNothing);

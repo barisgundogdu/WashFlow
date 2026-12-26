@@ -1,3 +1,4 @@
+import '../../app/widgets/experience_widgets.dart';
 import '../service_catalog/domain/service_catalog.dart';
 import 'stage_template_screen.dart';
 
@@ -116,6 +117,22 @@ class _WorkOrderScreenState extends State<WorkOrderScreen>
     }
   }
 
+  Future<void> openOrder(WorkOrder order) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => WorkOrderDetailScreen(
+          service: widget.service,
+          business: widget.business,
+          id: order.id,
+          owner: widget.owner,
+          isCurrent: widget.isCurrent,
+          onAuthorizationFailure: widget.onAuthorizationFailure,
+        ),
+      ),
+    );
+    if (mounted && widget.isCurrent()) await load();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
@@ -184,15 +201,34 @@ class _WorkOrderScreenState extends State<WorkOrderScreen>
                             if (mounted && widget.isCurrent()) await load();
                           },
                   ),
+                if (!widget.owner) ...[
+                  const ExperienceSection(
+                    title: 'Atanan işlerim',
+                    description: 'Güncel durumu kontrol edin ve sıradaki işlemi iş ayrıntısından başlatın.',
+                  ),
+                  if (!busy && error == null && orders.isNotEmpty)
+                    ExperienceNotice(
+                      message:
+                          'Bu sayfada ${orders.length} iş • ${orders.where((o) => {"InProgress", "Paused"}.contains(o.status)).length} etkin • ${orders.where((o) => o.status == "Completed").length} tamamlanan',
+                      icon: Icons.assignment_outlined,
+                    ),
+                ],
                 if (busy) const LinearProgressIndicator(),
-                if (error != null)
+                if (error != null && !widget.owner)
+                  ExperienceNotice(message: error!, error: true),
+                if (error != null && widget.owner)
                   Text(
                     error!,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
                   ),
-                if (!busy && error == null && orders.isEmpty)
+                if (!widget.owner && !busy && error == null && orders.isEmpty)
+                  const ExperienceNotice(
+                    message: 'Henüz size atanmış iş bulunmuyor. Yeni atamalar için listeyi yenileyebilirsiniz.',
+                    icon: Icons.assignment_turned_in_outlined,
+                  ),
+                if (widget.owner && !busy && error == null && orders.isEmpty)
                   const Padding(
                     padding: EdgeInsets.all(24),
                     child: Text('Henüz iş emri bulunmuyor.'),
@@ -222,34 +258,40 @@ class _WorkOrderScreenState extends State<WorkOrderScreen>
                     !orders.any(matches))
                   const Text('Bu sayfada seçilen duruma uygun iş bulunmuyor.'),
                 for (final order in orders.where(matches))
-                  Card(
-                    child: ListTile(
-                      title: Text('${order.plate} · ${order.service}'),
-                      subtitle: Text(
-                        '${workStatus[order.status]}\nİşletme saati: ${order.plannedLocal}${order.potentialConflict ? '\nSüre aşıldı. Sonraki randevuları kontrol edin.' : ''}',
-                      ),
-                      isThreeLine: true,
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: busy
-                          ? null
-                          : () async {
-                              await Navigator.of(context).push<void>(
-                                MaterialPageRoute(
-                                  builder: (_) => WorkOrderDetailScreen(
-                                    service: widget.service,
-                                    business: widget.business,
-                                    id: order.id,
-                                    owner: widget.owner,
-                                    isCurrent: widget.isCurrent,
-                                    onAuthorizationFailure:
-                                        widget.onAuthorizationFailure,
+                  if (widget.owner)
+                    Card(
+                      child: ListTile(
+                        title: Text('${order.plate} · ${order.service}'),
+                        subtitle: Text(
+                          '${workStatus[order.status]}\nİşletme saati: ${order.plannedLocal}${order.potentialConflict ? '\nSüre aşıldı. Sonraki randevuları kontrol edin.' : ''}',
+                        ),
+                        isThreeLine: true,
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: busy
+                            ? null
+                            : () async {
+                                await Navigator.of(context).push<void>(
+                                  MaterialPageRoute(
+                                    builder: (_) => WorkOrderDetailScreen(
+                                      service: widget.service,
+                                      business: widget.business,
+                                      id: order.id,
+                                      owner: widget.owner,
+                                      isCurrent: widget.isCurrent,
+                                      onAuthorizationFailure:
+                                          widget.onAuthorizationFailure,
+                                    ),
                                   ),
-                                ),
-                              );
-                              if (mounted && widget.isCurrent()) await load();
-                            },
+                                );
+                                if (mounted && widget.isCurrent()) await load();
+                              },
+                      ),
+                    )
+                  else
+                    _EmployeeOrderCard(
+                      order: order,
+                      onTap: busy ? null : () => openOrder(order),
                     ),
-                  ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -432,6 +474,14 @@ class _WorkOrderDetailState extends State<WorkOrderDetailScreen>
       ),
       body: !widget.isCurrent()
           ? const SizedBox.shrink()
+          : !widget.owner
+          ? _EmployeeDetail(
+              order: a,
+              now: clock?.now,
+              busy: busy,
+              error: error,
+              onAction: act,
+            )
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -541,6 +591,212 @@ class _WorkOrderDetailState extends State<WorkOrderDetailScreen>
                 ],
               ],
             ),
+    );
+  }
+}
+
+class _EmployeeOrderCard extends StatelessWidget {
+  const _EmployeeOrderCard({required this.order, required this.onTap});
+  final WorkOrder order;
+  final VoidCallback? onTap;
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.symmetric(vertical: 8),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ExperienceStatus(
+                label: workStatus[order.status] ?? order.status,
+                warning: order.potentialConflict,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              order.plate,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 4),
+            Text(order.service, style: Theme.of(context).textTheme.bodyLarge),
+            const SizedBox(height: 12),
+            Text('İşletme saati: ${order.plannedLocal}'),
+            if (order.potentialConflict) ...[
+              const SizedBox(height: 8),
+              Text(
+                'Süre aşıldı. İş ayrıntısını kontrol edin.',
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+            const SizedBox(height: 16),
+            const Row(
+              children: [
+                Expanded(child: Text('İşi görüntüle')),
+                Icon(Icons.arrow_forward, size: 20),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _EmployeeDetail extends StatelessWidget {
+  const _EmployeeDetail({
+    required this.order,
+    required this.now,
+    required this.busy,
+    required this.error,
+    required this.onAction,
+  });
+  final WorkOrder? order;
+  final DateTime? now;
+  final bool busy;
+  final String? error;
+  final Future<void> Function(WorkStage?, String) onAction;
+  @override
+  Widget build(BuildContext context) {
+    final a = order;
+    final type = Theme.of(context).textTheme;
+    return ExperienceBody(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        children: [
+          if (busy)
+            const LinearProgressIndicator(
+              semanticsLabel: 'İş bilgileri yükleniyor',
+            ),
+          if (error != null)
+            ExperienceNotice(
+              message:
+                  '$error\nSonuç belirsizse yeniden işlem yapmadan önce Yenile düğmesiyle sunucu durumunu kontrol edin.',
+              error: true,
+            ),
+          if (a != null) ...[
+            ExperienceHero(
+              eyebrow: workStatus[a.status] ?? a.status,
+              title: a.plate,
+              description: a.service,
+              icon: Icons.local_car_wash_outlined,
+            ),
+            ExperienceSection(
+              title: 'İşin ilerlemesi',
+              description:
+                  '${a.stages.where((s) => s.status == "Completed").length} / ${a.stages.length} aşama tamamlandı',
+            ),
+            LinearProgressIndicator(
+              value: a.stages.isEmpty
+                  ? 0
+                  : a.stages.where((s) => s.status == 'Completed').length /
+                        a.stages.length,
+            ),
+            if (a.potentialConflict)
+              const ExperienceNotice(
+                message: 'Tahmini süre aşıldı. Sonraki randevularla çakışma olabilir; otomatik kaydırma yapılmadı.',
+                error: true,
+                icon: Icons.timer_off_outlined,
+              ),
+            const ExperienceSection(title: 'Çalışma aşamaları'),
+            for (final stage in a.stages)
+              Card(
+                margin: const EdgeInsets.only(bottom: 16),
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: ExperienceStatus(
+                          label: workStatus[stage.status] ?? stage.status,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        '${stage.sequence}. ${stage.name}',
+                        style: type.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      if (stage.areaName != null)
+                        Text('Çalışma alanı: ${stage.areaName}'),
+                      Text('Tahmini süre: ${stage.minutes} dakika'),
+                      if ((stage.status == 'InProgress' ||
+                              stage.status == 'Paused') &&
+                          now != null) ...[
+                        const SizedBox(height: 16),
+                        Semantics(
+                          liveRegion: false,
+                          child: Text(
+                            workRemaining(stage, now!),
+                            style: type.headlineMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text('Tamamlanma, sizin onayınızla kaydedilir.'),
+                      ],
+                      if (stage.status == 'Waiting') ...[
+                        const SizedBox(height: 12),
+                        const Text('Önceki aşamanın tamamlanması bekleniyor.'),
+                      ],
+                      if (stage.completed != null) ...[
+                        const SizedBox(height: 12),
+                        const Text('Tamamlanma sunucuya kaydedildi.'),
+                      ],
+                      const SizedBox(height: 16),
+                      if (stage.status == 'Ready')
+                        FilledButton.icon(
+                          onPressed: busy
+                              ? null
+                              : () => onAction(stage, 'start'),
+                          icon: const Icon(Icons.play_arrow),
+                          label: const Text('Başlat'),
+                        ),
+                      if (stage.status == 'InProgress') ...[
+                        FilledButton.icon(
+                          onPressed: busy
+                              ? null
+                              : () => onAction(stage, 'complete'),
+                          icon: const Icon(Icons.check),
+                          label: const Text(
+                            'Aşamayı tamamla',
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: busy
+                              ? null
+                              : () => onAction(stage, 'pause'),
+                          icon: const Icon(Icons.pause),
+                          label: const Text('Duraklat'),
+                        ),
+                      ],
+                      if (stage.status == 'Paused')
+                        FilledButton.icon(
+                          onPressed: busy
+                              ? null
+                              : () => onAction(stage, 'resume'),
+                          icon: const Icon(Icons.play_arrow),
+                          label: const Text('Devam et'),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ],
+      ),
     );
   }
 }
