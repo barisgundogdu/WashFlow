@@ -1,0 +1,41 @@
+{
+  "database": "washflow_qa_20261201_852be3ad4d",
+  "cases": [
+    {
+      "case": "HTTP ready with PostgreSQL",
+      "status": "PASS"
+    },
+    {
+      "case": "anonymous and invalid JWT denied",
+      "status": "PASS"
+    },
+    {
+      "case": "invalid email rejected",
+      "status": "PASS"
+    },
+    {
+      "case": "two customers register verify reject token replay and wrong/unverified login; duplicates do not create accounts",
+      "status": "PASS"
+    },
+    {
+      "case": "private vehicle search persists and foreign update denied",
+      "status": "PASS"
+    },
+    {
+      "case": "published-business directory and case-insensitive TEST WASH search",
+      "status": "PASS"
+    },
+    {
+      "case": "customer cannot access business owner management",
+      "status": "PASS"
+    },
+    {
+      "case": "refresh rotation succeeds and replay revokes device",
+      "status": "PASS"
+    },
+    {
+      "case": "logout invalidates both QA sessions",
+      "status": "PASS"
+    }
+  ]
+}

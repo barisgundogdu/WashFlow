@@ -214,6 +214,7 @@ Prices differ for SUV, commercial/pickup, minivan, and motorcycle categories. Th
 | NFR-12 | Public business discovery exposes only intended published information, not tenant financial or employee data. | Public API disclosure tests |
 | NFR-13 | Customer identity and tenant-local records are linked only after verified authorization. | Account linking tests |
 | NFR-14 | Role/context switching does not bypass backend authorization. | Role-switch security tests |
+| NFR-15 | Newly chosen passwords require 12–1024 characters, including customer, owner and invitation registration and any future password change/reset flow. Preserve existing password hashes and login compatibility; no forced resets. Approved by the project owner on 2026-12-01. | New-password boundary, no-partial-write, legacy-login and Turkish Flutter validation tests; password change/reset flows remain unimplemented. |
 
 **Initial implementation assumption:** Internet connectivity is required for the MVP. Offline synchronization is a potential future feature. Sensitive personal data collection and retention rules must be reviewed before deployment.
 
@@ -320,3 +321,31 @@ catalog provides part of FR-22; full discovery, booking, work areas, sequential 
 work-order price snapshots remain future work. Pilot values in §6.4 are preserved as historical
 elicitation evidence; newer Phase 8 examples are optional inputs, never global seeded defaults.
 See [Phase 8 evidence](../features/service-catalog-phase8.md) for contracts, safety and measured results.
+
+
+### Confirmed final sprint decisions — 25 November 2026
+
+Explicit user decisions supersede conflicting open questions about booking confirmation and cancellation/rescheduling:
+
+- Customer bookings are automatically confirmed only after authoritative capacity validation.
+- Customers may cancel or reschedule until two hours before the current appointment start, inclusive at the cutoff. Use server UTC instants and an initial 120-minute default, structured for future business-specific configuration. Owner operations remain separately authorized.
+- Actual execution overruns must show overdue time and warn the business owner of potential conflicts. Do not automatically move later appointments or complete work at countdown zero.
+- Changes to business hours, timezone or employee availability must detect conflicts with confirmed work and require explicit resolution. Preserve existing appointments unless an authorized user explicitly reschedules/cancels them.
+- Employee overlap checks remain mandatory even when business hours and area capacity permit parallel work.
+
+The final sprint request explicitly includes employee operational metrics and supported operational notifications after core scheduling, employee execution, customer booking and finance. Optional analytics must not delay the working demonstration. This is approved scope, not a claim of implementation. See `docs/final-sprint/IMPLEMENTATION_AUDIT.md`, `FINAL_BACKLOG.md` and `TEST_MATRIX.md` for actual evidence and remaining gaps.
+
+
+### Final sprint implementation evidence — employee execution and ordered resources
+
+25 November 2026: owner-created work orders from a booked catalog service now contain ordered stages, actual start/completion/pause timestamps, actor history and assigned-only employee operations. Configurable stage plans reserve distinct areas and eligible employee sets for consecutive intervals. Existing booking snapshots, cancellation and failed-reschedule rollback are preserved. Flutter displays authoritative remaining/overdue estimates without automatic completion or movement of later appointments. One combined catalog service may contain multiple stages; an arbitrary cart of unrelated services is not introduced by the approved increment. Full verification: 429 backend tests and 351 Flutter tests passed; see final-sprint evidence documents. These are source/test results; the preserved demo database has not received the new migrations and a live final demo is not yet claimed.
+
+
+### Final sprint customer self-service implementation evidence (25 November 2026)
+
+The approved customer booking flow is now implemented on the existing appointment calendar: published database business discovery, own-vehicle ownership checks, advisory slots and authoritative shared capacity allocation, immediate confirmation, upcoming/history, and cancellation/rescheduling up to the stored business cutoff (initial 120 minutes, equality allowed). No platform profile is inferred from tenant names/plates. Failed moves preserve the original booking; started work prevents customer changes. See `docs/final-sprint/CUSTOMER_BOOKING_INCREMENT.md` and `TEST_MATRIX.md` for actual test evidence and migration/deployment limits. This describes verified source behavior, not migration of the preserved demo database.
+
+
+### Final sprint owner finance implementation evidence (25 November 2026)
+
+Approved increment 3 is implemented: owner-only completed-work partial payments, configurable methods, categorized manual income/expenses, append-only correction/reversal history, and business-local daily/weekly/monthly/custom reports. Completed snapshot prices measure earned service revenue; payments measure collections and never count twice. Cash operating balance is collections plus manual income minus expenses, distinct from accounting profit. Audited expense correction uses atomic reversal/replacement instead of deleting history. See `docs/final-sprint/FINANCE_INCREMENT.md` and `TEST_MATRIX.md` for verified source behavior and deployment limits; no existing demo migration is implied.

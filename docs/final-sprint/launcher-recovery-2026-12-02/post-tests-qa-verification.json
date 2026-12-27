@@ -1,0 +1,110 @@
+{
+  "all34TableRowsExact": true,
+  "schemaExactExceptProvenCheckDeparserNormalization": true,
+  "checkNormalizations": [
+    {
+      "table": "AppointmentStages",
+      "constraint": "CK_AppointmentStages_Plan",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "Appointments",
+      "constraint": "CK_Appointments_Snapshot",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "Expenses",
+      "constraint": "CK_Expenses_Values",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "LocalVehicles",
+      "constraint": "CK_LocalVehicles_Category",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "ManualIncomes",
+      "constraint": "CK_ManualIncomes_Values",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "OwnedVehicles",
+      "constraint": "CK_OwnedVehicles_Category",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "Payments",
+      "constraint": "CK_Payments_Values",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "ServiceOfferings",
+      "constraint": "CK_ServiceOfferings_Category",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "ServiceOfferings",
+      "constraint": "CK_ServiceOfferings_Estimates",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "ServiceOfferings",
+      "constraint": "CK_ServiceOfferings_Price",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "ServiceSchedulingRequirements",
+      "constraint": "CK_ServiceSchedulingRequirements_Category",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "ServiceStageTemplates",
+      "constraint": "CK_ServiceStageTemplates_Plan",
+      "samePostgresPredicatePlan": true
+    },
+    {
+      "table": "WorkOrderEvents",
+      "constraint": "CK_WorkOrderEvents_Action",
+      "samePostgresPredicatePlan": true
+    }
+  ],
+  "migrationCount": 11,
+  "rows": {
+    "AppointmentEvents": 13,
+    "AppointmentResourceReservations": 20,
+    "AppointmentStages": 0,
+    "Appointments": 9,
+    "BusinessMembershipRoles": 13,
+    "BusinessMemberships": 13,
+    "BusinessServices": 6,
+    "Businesses": 7,
+    "CustomerProfiles": 6,
+    "DeviceSessions": 35,
+    "EmailVerificationTokens": 14,
+    "EmployeeAvailabilities": 10,
+    "EmployeeInvitations": 7,
+    "Expenses": 1,
+    "LocalCustomers": 3,
+    "LocalVehicles": 3,
+    "ManualIncomes": 0,
+    "OwnedVehicles": 5,
+    "PasswordResetTokens": 0,
+    "PaymentMethods": 6,
+    "Payments": 0,
+    "RefreshTokens": 113,
+    "SchedulingCreateReceipts": 9,
+    "ServiceOfferings": 7,
+    "ServiceSchedulingRequirements": 6,
+    "ServiceStageTemplates": 0,
+    "Users": 13,
+    "WeeklyOpeningDays": 35,
+    "WorkAreas": 7,
+    "WorkOrderEvents": 1,
+    "WorkOrderStages": 1,
+    "WorkOrders": 1,
+    "WorkStageAssignments": 1,
+    "__EFMigrationsHistory": 11
+  },
+  "clusterIdentityVerified": true,
+  "persistentStorage": true
+}

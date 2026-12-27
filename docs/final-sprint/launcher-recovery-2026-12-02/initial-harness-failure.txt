@@ -1,0 +1,7 @@
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TypeWidgetFinder:<Found 0 widgets with type "CupertinoNavigationBarBackButton": []>
+   Which: means none were found but one was expected
+One back button expected on screen
+
+Harness used WidgetTester.pageBack (English tooltip). Corrected to the real Turkish Geri control; existing QA fixture/session reused. Application source unchanged. Initial exit 1 retained; corrected flow exit 0.

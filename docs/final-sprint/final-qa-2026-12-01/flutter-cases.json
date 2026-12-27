@@ -1,0 +1,1907 @@
+[
+  {
+    "name": "short invitation registration stays editable without sending a request",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "existing signed-in account requires explicit acceptance, then discards credential and reloads contexts",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new account acknowledgement/verification/login never automatically accept",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "format check is not validity and empty input never dispatches",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "hours conflict explains explicit resolution without exposing server text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "wrong/unverified email login and invalid invitation failures grant no membership",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "parse valid persisted baseline",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "duplicate register and accept callbacks send each mutation once while pending",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain acceptance needs deliberate retry; context refresh is not acceptance proof",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "real settings GET/POST contracts body version scoped bearer and no retries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain registration can proceed to verification/login without an automatic retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "400 safely mapped",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "confirmed acceptance with failed context reload cannot replay accept or restore credential",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "401 safely mapped",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "cancellation/disposal ignore late registration and acceptance success",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "403 safely mapped",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "only the active flow login identity signal is retained; unrelated account changes clear memory",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "404 safely mapped",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "logout clears pending credential immediately even on storage failure and permits cleanup retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "409 safely mapped",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "429 safely mapped",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "401 acceptance returns to active flow login while retaining credential, never silently retrying",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late contexts after account change do not report access or acceptance to the new account",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "reject malformed and cross-business response payloads",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new password boundary 1",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "timeout and network do not retry writes",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new password boundary 11",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unknown tenant credential and day contracts fail safely",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new password boundary 12",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new password boundary 13",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new password boundary 1024",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new password boundary 1025",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "whitespace alone is not a new password",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "adapter scopes slots and rejects foreign owned vehicle",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "create accepts replay 200 and retains original request id",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "identity change during token retrieval prevents sending request",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "identity change while HTTP is pending discards old account response",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "create 201 and duplicate 200 parse direct response with stable UUID body",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "calendar uses bounded local date range and array response",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "detail reschedule cancellation echo opaque version and exact routes",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "preview uses actual contract with no reservation token",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "area create/update/archive and validation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "requirements preserve confirmation/version and actual disable action",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "availability list/create/update/archive serialize UTC instants and versions",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "400 safe errors with no automatic mutation retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "401 safe errors with no automatic mutation retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "403 safe errors with no automatic mutation retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "404 safe errors with no automatic mutation retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "409 safe errors with no automatic mutation retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "foreign business and employee response identities are rejected",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "roster and area lists use authenticated tenant routes",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "load edit save reload authoritative version and hours",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invalid fields and hours never dispatch writes",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "duplicate saves and edits blocked during pending write",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.conflict requires deliberate reload and never replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.network requires deliberate reload and never replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.timeout requires deliberate reload and never replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.unexpected requires deliberate reload and never replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "hours conflict retains editable draft and gives explicit resolution",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "confirmed save with failed GET permits GET recovery only",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.unauthenticated clears data and delegates revalidation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.forbidden clears data and delegates revalidation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late account or tenant read cannot populate controller",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late mutation cannot display success after scope changed",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "foreign response is rejected",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "customer and business registration use actual contracts; no session",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "login saves pair; restart validates server session with rotated token",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "expired access refreshes once for concurrent consumers",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invalid/revoked, expired, corrupt and uncertain refresh fail closed",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "logout uses bearer without body and clears despite network failure",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "verification and resend send only backend-defined fields",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe semantic errors for login and verification without server text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "network, timeout, malformed token responses and storage errors are safe",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthFormKind.customerRegistration preserves login compatibility and validates new password boundaries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "select business own car and price before explicit confirmation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain create uses same stored key and never auto replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthFormKind.businessRegistration preserves login compatibility and validates new password boundaries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "cutoff keeps appointment but hides mutation actions",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthFormKind.login preserves login compatibility and validates new password boundaries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "account switch discards late discovery response",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "context loading blocks every role before server response",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "real adapter login success shows session then logs out",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "sole Owner experience opens automatically with business name",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "sole Employee experience opens automatically with business name",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "backend login failure stays on form with safe Turkish message",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "register uses actual anonymous contract and preserves exact password; accept uses bearer and 204",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "generic 202 does not assert validity, create a session, verify or accept",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "actual invalid/conflict and HTTP statuses map to safe messages with no raw detail",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "validation 400 and malformed registration acknowledgement are not acceptance success",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "multiple roles within one business and customer use existing picker",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "network, timeout, redirects and wrong acceptance status never retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "account change while acquiring access prevents a write under the new account",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "zero or unknown-only grants show signed-in empty state without fake actions",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "registration false leads to verification without session",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "switch removes old business and discards its nested navigation stack",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "pending create survives controller restart and replays original versions and UUID",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "storage failure prevents an unjournaled network create and supports retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "corrupt journal fails closed; explicit abandonment must clear storage",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "calendar rechecks business timezone and rejects invalid page locally",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "calendar empty, failure, retry and valid local clock",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "timeout retries preserve exact payload/key; changed payload gets a new key",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "known conflict retains key for retry, permits changed corrected payload",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.forbidden blocks mutations and delegates session revalidation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.unauthenticated blocks mutations and delegates session revalidation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late read after disposal or business switch cannot publish",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "pending create disables duplicate submissions",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "resume fetches grants and removes revoked owner content",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "forged role route and role arguments never select an unauthorized destination",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "registration true leads to verification without session",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late read after logout cannot resurrect role content",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "restored session rotates before loading authorized home",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "identity revision changes on account boundaries, not token rotation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "account changes invalidate in-flight context responses",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "network failures allow retry; unauthorized context read returns to login",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Owner creates customer opens details and adds edits archives local vehicle",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported text shows Turkish field feedback without saving",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "logout cleanup error retains no role content and permits retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "journal survives store replacement and isolates business and owner membership",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "role shell fits compact viewport and large text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "replacing app account dependencies destroys old controller and responses",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "normalization-expanded lengths show field errors before submission",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "offline logout clears role content and reports unconfirmed server logout",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "periodic session check removes role content after invalidation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "pending request journal round trips exact UUID and payload",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "fractional availability precision is rejected before HTTP",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Istanbul input and previous UTC calendar date never use device zone",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "DST gap is rejected; fold requires explicit valid offset",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unknown business zone cannot fall back to local machine",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "typed snapshots preserve exact price, version and retained history",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "owner agenda accepts customer bookings without tenant-local links",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invalid enums, unsafe numbers and offsetless instants fail closed",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "configuration and availability validation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "attempt is immutable and UUID v4; employee ordering is canonical",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "list details edit confirmation and archive workflow",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Customer Araçlarım add edit archive never selects business",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Owner global vehicle list is searchable and requires parent selection for creation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "remaining uses authoritative instants, pauses and overdue without completion",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "API adapter scopes requests and rejects foreign tenant payload",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new editor category controls validate price and estimates",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsaved editor changes require confirmation and cancellation creates no record",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Owner route revalidates selected business and saves actual settings",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "discard requires confirmation and duplicate creates unsaved disabled draft",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain mutation cannot claim success or retry and list reconciliation is GET only",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "overdue remains active and resume re-fetches server state",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "owner monitors without employee actions and sees overrun warning",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "loading empty error retry search and filter",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "search is debounced, pagination bounded, stale result ignored",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "403 revalidates contexts and removes revoked tenant",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "employee starts only after confirmation then sees server state",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Employee and forged root routes never reach directory",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain save disabled until deliberate draft discard",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "signed-in existing user explicitly accepts, refreshes and sees only backend Employee grant",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "disposed pending tenant read cannot show stale data",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "pending write and personal fields vanish on logout",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "weekly editor shows seven days, closed flags and time input",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "business switch invalidates pending list and editing dialogs",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "existing user login belongs to flow, not a premature authenticated destination",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "only server-authorized Owner navigation opens catalog and logout clears it",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "loading errors retry and empty lists are visible",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Employee context and forged root route have no catalog destination",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "revoked catalog grant refreshes contexts and removes private screen",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Owner to Customer role switch drops pending personal search results",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invalid fields do not dispatch and reload requires discard confirmation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "new user uses invitation registration, shared verification, login and explicit acceptance",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "lifecycle suspension clears form and scoped dialogs",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "suspension destroys draft dialog and business switch uses fresh scoped list",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "load error retry and uncertain save never display success",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "login verification link remains within active flow and preserves pending invitation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "compact large text editor remains scrollable with keyboard",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "compact large-text vehicle form handles keyboard and saves",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "cancellation clears memory and fresh entry never restores the credential",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "failed detail refresh clears previous associated vehicles",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "duplicate saves are blocked and logout discards late response",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "wrong-account invalid response is never claimed as acceptance; logout discards invitation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "finance amounts use exact kurus for large aggregates and negative balance",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "API rejects foreign tenant entries and keeps server conflict reason",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "403 refresh removes revoked Owner access",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain acceptance does not replay and context refresh does not prove acceptance",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "real adapters complete new-user flow with session-only secure storage and no credential URLs",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "employee/customer and forged root settings route stay blocked false",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "employee/customer and forged root settings route stay blocked true",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "zero/one/multiple experiences and combined business grants are distinct",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "switch and selection re-fetch grants and discard tenant state immediately",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "cancelling an in-flight acceptance ignores late success and cannot show accepted state",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "forged and stale selection callbacks cannot create access",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "revocation between picker and selection fails closed",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "authorization failure rechecks current grants but ignores old tenant failures",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "newest response wins, including late failures",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "logout/account change/disposal prevent late context resurrection",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "context network errors hide grants; 401 signs out; 403 never loops",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "logout storage failure permits cleanup retry and never restores grants",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "periodic session failure invalidates content without replaying refresh",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "account change during pending logout invalidates its late cleanup result",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late successful snapshot from a previous business cannot replace current selection",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invitation entry releases shell listeners and invalidates reads before route animation disposal",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unrelated account change dismisses pending confirmation and clears credential",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "account changes destroy pending settings and all dialogs",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "loading, empty state, validation, record-only success and read reconciliation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "resend and revoke serialize against each other and cannot act on foreign IDs",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "stale read, mutation and failure cannot cross business/role/account boundaries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "latest read wins over older success and failure",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "accepted/revoked actions are blocked; expired invitations can be resent",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "auth failures clear list, block actions, notify shell without looping",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "races, not found, validation and rate limit reconcile with GET, never replay POST",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain write warns and failed reconciliation disables writes until a successful read",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "disposed controller ignores a pending read",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "context failure after confirmed acceptance allows only context retry, no duplicate accept",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "small screen/large text registration and confirmation have no overflow",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "pending business A read cannot appear after selecting B",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "summary distinguishes earned collected and cash without double counting",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late verification response after cancellation cannot restore the invitation flow",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "back navigation requires discard confirmation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Default service reports typed unavailability for every operation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Adapter maps each operation and preserves passwords exactly",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Typed failures survive adapter",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Field errors are immutable snapshots",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "offline flow logout reports unconfirmed server logout without retaining invitation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Welcome is Turkish and fits a small screen with large text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rapid in-flow login is not interrupted by the departing shell identity listener",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Unknown route shows a Turkish fallback",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "pending write cannot overwrite business B after switching",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "expense explicit confirmation persists decimal and supporting reference",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "lifecycle suspension removes settings and discards late read",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "actual DTO fields, Turkish state and backend action hints",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "exact owner URLs/bodies/statuses, per-request scopes and no credentials in metadata",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "HTTP failure mappings never replay mutations or expose raw server text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "session errors and account changes during credential acquisition prevent dispatch",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "malformed/duplicate responses fail safely, including successful mutation parse failures",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain network and timeout mutations are sent only once",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "settings remain usable with compact screen large text and keyboard",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "partial payment shows remaining and chosen payment method",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "uncertain ledger request is never automatically replayed and retains key",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late finance report is discarded after context switch",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "App injection reaches form without changing Turkish unavailable behavior",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "text validation uses NFC storage limits and preserves Turkish text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported name rejected locally [89, 305, 107, 97, 109, 97, 32, 55357, 56983]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported name rejected locally [89, 305, 107, 97, 109, 97, 133]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported name rejected locally [9, 89, 305, 107, 97, 109, 97]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported name rejected locally [89, 305, 107, 97, 109, 97, 55296]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported name rejected locally [89, 305, 107, 97, 109, 97, 159]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported description rejected locally [65, 231, 305, 107, 108, 97, 109, 97, 32, 55357, 56983]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported description rejected locally [65, 231, 305, 107, 108, 97, 109, 97, 133]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported description rejected locally [65, 231, 305, 107, 108, 97, 109, 97, 159]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported description rejected locally [65, 231, 305, 107, 108, 97, 109, 97, 11]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported description rejected locally [65, 231, 305, 107, 108, 97, 109, 97, 57343]",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "theme text pairs meet 4.5:1 and control outline meets 3:1",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unsupported text never reaches HTTP",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "exact Turkish currency round trip and estimate",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rejects invalid exact money format 1.001",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rejects invalid exact money format -1",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rejects invalid exact money format 10000000",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rejects invalid exact money format 1e2",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rejects invalid exact money format 01",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rejects invalid exact money format 1,000",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rejects invalid exact money format ",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "draft missing category never implies free; duplicate is inactive new draft",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unknown categories currencies duplicate rows and malformed versions rejected",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "finance navigation is owner only (Owner)",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "API list PUT POST archive use correct scope and exact JSON with no retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe HTTP mapping 400 no mutation retries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe HTTP mapping 401 no mutation retries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe HTTP mapping 403 no mutation retries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe HTTP mapping 404 no mutation retries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe HTTP mapping 409 no mutation retries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe HTTP mapping 429 no mutation retries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe HTTP mapping 503 no mutation retries",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "cross tenant response rejected",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "account changes discard in-flight responses",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "network and timeout do not retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "finance navigation is owner only (Employee)",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "finance navigation is owner only (Customer)",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "customer create confirmed exactly once",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invalid customer and vehicle never submit",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "duplicate pending mutation blocked and scope change drops result",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.network locks editor and never replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.timeout locks editor and never replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.conflict locks editor and never replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthErrorCode.notFound locks editor and never replays",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "validation failure preserves draft and permits correction",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "forbidden delegates revalidation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "storage failure prevents sending a new financial entry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "common actions provide 48dp and errors remain live regions",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "GET and POST preserve deployment prefix, JSON and explicit bearer",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "204 has no JSON requirement; malformed successful JSON fails safely",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "HTTP errors are semantic, do not retry or expose arbitrary response text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "network errors and timeouts, including response body waits, never retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invalid origins and unsafe paths cannot redirect a bearer credential",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "stale search read does not replace new result",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "owner entry revalidates context; empty list and record-only create success",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "expense correction retains original id and requires reason",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "revoke requires confirmation; cancel is harmless; resend returns replacement ID",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "list filter pagination and fresh detail",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "save duplicate prevention followed by authoritative GET",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "write AuthErrorCode.conflict locks until explicit reconciliation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "write AuthErrorCode.network locks until explicit reconciliation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "write AuthErrorCode.timeout locks until explicit reconciliation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "write AuthErrorCode.unavailable locks until explicit reconciliation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "confirmed write failed GET permits recovery only",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "revoked grant clears tenant data before context refresh",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "cross tenant response never displayed",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "stale reads and stale saves after context switch ignored",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "newer search supersedes earlier list",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "archive duplicate blocked and uncertainty locks",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "accepted and revoked rows disable actions; expired row allows backend recheck",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "list errors show retry and block mutations until read succeeds",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "403 refreshes contexts and removes revoked business without continuing",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "debounce coalesces typing and disposed timer cannot dispatch",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "tenant response is checked and account change drops late list",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "archive uses owning record once and keeps uncertain result unconfirmed",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "GET safely encodes bounded search params and PUT uses versioned JSON bearer",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "owned endpoints never accept user/profile ids and archive uses version",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "400 safe error mapping no retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "401 safe error mapping no retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "403 safe error mapping no retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "404 safe error mapping no retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "409 safe error mapping no retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "401 clears protected UI and returns to login without replay",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "429 safe error mapping no retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "foreign tenant and ambiguous vehicle ownership payloads rejected",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "timeouts and network failures dispatch each write once",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "local form validation and category/year limits",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "transport rejects arbitrary credential query keys",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "account revision changes during token acquisition prevent dispatch",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "account revision changes after HTTP cannot return previous personal data",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Employee cannot enter invitation management or forge nested routes",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Customer cannot enter invitation management or forge nested routes",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "owner entry revocation before screen creation prevents even a list request",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "secure adapter writes, reads across instances and deletes only its key",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "pending old business mutation cannot populate another business or replay",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "pending read and revoke dialog are destroyed on account change",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invitation screen fits compact viewport with large text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "stage plan flag enables booking while legacy inactive requirements stay closed",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Welcome links, registration choices and return to login work",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "owner recovers persisted request without new selections",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late list response cannot appear after switching to another business",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "old account list denial cannot close a new account invitation screen",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "rapid callbacks before rebuild send one request while pending",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "calendar loading error retry empty and day/week date navigation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Login validates, toggles visibility and reports unavailable service",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "success stays terminal and cannot be overwritten by a later replay",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "actual invalid-token response remains a failure, never success",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "200 parse failure is unexpected, never invalidVerificationToken; no retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthFormKind.customerRegistration validates required fields, confirmation and never creates an account",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late server success after timeout does not retry or claim invalid token",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "agenda fits narrow large text and groups by business date",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "AuthFormKind.businessRegistration validates required fields, confirmation and never creates an account",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "typed immutable contexts preserve independent customer and business grants",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "multiple businesses, both roles and unknown roles never imply extra access",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "malformed shapes, IDs, roles and duplicate memberships fail closed",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "adapter obtains current bearer per call; no user/tenant/role hints or cache",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "session failure prevents request and preserves storage/refresh failure codes",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "authorization failures and malformed responses are safe and never retried",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "real authenticated boundary rotates once for concurrent context consumers",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "context 401 does not replay or clear/rotate a potentially newer session",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late context 401 cannot clear a subsequent login",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Pending submission prevents duplicates and recovers after failure",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "owner saves ordered stage durations, areas and staff using expected version",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Registration fits compact screen, large text and visible keyboard",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "Context picker only emits supplied authorized option",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "owner dashboard actions fit compact viewport at large text",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "settings menu opens all sections and agenda keeps pagination",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "invalid totals never save and confirmed bookings conflict never shows success",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "booking validates then selects customer vehicle offering employee and previews",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "booking from calendar loads detail despite delayed calendar refresh",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "detail initial loading failure and retry are visible",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "booking timeout locks edits and retries identical key and payload",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "stale booking requires reloading catalog and vehicle before new attempt",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "unconfirmed requirement prevents booking and failed vehicle options can retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "detail shows history; cancellation requires confirmation and current version",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "successful cancel does not claim a failed detail refresh succeeded",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "reschedule echoes version and refreshes details (conflict=false)",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "reschedule echoes version and refreshes details (conflict=true)",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "work area validates capacity and updates using version; archive confirmation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "requirement selects API work area and explicit single stage confirmation",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "removed service on configuration refresh clears selection safely",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "availability uses bounded business-local week and versioned UTC editor",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "availability errors do not show empty success and can retry",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "late options after disposal never update widget state",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "scheduling navigation is owner only (Owner)",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "scheduling navigation is owner only (Employee)",
+    "status": "success",
+    "skipped": false
+  },
+  {
+    "name": "scheduling navigation is owner only (Customer)",
+    "status": "success",
+    "skipped": false
+  }
+]

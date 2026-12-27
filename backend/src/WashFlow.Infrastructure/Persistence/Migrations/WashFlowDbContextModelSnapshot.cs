@@ -35,6 +35,10 @@ namespace WashFlow.Infrastructure.Persistence.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("character varying(250)");
 
+                    b.Property<int>("CancellationRescheduleCutoffMinutes")
+                        .HasColumnType("integer")
+                        .HasDefaultValue(120);
+
                     b.Property<string>("City")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
@@ -95,6 +99,8 @@ namespace WashFlow.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Businesses", null, t =>
                         {
+                            t.HasCheckConstraint("CK_Businesses_BookingCutoff", "\"CancellationRescheduleCutoffMinutes\" >= 0");
+
                             t.HasCheckConstraint("CK_Businesses_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
 
                             t.HasCheckConstraint("CK_Businesses_Name", "length(btrim(\"Name\")) > 0");
@@ -647,6 +653,356 @@ namespace WashFlow.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("WashFlow.Domain.Finance.Expense", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ActorUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(9, 2)
+                        .HasColumnType("numeric(9,2)");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("CorrectionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid?>("CorrectsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<Guid?>("EmployeeMembershipId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("OccurredAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("RequestHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ReversesId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorUserId");
+
+                    b.HasIndex("BusinessId", "CorrectsId");
+
+                    b.HasIndex("BusinessId", "EmployeeMembershipId");
+
+                    b.HasIndex("BusinessId", "RequestId")
+                        .IsUnique();
+
+                    b.HasIndex("BusinessId", "ReversesId")
+                        .IsUnique()
+                        .HasFilter("\"ReversesId\" IS NOT NULL");
+
+                    b.HasIndex("BusinessId", "OccurredAtUtc", "Id");
+
+                    b.ToTable("Expenses", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Expenses_Category", "length(btrim(\"Category\")) > 0");
+
+                            t.HasCheckConstraint("CK_Expenses_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_Expenses_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+
+                            t.HasCheckConstraint("CK_Expenses_Values", "\"Amount\" BETWEEN 0.01 AND 9999999.99 AND \"Currency\" = 'TRY' AND \"RequestHash\" ~ '^[0-9a-f]{64}$' AND \"RequestId\" <> '00000000-0000-0000-0000-000000000000'::uuid AND ((\"ReversesId\" IS NULL AND \"CorrectionReason\" IS NULL) OR (\"ReversesId\" IS NOT NULL AND \"ReversesId\" <> \"Id\" AND length(btrim(\"CorrectionReason\")) > 0))");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Finance.ManualIncome", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ActorUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(9, 2)
+                        .HasColumnType("numeric(9,2)");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("CorrectionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid?>("CorrectsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTimeOffset>("OccurredAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("PaymentMethodId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("PaymentMethodName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("RequestHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ReversesId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorUserId");
+
+                    b.HasIndex("BusinessId", "CorrectsId");
+
+                    b.HasIndex("BusinessId", "PaymentMethodId");
+
+                    b.HasIndex("BusinessId", "RequestId")
+                        .IsUnique();
+
+                    b.HasIndex("BusinessId", "ReversesId")
+                        .IsUnique()
+                        .HasFilter("\"ReversesId\" IS NOT NULL");
+
+                    b.HasIndex("BusinessId", "OccurredAtUtc", "Id");
+
+                    b.ToTable("ManualIncomes", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ManualIncomes_Category", "length(btrim(\"Category\")) > 0");
+
+                            t.HasCheckConstraint("CK_ManualIncomes_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_ManualIncomes_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+
+                            t.HasCheckConstraint("CK_ManualIncomes_Values", "\"Amount\" BETWEEN 0.01 AND 9999999.99 AND \"Currency\" = 'TRY' AND \"RequestHash\" ~ '^[0-9a-f]{64}$' AND \"RequestId\" <> '00000000-0000-0000-0000-000000000000'::uuid AND ((\"ReversesId\" IS NULL AND \"CorrectionReason\" IS NULL) OR (\"ReversesId\" IS NOT NULL AND \"ReversesId\" <> \"Id\" AND length(btrim(\"CorrectionReason\")) > 0))");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Finance.Payment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ActorUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(9, 2)
+                        .HasColumnType("numeric(9,2)");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CorrectionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid?>("CorrectsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTimeOffset>("OccurredAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("PaymentMethodId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("PaymentMethodName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("RequestHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ReversesId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<Guid>("WorkOrderId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorUserId");
+
+                    b.HasIndex("BusinessId", "CorrectsId");
+
+                    b.HasIndex("BusinessId", "PaymentMethodId");
+
+                    b.HasIndex("BusinessId", "RequestId")
+                        .IsUnique();
+
+                    b.HasIndex("BusinessId", "ReversesId")
+                        .IsUnique()
+                        .HasFilter("\"ReversesId\" IS NOT NULL");
+
+                    b.HasIndex("BusinessId", "WorkOrderId");
+
+                    b.HasIndex("BusinessId", "OccurredAtUtc", "Id");
+
+                    b.ToTable("Payments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Payments_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_Payments_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+
+                            t.HasCheckConstraint("CK_Payments_Values", "\"Amount\" BETWEEN 0.01 AND 9999999.99 AND \"Currency\" = 'TRY' AND \"RequestHash\" ~ '^[0-9a-f]{64}$' AND \"RequestId\" <> '00000000-0000-0000-0000-000000000000'::uuid AND ((\"ReversesId\" IS NULL AND \"CorrectionReason\" IS NULL) OR (\"ReversesId\" IS NOT NULL AND \"ReversesId\" <> \"Id\" AND length(btrim(\"CorrectionReason\")) > 0))");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Finance.PaymentMethod", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ActorUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("ArchivedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorUserId");
+
+                    b.HasIndex("BusinessId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("PaymentMethods", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PaymentMethods_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_PaymentMethods_Name", "length(btrim(\"Name\")) > 0");
+
+                            t.HasCheckConstraint("CK_PaymentMethods_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
             modelBuilder.Entity("WashFlow.Domain.Identity.DeviceSession", b =>
                 {
                     b.Property<Guid>("Id")
@@ -971,6 +1327,884 @@ namespace WashFlow.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.Appointment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("Id");
+
+                    b.Property<DateTimeOffset>("ActiveEndsAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ActiveEndsAtUtc");
+
+                    b.Property<int>("ActiveMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("ActiveMinutes");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("BusinessId");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("Category");
+
+                    b.Property<Guid>("ClientRequestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ClientRequestId");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("CreatedAt");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("CreatedByUserId");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)")
+                        .HasColumnName("Currency");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("CustomerName");
+
+                    b.Property<Guid?>("CustomerProfileId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("CustomerProfileId");
+
+                    b.Property<int>("Employees")
+                        .HasColumnType("integer")
+                        .HasColumnName("Employees");
+
+                    b.Property<Guid?>("LocalCustomerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("LocalCustomerId");
+
+                    b.Property<Guid?>("LocalVehicleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("LocalVehicleId");
+
+                    b.Property<Guid?>("OwnedVehicleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("OwnedVehicleId");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(9, 2)
+                        .HasColumnType("numeric(9,2)")
+                        .HasColumnName("Price");
+
+                    b.Property<string>("RequestHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("RequestHash");
+
+                    b.Property<Guid>("ServiceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ServiceId");
+
+                    b.Property<string>("ServiceName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ServiceName");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("integer")
+                        .HasColumnName("Source");
+
+                    b.Property<DateTimeOffset>("StartsAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("StartsAtUtc");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("Status");
+
+                    b.Property<string>("TimeZoneIdSnapshot")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("TimeZoneIdSnapshot");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("UpdatedAt");
+
+                    b.Property<string>("VehiclePlate")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("VehiclePlate");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<int?>("WaitingMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("WaitingMinutes");
+
+                    b.Property<Guid>("WorkAreaId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("WorkAreaId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("BusinessId", "ClientRequestId")
+                        .IsUnique();
+
+                    b.HasIndex("BusinessId", "ServiceId");
+
+                    b.HasIndex("BusinessId", "WorkAreaId");
+
+                    b.HasIndex("CustomerProfileId", "OwnedVehicleId");
+
+                    b.HasIndex("BusinessId", "LocalCustomerId", "LocalVehicleId");
+
+                    b.HasIndex("BusinessId", "StartsAtUtc", "Id");
+
+                    b.HasIndex("BusinessId", "Status", "StartsAtUtc");
+
+                    b.HasIndex("CustomerProfileId", "StartsAtUtc", "Id");
+
+                    b.ToTable("Appointments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Appointments_Category", "length(btrim(\"Category\")) > 0");
+
+                            t.HasCheckConstraint("CK_Appointments_Currency", "length(btrim(\"Currency\")) > 0");
+
+                            t.HasCheckConstraint("CK_Appointments_CustomerName", "length(btrim(\"CustomerName\")) > 0");
+
+                            t.HasCheckConstraint("CK_Appointments_Hash", "\"RequestHash\" ~ '^[0-9a-f]{64}$'");
+
+                            t.HasCheckConstraint("CK_Appointments_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_Appointments_Interval", "\"StartsAtUtc\" < \"ActiveEndsAtUtc\" AND date_trunc('minute', \"StartsAtUtc\") = \"StartsAtUtc\" AND date_trunc('minute', \"ActiveEndsAtUtc\") = \"ActiveEndsAtUtc\"");
+
+                            t.HasCheckConstraint("CK_Appointments_RequestHash", "length(btrim(\"RequestHash\")) > 0");
+
+                            t.HasCheckConstraint("CK_Appointments_ServiceName", "length(btrim(\"ServiceName\")) > 0");
+
+                            t.HasCheckConstraint("CK_Appointments_Snapshot", "\"Price\" BETWEEN 0 AND 9999999.99 AND \"Currency\" = 'TRY' AND \"ActiveMinutes\" BETWEEN 1 AND 10080 AND (\"WaitingMinutes\" IS NULL OR \"WaitingMinutes\" BETWEEN 0 AND 43200) AND \"Employees\" BETWEEN 1 AND 100 AND \"ActiveEndsAtUtc\" = \"StartsAtUtc\" + \"ActiveMinutes\" * interval '1 minute'");
+
+                            t.HasCheckConstraint("CK_Appointments_State", "\"Status\" IN (1,2) AND ((\"Source\" = 1 AND \"LocalCustomerId\" IS NOT NULL AND \"LocalVehicleId\" IS NOT NULL AND \"CustomerProfileId\" IS NULL AND \"OwnedVehicleId\" IS NULL) OR (\"Source\" = 2 AND \"LocalCustomerId\" IS NULL AND \"LocalVehicleId\" IS NULL AND \"CustomerProfileId\" IS NOT NULL AND \"OwnedVehicleId\" IS NOT NULL))");
+
+                            t.HasCheckConstraint("CK_Appointments_TimeZoneIdSnapshot", "length(btrim(\"TimeZoneIdSnapshot\")) > 0");
+
+                            t.HasCheckConstraint("CK_Appointments_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+
+                            t.HasCheckConstraint("CK_Appointments_VehiclePlate", "length(btrim(\"VehiclePlate\")) > 0");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.AppointmentEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("Id");
+
+                    b.Property<Guid>("ActorUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ActorUserId");
+
+                    b.Property<Guid>("AppointmentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("AppointmentId");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("BusinessId");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("CreatedAt");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer")
+                        .HasColumnName("Kind");
+
+                    b.Property<DateTimeOffset>("NewEnd")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("NewEnd");
+
+                    b.Property<DateTimeOffset>("NewStart")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("NewStart");
+
+                    b.Property<DateTimeOffset?>("PreviousEnd")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("PreviousEnd");
+
+                    b.Property<DateTimeOffset?>("PreviousStart")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("PreviousStart");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("Sequence");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("Status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("UpdatedAt");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("BusinessId", "Id");
+
+                    b.HasIndex("ActorUserId");
+
+                    b.HasIndex("BusinessId", "AppointmentId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("AppointmentEvents", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AppointmentEvents_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_AppointmentEvents_State", "\"Sequence\" > 0 AND \"Kind\" IN (1,2,3) AND \"Status\" IN (1,2) AND \"NewStart\" < \"NewEnd\" AND ((\"PreviousStart\" IS NULL AND \"PreviousEnd\" IS NULL) OR (\"PreviousStart\" IS NOT NULL AND \"PreviousEnd\" IS NOT NULL AND \"PreviousStart\" < \"PreviousEnd\"))");
+
+                            t.HasCheckConstraint("CK_AppointmentEvents_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.AppointmentResourceReservation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("Id");
+
+                    b.Property<Guid>("AppointmentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("AppointmentId");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("BusinessId");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("CreatedAt");
+
+                    b.Property<Guid?>("EmployeeMembershipId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("EmployeeMembershipId");
+
+                    b.Property<DateTimeOffset>("EndsAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("EndsAtUtc");
+
+                    b.Property<DateTimeOffset?>("ReleasedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ReleasedAt");
+
+                    b.Property<Guid?>("StageId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("StageId");
+
+                    b.Property<DateTimeOffset>("StartsAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("StartsAtUtc");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("UpdatedAt");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<Guid?>("WorkAreaId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("WorkAreaId");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("BusinessId", "Id");
+
+                    b.HasIndex("BusinessId", "AppointmentId", "EmployeeMembershipId")
+                        .IsUnique()
+                        .HasFilter("\"ReleasedAt\" IS NULL AND \"EmployeeMembershipId\" IS NOT NULL AND \"StageId\" IS NULL");
+
+                    b.HasIndex("BusinessId", "AppointmentId", "WorkAreaId")
+                        .IsUnique()
+                        .HasFilter("\"ReleasedAt\" IS NULL AND \"WorkAreaId\" IS NOT NULL AND \"StageId\" IS NULL");
+
+                    b.HasIndex("BusinessId", "AppointmentId", "StageId", "EmployeeMembershipId")
+                        .IsUnique()
+                        .HasFilter("\"ReleasedAt\" IS NULL AND \"EmployeeMembershipId\" IS NOT NULL AND \"StageId\" IS NOT NULL");
+
+                    b.HasIndex("BusinessId", "AppointmentId", "StageId", "WorkAreaId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_AppointmentResourceReservations_BusinessId_AppointmentId_S~1")
+                        .HasFilter("\"ReleasedAt\" IS NULL AND \"WorkAreaId\" IS NOT NULL AND \"StageId\" IS NOT NULL");
+
+                    b.HasIndex("BusinessId", "EmployeeMembershipId", "StartsAtUtc", "EndsAtUtc")
+                        .HasFilter("\"ReleasedAt\" IS NULL AND \"EmployeeMembershipId\" IS NOT NULL");
+
+                    b.HasIndex("BusinessId", "WorkAreaId", "StartsAtUtc", "EndsAtUtc")
+                        .HasFilter("\"ReleasedAt\" IS NULL AND \"WorkAreaId\" IS NOT NULL");
+
+                    b.ToTable("AppointmentResourceReservations", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AppointmentResourceReservations_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_AppointmentResourceReservations_Interval", "\"StartsAtUtc\" < \"EndsAtUtc\" AND date_trunc('minute', \"StartsAtUtc\") = \"StartsAtUtc\" AND date_trunc('minute', \"EndsAtUtc\") = \"EndsAtUtc\"");
+
+                            t.HasCheckConstraint("CK_AppointmentResourceReservations_Release", "\"ReleasedAt\" IS NULL OR \"ReleasedAt\" >= \"CreatedAt\"");
+
+                            t.HasCheckConstraint("CK_AppointmentResourceReservations_Resource", "(\"WorkAreaId\" IS NULL) <> (\"EmployeeMembershipId\" IS NULL)");
+
+                            t.HasCheckConstraint("CK_AppointmentResourceReservations_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.AppointmentStage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AppointmentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Employees")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Minutes")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("OffsetMinutes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<Guid>("WorkAreaId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BusinessId", "WorkAreaId");
+
+                    b.HasIndex("BusinessId", "AppointmentId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("AppointmentStages", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AppointmentStages_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_AppointmentStages_Plan", "\"Sequence\" BETWEEN 1 AND 20 AND \"OffsetMinutes\" >= 0 AND length(btrim(\"Name\")) BETWEEN 1 AND 100 AND \"Minutes\" BETWEEN 1 AND 10080 AND \"Employees\" BETWEEN 1 AND 100");
+
+                            t.HasCheckConstraint("CK_AppointmentStages_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.EmployeeAvailability", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("Id");
+
+                    b.Property<DateTimeOffset?>("ArchivedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ArchivedAt");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("BusinessId");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("CreatedAt");
+
+                    b.Property<DateTimeOffset>("EndsAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("EndsAtUtc");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("MembershipId");
+
+                    b.Property<DateTimeOffset>("StartsAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("StartsAtUtc");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("UpdatedAt");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("BusinessId", "Id");
+
+                    b.HasIndex("BusinessId", "MembershipId", "StartsAtUtc", "EndsAtUtc")
+                        .HasFilter("\"ArchivedAt\" IS NULL");
+
+                    b.ToTable("EmployeeAvailabilities", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_EmployeeAvailabilities_Archive", "\"ArchivedAt\" IS NULL OR \"ArchivedAt\" >= \"CreatedAt\"");
+
+                            t.HasCheckConstraint("CK_EmployeeAvailabilities_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_EmployeeAvailabilities_Interval", "\"StartsAtUtc\" < \"EndsAtUtc\" AND date_trunc('minute', \"StartsAtUtc\") = \"StartsAtUtc\" AND date_trunc('minute', \"EndsAtUtc\") = \"EndsAtUtc\"");
+
+                            t.HasCheckConstraint("CK_EmployeeAvailabilities_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.ServiceSchedulingRequirement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("Id");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("BusinessId");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("Category");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("CreatedAt");
+
+                    b.Property<Guid>("ServiceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ServiceId");
+
+                    b.Property<bool>("SingleStageConfirmed")
+                        .HasColumnType("boolean")
+                        .HasColumnName("SingleStageConfirmed");
+
+                    b.Property<bool>("StagePlanEnabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("StagePlanEnabled");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("UpdatedAt");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<Guid>("WorkAreaId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("WorkAreaId");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("BusinessId", "Id");
+
+                    b.HasIndex("BusinessId", "WorkAreaId");
+
+                    b.HasIndex("BusinessId", "ServiceId", "Category")
+                        .IsUnique();
+
+                    b.ToTable("ServiceSchedulingRequirements", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ServiceSchedulingRequirements_Category", "\"Category\" IN ('Car','Suv','Van','Pickup','Motorcycle','Other')");
+
+                            t.HasCheckConstraint("CK_ServiceSchedulingRequirements_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_ServiceSchedulingRequirements_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.ServiceStageTemplate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("ArchivedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Employees")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Minutes")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ServiceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<Guid>("WorkAreaId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("BusinessId", "Id");
+
+                    b.HasIndex("BusinessId", "WorkAreaId");
+
+                    b.HasIndex("BusinessId", "ServiceId", "Category", "Sequence")
+                        .IsUnique()
+                        .HasFilter("\"ArchivedAt\" IS NULL");
+
+                    b.ToTable("ServiceStageTemplates", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ServiceStageTemplates_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_ServiceStageTemplates_Plan", "\"Sequence\" BETWEEN 1 AND 20 AND length(btrim(\"Name\")) BETWEEN 1 AND 100 AND \"Minutes\" BETWEEN 1 AND 10080 AND \"Employees\" BETWEEN 1 AND 100 AND (\"ArchivedAt\" IS NULL OR \"ArchivedAt\" >= \"CreatedAt\") AND \"Category\" IN ('Car','Suv','Van','Pickup','Motorcycle','Other')");
+
+                            t.HasCheckConstraint("CK_ServiceStageTemplates_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.WorkArea", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("Id");
+
+                    b.Property<DateTimeOffset?>("ArchivedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ArchivedAt");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("BusinessId");
+
+                    b.Property<int>("Capacity")
+                        .HasColumnType("integer")
+                        .HasColumnName("Capacity");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("CreatedAt");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("Name");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("UpdatedAt");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BusinessId", "Name", "Id");
+
+                    b.ToTable("WorkAreas", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_WorkAreas_Archive", "\"ArchivedAt\" IS NULL OR \"ArchivedAt\" >= \"CreatedAt\"");
+
+                            t.HasCheckConstraint("CK_WorkAreas_Capacity", "\"Capacity\" > 0");
+
+                            t.HasCheckConstraint("CK_WorkAreas_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_WorkAreas_Name", "length(btrim(\"Name\")) > 0");
+
+                            t.HasCheckConstraint("CK_WorkAreas_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkOrder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AppointmentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("CancelledAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("CompletedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreationHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTimeOffset?>("PlannedStartUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BusinessId", "AppointmentId")
+                        .IsUnique()
+                        .HasFilter("\"CancelledAtUtc\" IS NULL");
+
+                    b.ToTable("WorkOrders", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_WorkOrders_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_WorkOrders_Lifecycle", "NOT (\"CompletedAtUtc\" IS NOT NULL AND \"CancelledAtUtc\" IS NOT NULL) AND (\"CompletedAtUtc\" IS NULL OR \"CompletedAtUtc\" >= \"CreatedAt\") AND (\"CancelledAtUtc\" IS NULL OR \"CancelledAtUtc\" >= \"CreatedAt\")");
+
+                            t.HasCheckConstraint("CK_WorkOrders_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkOrderEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("ActorUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("AtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("StageId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("WorkOrderId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorUserId");
+
+                    b.HasIndex("BusinessId", "RequestId")
+                        .IsUnique();
+
+                    b.HasIndex("BusinessId", "WorkOrderId");
+
+                    b.HasIndex("BusinessId", "WorkOrderId", "StageId");
+
+                    b.ToTable("WorkOrderEvents", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_WorkOrderEvents_Action", "\"RequestId\" <> '00000000-0000-0000-0000-000000000000'::uuid AND \"Action\" IN ('create','start','pause','resume','complete','cancel')");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkOrderStage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("CompletedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("EstimatedMinutes")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTimeOffset?>("PausedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("PausedMilliseconds")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset?>("StartedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<Guid?>("WorkAreaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("WorkOrderId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BusinessId", "WorkAreaId");
+
+                    b.HasIndex("BusinessId", "WorkOrderId")
+                        .IsUnique()
+                        .HasFilter("\"Status\" IN (3,4)");
+
+                    b.HasIndex("BusinessId", "WorkOrderId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("WorkOrderStages", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_WorkOrderStages_Id", "\"Id\" <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("CK_WorkOrderStages_State", "\"Sequence\" > 0 AND length(btrim(\"Name\")) > 0 AND \"EstimatedMinutes\" BETWEEN 1 AND 10080 AND \"Status\" BETWEEN 1 AND 6 AND \"PausedMilliseconds\" >= 0 AND ((\"Status\" IN (1,2) AND \"StartedAtUtc\" IS NULL AND \"CompletedAtUtc\" IS NULL AND \"PausedAtUtc\" IS NULL) OR (\"Status\" = 6 AND \"CompletedAtUtc\" IS NULL AND \"PausedAtUtc\" IS NULL) OR (\"Status\" = 3 AND \"StartedAtUtc\" IS NOT NULL AND \"CompletedAtUtc\" IS NULL AND \"PausedAtUtc\" IS NULL) OR (\"Status\" = 4 AND \"StartedAtUtc\" IS NOT NULL AND \"PausedAtUtc\" IS NOT NULL AND \"PausedAtUtc\" >= \"StartedAtUtc\" AND \"CompletedAtUtc\" IS NULL) OR (\"Status\" = 5 AND \"StartedAtUtc\" IS NOT NULL AND \"CompletedAtUtc\" IS NOT NULL AND \"CompletedAtUtc\" >= \"StartedAtUtc\" AND \"PausedAtUtc\" IS NULL))");
+
+                            t.HasCheckConstraint("CK_WorkOrderStages_Timestamps", "\"UpdatedAt\" >= \"CreatedAt\"");
+                        });
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkStageAssignment", b =>
+                {
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("StageId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("EmployeeMembershipId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("AssignedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("BusinessId", "StageId", "EmployeeMembershipId");
+
+                    b.HasIndex("BusinessId", "EmployeeMembershipId", "StageId");
+
+                    b.ToTable("WorkStageAssignments", (string)null);
+                });
+
+            modelBuilder.Entity("WashFlow.Infrastructure.Scheduling.SchedulingCreateReceipt", b =>
+                {
+                    b.Property<Guid>("BusinessId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientRequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AppointmentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ResultJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.HasKey("BusinessId", "ClientRequestId");
+
+                    b.HasIndex("BusinessId", "AppointmentId")
+                        .IsUnique();
+
+                    b.ToTable("SchedulingCreateReceipts", (string)null);
+                });
+
             modelBuilder.Entity("WashFlow.Domain.Businesses.BusinessMembership", b =>
                 {
                     b.HasOne("WashFlow.Domain.Businesses.Business", null)
@@ -1080,6 +2314,129 @@ namespace WashFlow.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("WashFlow.Domain.Finance.Expense", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("ActorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Finance.Expense", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "CorrectsId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Businesses.BusinessMembership", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "EmployeeMembershipId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Finance.Expense", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "ReversesId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Finance.ManualIncome", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("ActorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Finance.ManualIncome", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "CorrectsId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Finance.PaymentMethod", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "PaymentMethodId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Finance.ManualIncome", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "ReversesId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Finance.Payment", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("ActorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Finance.Payment", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "CorrectsId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Finance.PaymentMethod", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "PaymentMethodId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Finance.Payment", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "ReversesId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.WorkOrders.WorkOrder", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "WorkOrderId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Finance.PaymentMethod", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("ActorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("WashFlow.Domain.Identity.DeviceSession", b =>
                 {
                     b.HasOne("WashFlow.Domain.Identity.User", null)
@@ -1120,6 +2477,292 @@ namespace WashFlow.Infrastructure.Persistence.Migrations
                         .HasForeignKey("DeviceSessionId", "ReplacedByTokenId")
                         .HasPrincipalKey("DeviceSessionId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.Appointment", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Customers.CustomerProfile", null)
+                        .WithMany()
+                        .HasForeignKey("CustomerProfileId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Customers.LocalCustomer", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "LocalCustomerId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Catalog.BusinessService", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "ServiceId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Scheduling.WorkArea", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "WorkAreaId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Customers.OwnedVehicle", null)
+                        .WithMany()
+                        .HasForeignKey("CustomerProfileId", "OwnedVehicleId")
+                        .HasPrincipalKey("CustomerProfileId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Customers.LocalVehicle", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "LocalCustomerId", "LocalVehicleId")
+                        .HasPrincipalKey("BusinessId", "LocalCustomerId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.AppointmentEvent", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("ActorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Scheduling.Appointment", null)
+                        .WithMany("Events")
+                        .HasForeignKey("BusinessId", "AppointmentId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.AppointmentResourceReservation", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Scheduling.Appointment", null)
+                        .WithMany("Reservations")
+                        .HasForeignKey("BusinessId", "AppointmentId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Businesses.BusinessMembership", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "EmployeeMembershipId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Scheduling.WorkArea", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "WorkAreaId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.Scheduling.AppointmentStage", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "AppointmentId", "StageId")
+                        .HasPrincipalKey("BusinessId", "AppointmentId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.AppointmentStage", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Scheduling.Appointment", null)
+                        .WithMany("Stages")
+                        .HasForeignKey("BusinessId", "AppointmentId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Scheduling.WorkArea", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "WorkAreaId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.EmployeeAvailability", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Businesses.BusinessMembership", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "MembershipId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.ServiceSchedulingRequirement", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Catalog.BusinessService", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "ServiceId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Scheduling.WorkArea", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "WorkAreaId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.ServiceStageTemplate", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Catalog.BusinessService", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "ServiceId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.Scheduling.WorkArea", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "WorkAreaId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.WorkArea", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Businesses.Business", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkOrder", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Scheduling.Appointment", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "AppointmentId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkOrderEvent", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("ActorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.WorkOrders.WorkOrder", null)
+                        .WithMany("Events")
+                        .HasForeignKey("BusinessId", "WorkOrderId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.WorkOrders.WorkOrderStage", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "WorkOrderId", "StageId")
+                        .HasPrincipalKey("BusinessId", "WorkOrderId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkOrderStage", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Scheduling.WorkArea", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "WorkAreaId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WashFlow.Domain.WorkOrders.WorkOrder", null)
+                        .WithMany("Stages")
+                        .HasForeignKey("BusinessId", "WorkOrderId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkStageAssignment", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Businesses.BusinessMembership", null)
+                        .WithMany()
+                        .HasForeignKey("BusinessId", "EmployeeMembershipId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WashFlow.Domain.WorkOrders.WorkOrderStage", null)
+                        .WithMany("Assignments")
+                        .HasForeignKey("BusinessId", "StageId")
+                        .HasPrincipalKey("BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Infrastructure.Scheduling.SchedulingCreateReceipt", b =>
+                {
+                    b.HasOne("WashFlow.Domain.Scheduling.Appointment", null)
+                        .WithOne()
+                        .HasForeignKey("WashFlow.Infrastructure.Scheduling.SchedulingCreateReceipt", "BusinessId", "AppointmentId")
+                        .HasPrincipalKey("WashFlow.Domain.Scheduling.Appointment", "BusinessId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.Scheduling.Appointment", b =>
+                {
+                    b.Navigation("Events");
+
+                    b.Navigation("Reservations");
+
+                    b.Navigation("Stages");
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkOrder", b =>
+                {
+                    b.Navigation("Events");
+
+                    b.Navigation("Stages");
+                });
+
+            modelBuilder.Entity("WashFlow.Domain.WorkOrders.WorkOrderStage", b =>
+                {
+                    b.Navigation("Assignments");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../domain/new_password_policy.dart';
+
 import '../../../app/routing/app_router.dart';
+import '../../../app/widgets/inline_error.dart';
 import '../domain/auth_submission.dart';
 import '../domain/session_service.dart';
 import 'widgets/auth_layout.dart';
@@ -132,6 +135,7 @@ class _AuthFormScreenState extends State<AuthFormScreen> {
       },
       decoration: InputDecoration(
         labelText: confirmation ? 'Şifre tekrarı' : 'Şifre',
+        helperText: !_login && !confirmation ? NewPasswordPolicy.message : null,
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
           tooltip: hidden ? 'Şifreyi göster' : 'Şifreyi gizle',
@@ -155,6 +159,9 @@ class _AuthFormScreenState extends State<AuthFormScreen> {
         }
         if (confirmation && value != _password.text) {
           return 'Şifreler eşleşmiyor.';
+        }
+        if (!_login && !confirmation && !NewPasswordPolicy.isValid(value)) {
+          return NewPasswordPolicy.message;
         }
         return null;
       },
@@ -269,22 +276,7 @@ class _AuthFormScreenState extends State<AuthFormScreen> {
                 ),
               const SizedBox(height: 20),
               if (_error != null) ...[
-                Semantics(
-                  liveRegion: true,
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.errorContainer,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Text(
-                      _error!,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onErrorContainer,
-                      ),
-                    ),
-                  ),
-                ),
+                InlineError(_error!),
                 const SizedBox(height: 20),
               ],
               FilledButton(

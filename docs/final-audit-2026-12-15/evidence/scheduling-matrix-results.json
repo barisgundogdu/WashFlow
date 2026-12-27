@@ -1,0 +1,332 @@
+{
+  "verifiedAt": "2026-12-15T11:48:42.694363+00:00",
+  "sourceBase": "41e9714afe8649a348c098515ba5dc1cf75e9346",
+  "candidateIncludesLocalSecurityAndTestPatches": true,
+  "database": "private manifest verified persistent QA on127.0.0.1:55440",
+  "scenarios": [
+    {
+      "id": "A",
+      "condition": "A\u00e7\u0131k i\u015fletme + uygun \u00e7al\u0131\u015fan + uygun alan",
+      "expected": "Di\u011fer kurallar da sa\u011flansa kabul",
+      "actual": "PASS",
+      "testMethods": [
+        "CreatePersistsSnapshotsReservationsEventsAndOriginalRetryAfterLifecycleAndCatalogChanges"
+      ],
+      "evidence": {
+        "CreatePersistsSnapshotsReservationsEventsAndOriginalRetryAfterLifecycleAndCatalogChanges": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.CreatePersistsSnapshotsReservationsEventsAndOriginalRetryAfterLifecycleAndCatalogChanges",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "condition": "\u0130\u015fletme a\u00e7\u0131k, \u00e7al\u0131\u015fan me\u015fgul; ek kapasite yok",
+      "expected": "resourceConflict; kay\u0131t yok",
+      "actual": "PASS",
+      "testMethods": [
+        "EmployeeConflictIsRejectedWithSpareAreaCapacityIncludingConcurrentRequests"
+      ],
+      "evidence": {
+        "EmployeeConflictIsRejectedWithSpareAreaCapacityIncludingConcurrentRequests": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.EmployeeConflictIsRejectedWithSpareAreaCapacityIncludingConcurrentRequests",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "condition": "\u0130\u015fletme kapal\u0131, \u00e7al\u0131\u015fan uygun",
+      "expected": "outsideHours; kay\u0131t yok",
+      "actual": "PASS",
+      "testMethods": [
+        "ClosedDayRejectsAvailableStaffAndShortShiftRejectsOpenBusiness"
+      ],
+      "evidence": {
+        "ClosedDayRejectsAvailableStaffAndShortShiftRejectsOpenBusiness": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.ClosedDayRejectsAvailableStaffAndShortShiftRejectsOpenBusiness",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "condition": "\u0130\u015fletme a\u00e7\u0131k, \u00e7al\u0131\u015fan vardiya d\u0131\u015f\u0131nda",
+      "expected": "resourceConflict; kay\u0131t yok",
+      "actual": "PASS",
+      "testMethods": [
+        "ClosedDayRejectsAvailableStaffAndShortShiftRejectsOpenBusiness"
+      ],
+      "evidence": {
+        "ClosedDayRejectsAvailableStaffAndShortShiftRejectsOpenBusiness": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.ClosedDayRejectsAvailableStaffAndShortShiftRejectsOpenBusiness",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "condition": "\u00c7al\u0131\u015fan uygun, alan kapasitesi dolu",
+      "expected": "resourceConflict; kay\u0131t yok",
+      "actual": "PASS",
+      "testMethods": [
+        "CapacityTwoAllowsTwoButRejectsThirdAndSameEmployeeCollision"
+      ],
+      "evidence": {
+        "CapacityTwoAllowsTwoButRejectsThirdAndSameEmployeeCollision": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.CapacityTwoAllowsTwoButRejectsThirdAndSameEmployeeCollision",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F",
+      "condition": "\u0130ki uygun \u00e7al\u0131\u015fan ve kapasitesi bir alan",
+      "expected": "Alan kapasitesi a\u015f\u0131lmaz; \u00e7al\u0131\u015fan kapasitesi yetersizli\u011fiyle kar\u0131\u015fmaz",
+      "actual": "PASS",
+      "testMethods": [
+        "TwoCustomersWithDifferentVehiclesAndTwoEmployeesCannotOverbookLastAreaSlot"
+      ],
+      "evidence": {
+        "TwoCustomersWithDifferentVehiclesAndTwoEmployeesCannotOverbookLastAreaSlot": [
+          {
+            "test": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.TwoCustomersWithDifferentVehiclesAndTwoEmployeesCannotOverbookLastAreaSlot",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G",
+      "condition": "\u0130ki farkl\u0131 customer, farkl\u0131 owned ara\u00e7lar, iki \u00e7al\u0131\u015fan ve tek alan slotu",
+      "expected": "Tam bir Created ve bir resourceConflict; tek appointment ve tek receipt",
+      "actual": "PASS",
+      "testMethods": [
+        "TwoCustomersWithDifferentVehiclesAndTwoEmployeesCannotOverbookLastAreaSlot"
+      ],
+      "evidence": {
+        "TwoCustomersWithDifferentVehiclesAndTwoEmployeesCannotOverbookLastAreaSlot": [
+          {
+            "test": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.TwoCustomersWithDifferentVehiclesAndTwoEmployeesCannotOverbookLastAreaSlot",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "H",
+      "condition": "Confirmed booking sonras\u0131 uyumsuz hours edit",
+      "expected": "Edit reddi; randevu/settings/event/reservation ayn\u0131",
+      "actual": "PASS",
+      "testMethods": [
+        "IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact"
+      ],
+      "evidence": {
+        "IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"lateOpening\")",
+            "outcome": "Passed"
+          },
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"earlyClosing\")",
+            "outcome": "Passed"
+          },
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"clearHours\")",
+            "outcome": "Passed"
+          },
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"closed\")",
+            "outcome": "Passed"
+          },
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.IncompatibleBusinessSettingsLeaveConfirmedBookingAndSettingsIntact(change: \"timezone\")",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "I",
+      "condition": "Confirmed booking sonras\u0131 uyumsuz shift edit",
+      "expected": "availabilityInUse; rezervasyon korunur",
+      "actual": "PASS",
+      "testMethods": [
+        "ConfigurationGuardsKeepExistingReservationsCovered",
+        "ConcurrentShiftChangeAndBookingKeepConfirmedWorkCovered"
+      ],
+      "evidence": {
+        "ConfigurationGuardsKeepExistingReservationsCovered": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.ConfigurationGuardsKeepExistingReservationsCovered",
+            "outcome": "Passed"
+          }
+        ],
+        "ConcurrentShiftChangeAndBookingKeepConfirmedWorkCovered": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.ConcurrentShiftChangeAndBookingKeepConfirmedWorkCovered",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "J",
+      "condition": "Business timezone ile UTC g\u00fcn\u00fc farkl\u0131",
+      "expected": "Business g\u00fcn\u00fc/saat dilimi do\u011fru uygulan\u0131r",
+      "actual": "PASS",
+      "testMethods": [
+        "BusinessTimezoneDateBoundaryDeterminesClosedDayEvenWhenUtcDayIsOpen",
+        "DstGapAndFoldAreValidatedUsingBusinessZoneAndRetryDistinguishesOccurrences"
+      ],
+      "evidence": {
+        "BusinessTimezoneDateBoundaryDeterminesClosedDayEvenWhenUtcDayIsOpen": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.BusinessTimezoneDateBoundaryDeterminesClosedDayEvenWhenUtcDayIsOpen",
+            "outcome": "Passed"
+          }
+        ],
+        "DstGapAndFoldAreValidatedUsingBusinessZoneAndRetryDistinguishesOccurrences": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.DstGapAndFoldAreValidatedUsingBusinessZoneAndRetryDistinguishesOccurrences",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "K",
+      "condition": "Randevu closing s\u0131n\u0131r\u0131nda",
+      "expected": "Kapan\u0131\u015fta biten kabul; kapan\u0131\u015ftan sonra biten ret",
+      "actual": "PASS",
+      "testMethods": [
+        "ServerEnforcesOpeningAndExactClosingIndependentlyOfEmployeeCoverage"
+      ],
+      "evidence": {
+        "ServerEnforcesOpeningAndExactClosingIndependentlyOfEmployeeCoverage": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.ServerEnforcesOpeningAndExactClosingIndependentlyOfEmployeeCoverage(time: \"2030-01-02T07:59\", fault: \"outsideHours\")",
+            "outcome": "Passed"
+          },
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.ServerEnforcesOpeningAndExactClosingIndependentlyOfEmployeeCoverage(time: \"2030-01-02T19:30\", fault: null)",
+            "outcome": "Passed"
+          },
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.ServerEnforcesOpeningAndExactClosingIndependentlyOfEmployeeCoverage(time: \"2030-01-02T19:31\", fault: \"outsideHours\")",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L",
+      "condition": "S\u0131ral\u0131 a\u015famalar, farkl\u0131 \u00e7al\u0131\u015fan/alan",
+      "expected": "Her a\u015fama yaln\u0131z kendi aral\u0131\u011f\u0131nda reserve",
+      "actual": "PASS",
+      "testMethods": [
+        "StagedBookingReservesEachAreaAndRequiredEmployeesOnlyForItsOwnInterval"
+      ],
+      "evidence": {
+        "StagedBookingReservesEachAreaAndRequiredEmployeesOnlyForItsOwnInterval": [
+          {
+            "test": "WashFlow.IntegrationTests.SchedulingPostgresTests.StagedBookingReservesEachAreaAndRequiredEmployeesOnlyForItsOwnInterval",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M",
+      "condition": "Aktif i\u015f tahmini s\u00fcreyi a\u015f\u0131yor",
+      "expected": "Aktif kal\u0131r; sonraki i\u015f sessiz ta\u015f\u0131nmaz/tamamlanmaz",
+      "actual": "PASS",
+      "testMethods": [
+        "EmployeeExecutesOrderedStagesWithPauseOverdueAuditAndSafeRetries",
+        "OverdueWorkBlocksSameEmployeeButDoesNotDoubleCountAreaAndExplicitCancelReleasesExecution"
+      ],
+      "evidence": {
+        "EmployeeExecutesOrderedStagesWithPauseOverdueAuditAndSafeRetries": [
+          {
+            "test": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.EmployeeExecutesOrderedStagesWithPauseOverdueAuditAndSafeRetries",
+            "outcome": "Passed"
+          }
+        ],
+        "OverdueWorkBlocksSameEmployeeButDoesNotDoubleCountAreaAndExplicitCancelReleasesExecution": [
+          {
+            "test": "WashFlow.IntegrationTests.WorkOrderHttpPostgresTests.OverdueWorkBlocksSameEmployeeButDoesNotDoubleCountAreaAndExplicitCancelReleasesExecution",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N",
+      "condition": "Aktif/gelecek i\u015fi olan \u00e7al\u0131\u015fan deactivate",
+      "expected": "A\u00e7\u0131k \u00e7\u00f6z\u00fcm olmadan ret, kay\u0131tlar korunur",
+      "actual": "PASS",
+      "testMethods": [
+        "FutureAssignmentBlocksDeactivationWithoutChangingAppointmentReservationsOrFinance",
+        "OverdueWorkBlocksAfterPlannedReservationsEndAndExplicitCancellationAllowsDeactivation"
+      ],
+      "evidence": {
+        "FutureAssignmentBlocksDeactivationWithoutChangingAppointmentReservationsOrFinance": [
+          {
+            "test": "WashFlow.IntegrationTests.EmployeeLifecycleHttpPostgresTests.FutureAssignmentBlocksDeactivationWithoutChangingAppointmentReservationsOrFinance",
+            "outcome": "Passed"
+          }
+        ],
+        "OverdueWorkBlocksAfterPlannedReservationsEndAndExplicitCancellationAllowsDeactivation": [
+          {
+            "test": "WashFlow.IntegrationTests.EmployeeLifecycleHttpPostgresTests.OverdueWorkBlocksAfterPlannedReservationsEndAndExplicitCancellationAllowsDeactivation",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "O",
+      "condition": "Booking ile deactivation ayn\u0131 anda",
+      "expected": "Ge\u00e7ersiz assignment \u00fcreten iki ba\u015far\u0131 olamaz",
+      "actual": "PASS",
+      "testMethods": [
+        "ConcurrentBookingAndDeactivationCannotBothInvalidateConfirmedWork"
+      ],
+      "evidence": {
+        "ConcurrentBookingAndDeactivationCannotBothInvalidateConfirmedWork": [
+          {
+            "test": "WashFlow.IntegrationTests.EmployeeLifecycleHttpPostgresTests.ConcurrentBookingAndDeactivationCannotBothInvalidateConfirmedWork",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P",
+      "condition": "Customer ve owner rezervasyon yollar\u0131",
+      "expected": "Ortak kaynak kurallar\u0131; ayn\u0131 son kayna\u011fa iki ba\u015far\u0131 yok",
+      "actual": "PASS",
+      "testMethods": [
+        "ConcurrentOwnerAndCustomerCannotDoubleBookEmployeeEvenWithSpareAreaCapacity"
+      ],
+      "evidence": {
+        "ConcurrentOwnerAndCustomerCannotDoubleBookEmployeeEvenWithSpareAreaCapacity": [
+          {
+            "test": "WashFlow.IntegrationTests.CustomerBookingHttpPostgresTests.ConcurrentOwnerAndCustomerCannotDoubleBookEmployeeEvenWithSpareAreaCapacity",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    }
+  ]
+}

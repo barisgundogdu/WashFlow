@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "database": "washflow_qa_20261201_852be3ad4d",
+  "independentRealHttpRequests": true,
+  "lastEmployeeSlotStatuses": [
+    201,
+    409
+  ],
+  "sameRequestReplaySameId": true,
+  "changedPayloadSameKeyRejected": true,
+  "otherCustomerCannotRead": true,
+  "failedReschedulePreservesVersionAndTime": true,
+  "databaseExactlyOneAppointmentAndFourReservationsAtRacedSlot": {
+    "appointments": 1,
+    "reservations": 4
+  },
+  "cleanup": "Only the two new QA appointments cancelled through authorized API; audit/history retained; both QA sessions logged out"
+}

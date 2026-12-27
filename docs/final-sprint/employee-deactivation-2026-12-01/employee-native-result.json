@@ -1,0 +1,10 @@
+{
+  "phase": "employee",
+  "exitCode": 0,
+  "actualSecureStorage": false,
+  "isolatedInMemorySession": true,
+  "screenshots": [
+    "employee-deactivated-history-preserved",
+    "employee-deactivation-conflict"
+  ]
+}

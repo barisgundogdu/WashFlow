@@ -1,0 +1,14 @@
+{
+  "secondFullStartExit": 0,
+  "sameApiFlutterRunnerPidAndBirth": true,
+  "status": {
+    "apiOwned": true,
+    "apiReady": true,
+    "flutterOwned": true,
+    "database": "washflow_qa_20261201_852be3ad4d"
+  },
+  "configMode": "0o600",
+  "runtimeMode": "0o700",
+  "originalDatabaseRejectedByDesign": true,
+  "noMigrationOrReset": true
+}
