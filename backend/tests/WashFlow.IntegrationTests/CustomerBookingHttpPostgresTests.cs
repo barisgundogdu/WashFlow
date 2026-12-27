@@ -208,7 +208,12 @@ public sealed class CustomerBookingHttpPostgresTests(PostgresModelFixture fixtur
     [PostgresFact]
     public async Task FailedMoveKeepsOriginalReservationsAndPreparedWorkThenExplicitMoveRetiresOnlyUnstartedWork()
     {
-        var clock=new Clock();using var root=new ApiFactory();using var api=Api(root,clock);var d=await Seed(clock);using var c=Client(api,d.Customer);using var owner=Client(api,d.Owner);
+        var clock = new Clock();
+        // Keep the 30-minute bookings inside one UTC opening day on every CI run.
+        // Use the most recent morning so seeded sessions still span the real auth clock.
+        var morning = new DateTimeOffset(clock.Now.UtcDateTime.Date.AddHours(9), TimeSpan.Zero);
+        clock.Now = morning <= clock.Now ? morning : morning.AddDays(-1);
+        using var root=new ApiFactory();using var api=Api(root,clock);var d=await Seed(clock);using var c=Client(api,d.Customer);using var owner=Client(api,d.Owner);
         var first=await Book(c,d,clock.Now.AddHours(3));var occupied=await Book(c,d,clock.Now.AddHours(4));
         var work=await Json<WorkOrderView>(await owner.PostAsJsonAsync($"/api/v1/businesses/{d.Business}/appointments/{first.Id}/work-order",new CreateWorkOrderInput(Guid.NewGuid(),first.Version,[new("Yıkama",30)])));
         await Fault(await c.PostAsJsonAsync($"/api/v1/customer/appointments/{first.Id}/reschedule",new CustomerRescheduleInput(Guid.NewGuid(),first.Version,occupied.StartsAtUtc)),HttpStatusCode.Conflict,"resourceConflict");

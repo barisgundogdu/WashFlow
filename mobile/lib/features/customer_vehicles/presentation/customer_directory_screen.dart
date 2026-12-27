@@ -1,3 +1,5 @@
+import '../../../app/widgets/experience_widgets.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -211,6 +213,15 @@ class _CustomerDirectoryScreenState extends State<CustomerDirectoryScreen> {
                         ? null
                         : (s) => c.mode(s.first),
                   ),
+                if (widget.business == null) ...[
+                  const ExperienceHero(
+                    eyebrow: 'Kişisel araçlar',
+                    title: 'Araç bilgilerinizi yönetin',
+                    description: 'Randevu alırken kullanacağınız kendi araçlarınızı ekleyin ve güncel tutun.',
+                    icon: Icons.directions_car_outlined,
+                  ),
+                  const ExperienceSection(title: 'Kayıtlı araçlarınız'),
+                ],
                 const SizedBox(height: 16),
                 TextField(
                   key: const ValueKey('record-search'),

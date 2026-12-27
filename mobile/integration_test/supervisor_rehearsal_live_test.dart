@@ -196,6 +196,38 @@ void main() {
       final originalSession = await const SecureTokenStore().read();
       final existingSession = await SecureTokenStore.isolated(existingScope)
           .read();
+      if (phase == 'prepare-session') {
+        // Explicit preparation of a missing QA login, never replacement of a saved session.
+        expect(
+          existingSession,
+          isNull,
+          reason: 'An existing QA session must never be overwritten.',
+        );
+        final priorFixture = File(
+          '${Directory.systemTemp.path}/washflow-p0-rehearsal.json',
+        );
+        final data = jsonDecode(await priorFixture.readAsString()) as Map;
+        final saved = ApiAuthService(
+          baseUrl: Uri.parse(base),
+          store: SecureTokenStore.isolated(existingScope),
+        );
+        await loginThroughUi(
+          t,
+          saved,
+          data['ownerEmail'] as String,
+          data['password'] as String,
+        );
+        expect(find.text('İşletme sahibi'), findsOneWidget);
+        expect(
+          await SecureTokenStore.isolated(existingScope).read(),
+          isNotNull,
+        );
+        expect(await const SecureTokenStore().read(), originalSession);
+        debugPrint(
+          'MISSING_QA_SESSION_ESTABLISHED: normal existing-account login; no fixture or ledger writes',
+        );
+        return;
+      }
       expect(
         existingSession,
         isNotNull,
@@ -206,6 +238,45 @@ void main() {
       final fixture = File(
         '${Directory.systemTemp.path}/washflow-p0-rehearsal.json',
       );
+      if (phase == 'screenshots') {
+        final data = jsonDecode(await fixture.readAsString()) as Map;
+        for (final role in ['customer', 'employee', 'owner']) {
+          final auth = actor();
+          await loginThroughUi(
+            t,
+            auth,
+            data['${role}Email'] as String,
+            data['password'] as String,
+          );
+          if (role == 'employee') {
+            await click(t, '${data['businessName']} · Çalışan');
+          }
+          // Allow the normal transition SnackBar to finish before capture.
+          await t.pump(const Duration(seconds: 5));
+          await settleApi(t);
+          await capture(t, 'final-$role-dashboard');
+          if (role == 'customer') {
+            await click(t, 'Randevularım ve işletmeler');
+            await text(
+              t,
+              'İşletme, il veya ilçe',
+              data['businessName'] as String,
+            );
+            await click(t, 'Ara');
+            await capture(t, 'final-customer-discovery');
+          }
+          if (role == 'employee') {
+            await click(t, 'Atanan işlerim');
+            await capture(t, 'final-employee-list');
+          }
+        }
+        expect(await const SecureTokenStore().read(), originalSession);
+        expect(
+          await SecureTokenStore.isolated(existingScope).read(),
+          existingSession,
+        );
+        return;
+      }
       if (phase == 'reopen') {
         final before = jsonDecode((await secureStore.read())!) as Map;
         final data = jsonDecode(await fixture.readAsString()) as Map;
@@ -440,7 +511,8 @@ void main() {
       await click(t, 'Randevularım ve işletmeler');
       await click(t, businessName);
       await click(t, '34 P0 15 • Otomobil');
-      await click(t, 'Prova iç dış yıkama • 450,00 TL');
+      await click(t, 'Prova iç dış yıkama');
+      expect(find.textContaining('450,00 TL'), findsWidgets);
       // Align the configured opening minute so the UI's 15-minute grid offers a near-future slot.
       final local = BusinessClock('Europe/Istanbul')
           .local(DateTime.now().toUtc());

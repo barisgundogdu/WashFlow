@@ -5,7 +5,12 @@ deployment prefix support, a bounded whole-response timeout, and safe semantic e
 object/list JSON and empty 204 responses. API paths cannot change the origin or contain query
 credentials. Redirects and automatic retries are disabled. It never logs requests, credentials,
 provider exceptions or response bodies. Origin comes from `--dart-define=API_BASE_URL=...`;
-HTTPS is required outside debug builds.
+HTTPS is required in standard release builds. A separate local iOS QA release can
+opt in with WASHFLOW_QA_IOS_LAN_RELEASE=true and an isolated WASHFLOW_QA_SESSION_SCOPE.
+That build accepts HTTP only at the iPhone hotspot Mac address (172.20.10.2 through
+172.20.10.14), on port 5081 and without a deployment prefix, credentials, query or fragment.
+The launcher limits the bridge to the verified phone address. Use synthetic data on the
+approved private hotspot. Omit the opt-in for a build intended for distribution.
 
 `ApiAuthService` uses this transport and remains the sole session-storage/rotation owner.
 Its `AccessTokenProvider.accessToken()` implementation serializes session mutations and clears

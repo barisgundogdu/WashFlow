@@ -1,3 +1,5 @@
+import '../../app/widgets/experience_widgets.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -30,7 +32,9 @@ class CustomerBookingScreen extends StatefulWidget {
 class _CustomerBookingScreenState extends State<CustomerBookingScreen>
     with WidgetsBindingObserver {
   final search = TextEditingController();
+  final scroll = ScrollController();
   bool busy = false, ready = false, history = false;
+  bool feedbackError = true;
   String? message;
   int section = 0,
       businessPage = 1,
@@ -62,6 +66,7 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     search.dispose();
+    scroll.dispose();
     super.dispose();
   }
 
@@ -80,7 +85,12 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
         error.code == AuthErrorCode.forbidden) {
       await widget.onAuthorizationFailure(error);
     }
-    if (current()) setState(() => message = customerBookingError(error));
+    if (current()) {
+      setState(() {
+        message = customerBookingError(error);
+        feedbackError = true;
+      });
+    }
     return null;
   }
 
@@ -89,6 +99,7 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
     setState(() {
       busy = true;
       message = null;
+      feedbackError = true;
     });
     try {
       await action();
@@ -99,7 +110,14 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
         );
       }
     } finally {
-      if (current()) setState(() => busy = false);
+      if (current()) {
+        setState(() => busy = false);
+        if (selected != null && !rescheduling) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (current() && scroll.hasClients) scroll.jumpTo(0);
+          });
+        }
+      }
     }
   }
 
@@ -255,6 +273,7 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
     if (!current() || row == null) return;
     setState(() {
       selected = row;
+      feedbackError = false;
       business = null;
       slots = null;
       section = 1;
@@ -373,75 +392,99 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
         ),
       ],
     ),
-    body: ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        if (busy) const LinearProgressIndicator(),
-        if (message != null) Semantics(liveRegion: true, child: Text(message!)),
-        if (!ready)
-          FilledButton(
-            onPressed: busy ? null : initialize,
-            child: const Text('Verileri yeniden yükle'),
-          ),
-        if (pending != null)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Text(
-                    'Son rezervasyon isteği cihazda korunuyor. Aynı isteği kontrol etmek çift rezervasyon oluşturmaz.',
-                  ),
-                  FilledButton(
-                    onPressed: busy ? null : () => run(submitPending),
-                    child: const Text('Kaydedilmiş isteği kontrol et'),
-                  ),
-                  TextButton(
-                    onPressed: busy ? null : discardPending,
-                    child: const Text('Listeyi kontrol ettim; isteği bırak'),
-                  ),
-                ],
+    body: ExperienceBody(
+      child: ListView(
+        controller: scroll,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        children: [
+          if (busy) const LinearProgressIndicator(),
+          if (message != null)
+            ExperienceNotice(message: message!, error: feedbackError),
+          if (!ready)
+            FilledButton(
+              onPressed: busy ? null : initialize,
+              child: const Text('Verileri yeniden yükle'),
+            ),
+          if (pending != null)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      'Son rezervasyon isteği cihazda korunuyor. Aynı isteği kontrol etmek çift rezervasyon oluşturmaz.',
+                    ),
+                    FilledButton(
+                      onPressed: busy ? null : () => run(submitPending),
+                      child: const Text('Kaydedilmiş isteği kontrol et'),
+                    ),
+                    TextButton(
+                      onPressed: busy ? null : discardPending,
+                      child: const Text('Listeyi kontrol ettim; isteği bırak'),
+                    ),
+                  ],
+                ),
               ),
             ),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              for (final tab in [
+                (0, 'İşletme bul', Icons.search),
+                (1, 'Randevularım', Icons.event_note_outlined),
+              ])
+                ChoiceChip(
+                  avatar: Icon(tab.$3, size: 20),
+                  label: Text(tab.$2),
+                  selected: section == tab.$1,
+                  onSelected: busy
+                      ? null
+                      : (_) {
+                          setState(() {
+                            section = tab.$1;
+                            business = null;
+                            selected = null;
+                            slots = null;
+                            rescheduling = false;
+                          });
+                          unawaited(run(section == 0 ? discover : loadMine));
+                        },
+                ),
+            ],
           ),
-        SegmentedButton<int>(
-          segments: const [
-            ButtonSegment(value: 0, label: Text('İşletme bul')),
-            ButtonSegment(value: 1, label: Text('Randevularım')),
-          ],
-          selected: {section},
-          onSelectionChanged: busy
-              ? null
-              : (s) {
-                  setState(() {
-                    section = s.first;
-                    business = null;
-                    selected = null;
-                    slots = null;
-                    rescheduling = false;
-                  });
-                  unawaited(run(section == 0 ? discover : loadMine));
-                },
-        ),
-        const SizedBox(height: 16),
-        if (selected != null)
-          ...appointmentView()
-        else if (section == 1)
-          ...mineView()
-        else if (business != null)
-          ...businessView()
-        else
-          ...discoveryView(),
-      ],
+          const SizedBox(height: 16),
+          if (selected != null)
+            ...appointmentView()
+          else if (section == 1)
+            ...mineView()
+          else if (business != null)
+            ...businessView()
+          else
+            ...discoveryView(),
+        ],
+      ),
     ),
   );
   List<Widget> discoveryView() => [
+    const ExperienceHero(
+      eyebrow: 'Yeni randevu',
+      title: 'Size uygun işletmeyi bulun',
+      description: 'Konuma veya işletme adına göre arayın; hizmet ve saatleri inceleyin.',
+      icon: Icons.storefront_outlined,
+    ),
+    const ExperienceSection(title: 'İşletmeleri keşfedin'),
     TextField(
       controller: search,
       maxLength: 100,
       enabled: !busy,
-      decoration: const InputDecoration(labelText: 'İşletme, il veya ilçe'),
+      textInputAction: TextInputAction.search,
+      decoration: const InputDecoration(
+        labelText: 'İşletme, il veya ilçe',
+        prefixIcon: Icon(Icons.search),
+      ),
       onSubmitted: (_) => run(() async {
         businessPage = 1;
         await discover();
@@ -456,20 +499,29 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
             }),
       child: const Text('Ara'),
     ),
-    if (businesses.isEmpty && !busy)
-      const Text('Yayınlanmış hizmeti olan işletme bulunamadı.'),
+    if (businesses.isEmpty && !busy && message == null)
+      const ExperienceNotice(
+        message: 'Yayınlanmış hizmeti olan işletme bulunamadı. Arama ifadenizi değiştirerek yeniden deneyebilirsiniz.',
+        icon: Icons.search_off,
+      ),
     for (final b in businesses)
-      ListTile(
-        title: Text(b.name),
-        subtitle: Text([b.city, b.district].whereType<String>().join(' / ')),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: busy
-            ? null
-            : () => run(() async {
-                servicePage = 1;
-                vehiclePage = 1;
-                await openBusiness(b.id);
-              }),
+      Card(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          contentPadding: const EdgeInsets.all(16),
+          leading: const Icon(Icons.storefront_outlined),
+          title: Text(b.name),
+          subtitle: Text([b.city, b.district].whereType<String>().join(' / ')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: busy
+              ? null
+              : () => run(() async {
+                  servicePage = 1;
+                  vehiclePage = 1;
+                  await openBusiness(b.id);
+                }),
+        ),
       ),
     pages(
       businessPage,
@@ -510,7 +562,7 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
           ),
       Text('İptal / erteleme sınırı: başlangıca ${b.cutoff} dakika kala.'),
       const Divider(),
-      const Text('Kendi aracınız'),
+      const ExperienceSection(title: '1. Aracınızı seçin'),
       if (vehicles.isEmpty)
         const Text(
           'Araç bulunamadı. Ana menüde Araçlarım bölümünden araç ekleyin.',
@@ -545,16 +597,21 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
           await loadVehicles();
         }),
       ),
-      const Text('Hizmet seçin'),
+      const ExperienceSection(title: '2. Hizmet seçin'),
+      if (vehicle == null)
+        const ExperienceNotice(
+          message: 'Aracınıza uygun hizmet ve fiyatları görmek için önce bir araç seçin.',
+          icon: Icons.directions_car_outlined,
+        ),
       for (final s in b.services)
         for (final o in s.offerings.where(
           (o) => o.category == vehicle?.category,
         ))
           CheckboxListTile(
             value: service?.id == s.id,
-            title: Text('${s.name} • ${o.price.display}'),
+            title: Text(s.name),
             subtitle: Text(
-              '${o.minutes} dakika${o.configured ? "" : " • Randevu ayarları eksik"}',
+              '${o.price.display} • ${o.minutes} dakika${o.configured ? "" : " • Randevu ayarları eksik"}',
             ),
             onChanged: busy || pending != null || !o.configured
                 ? null
@@ -582,6 +639,7 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
   String minuteLabel(int minute) =>
       '${(minute ~/ 60).toString().padLeft(2, '0')}:${(minute % 60).toString().padLeft(2, '0')}';
   List<Widget> slotView() => [
+    const ExperienceSection(title: '3. Tarih ve saat seçin'),
     OutlinedButton(
       onPressed: busy ? null : pickDate,
       child: Text('Tarih: ${dateWire(date)} (işletme yerel tarihi)'),
@@ -602,7 +660,11 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
       const Text(
         'Saatler anlık uygunluğu gösterir. Onay sırasında kapasite yeniden kontrol edilir.',
       ),
-      if (slots!.items.isEmpty) const Text('Bu tarihte uygun saat bulunamadı.'),
+      if (slots!.items.isEmpty)
+        const ExperienceNotice(
+          message: 'Bu tarihte uygun saat bulunamadı. Farklı bir tarih seçebilirsiniz.',
+          icon: Icons.event_busy_outlined,
+        ),
       for (final s in slots!.items)
         OutlinedButton(
           onPressed: busy ? null : () => rescheduling ? move(s) : create(s),
@@ -623,6 +685,10 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
     ],
   ];
   List<Widget> mineView() => [
+    ExperienceSection(
+      title: history ? 'Geçmiş randevularınız' : 'Yaklaşan randevularınız',
+      description: 'Ayrıntıları görmek için bir randevu seçin.',
+    ),
     SwitchListTile(
       title: const Text('Geçmiş randevular'),
       value: history,
@@ -636,16 +702,25 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
               unawaited(run(loadMine));
             },
     ),
-    if (appointments.isEmpty && !busy)
-      const Text('Bu listede randevunuz bulunmuyor.'),
+    if (appointments.isEmpty && !busy && message == null)
+      const ExperienceNotice(
+        message: 'Bu listede randevunuz bulunmuyor.',
+        icon: Icons.event_available_outlined,
+      ),
     for (final a in appointments)
-      ListTile(
-        title: Text('${a.businessName} • ${a.plate}'),
-        subtitle: Text(
-          '${a.local}\n${a.serviceName} • ${a.price.display}\n${statusText(a)}',
+      Card(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          contentPadding: const EdgeInsets.all(16),
+          leading: const Icon(Icons.calendar_today_outlined),
+          title: Text('${a.businessName} • ${a.plate}'),
+          subtitle: Text(
+            '${a.local}\n${a.serviceName} • ${a.price.display}\n${statusText(a)}',
+          ),
+          isThreeLine: true,
+          onTap: busy ? null : () => run(() => openAppointment(a.id)),
         ),
-        isThreeLine: true,
-        onTap: busy ? null : () => run(() => openAppointment(a.id)),
       ),
     pages(
       minePage,
@@ -681,12 +756,27 @@ class _CustomerBookingScreenState extends State<CustomerBookingScreen>
               }),
         child: const Text('Randevu listesine dön'),
       ),
-      Text(a.businessName, style: Theme.of(context).textTheme.headlineSmall),
+      ExperienceHero(
+        eyebrow: statusText(a),
+        title: a.businessName,
+        description: a.serviceName,
+        icon: Icons.event_available_outlined,
+      ),
+      const ExperienceSection(title: 'Randevu ayrıntıları'),
       Text(a.plate),
       Text(a.serviceName),
       Text('${a.local} • ${a.zone}'),
       Text('${a.minutes} dakika • ${a.price.display}'),
-      Text(statusText(a)),
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: ExperienceStatus(
+            label: statusText(a),
+            warning: a.status == 'Cancelled',
+          ),
+        ),
+      ),
       Text('İptal / erteleme: başlangıca ${a.cutoff} dakika kalana kadar.'),
       if (a.canChange) ...[
         OutlinedButton(

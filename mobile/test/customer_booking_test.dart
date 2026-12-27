@@ -234,7 +234,59 @@ Future<void> tap(WidgetTester t, String text) async {
   await t.pumpAndSettle();
 }
 
+class FailedDiscovery extends BookingFake {
+  bool offline = true;
+  int reads = 0;
+  @override
+  Future<AuthResult<List<PublicBusiness>>> discover(
+    String query,
+    int page,
+  ) async {
+    reads++;
+    return offline
+        ? AuthFailure(AuthError(code: AuthErrorCode.network))
+        : const AuthSuccess([]);
+  }
+}
+
 void main() {
+  testWidgets(
+    'failed discovery reports network error without false empty success',
+    (t) async {
+      final service = FailedDiscovery();
+      await t.pumpWidget(screen(service, MemoryAttempt()));
+      await t.pumpAndSettle();
+      expect(
+        find.text(
+          'Sunucuya ulaşılamadı veya işlem tamamlanamadı. Yeniden deneyin.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Yayınlanmış hizmeti olan işletme bulunamadı'),
+        findsNothing,
+      );
+      await t.scrollUntilVisible(
+        find.text('Ara'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      service.offline = false;
+      await tap(t, 'Ara');
+      expect(service.reads, 2);
+      await t.scrollUntilVisible(
+        find.textContaining('Yayınlanmış hizmeti olan işletme bulunamadı'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(
+        find.textContaining('Yayınlanmış hizmeti olan işletme bulunamadı'),
+        findsOneWidget,
+      );
+      expect(t.takeException(), isNull);
+    },
+  );
+
   test('adapter scopes slots and rejects foreign owned vehicle', () async {
     final requests = <http.Request>[];
     bool foreign = false;
@@ -301,7 +353,8 @@ void main() {
       await t.pumpAndSettle();
       await tap(t, 'Pilot Yıkama');
       await tap(t, '34 OWN 1 • Otomobil');
-      await tap(t, 'İç dış yıkama • 450,25 TL');
+      await tap(t, 'İç dış yıkama');
+      expect(find.textContaining('450,25 TL'), findsWidgets);
       await tap(t, 'Uygun saatleri göster');
       await tap(t, '12:00 +03:00');
       expect(service.attempts, isEmpty);
@@ -340,6 +393,11 @@ void main() {
     await tap(t, 'Pilot Yıkama • 34 OWN 1');
     expect(find.text('Randevuyu iptal et'), findsNothing);
     expect(find.text('Randevuyu ertele'), findsNothing);
+    await t.scrollUntilVisible(
+      find.textContaining('şu anda değiştirilemez'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('şu anda değiştirilemez'), findsOneWidget);
   });
   testWidgets('account switch discards late discovery response', (t) async {

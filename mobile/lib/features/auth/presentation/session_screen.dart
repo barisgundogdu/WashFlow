@@ -258,6 +258,49 @@ class _SessionScreenState extends State<SessionScreen>
             : _openInvitations,
       );
     }
+    if (selected != null && controller.phase == SessionPhase.ready) {
+      final actions = <Widget>[
+        if (controller.options.length > 1)
+          OutlinedButton.icon(
+            onPressed: controller.switchContext,
+            icon: const Icon(Icons.switch_account_outlined),
+            label: const Text('Hesap değiştir'),
+          ),
+        ...accountActions,
+        const Divider(),
+        TextButton.icon(
+          onPressed: onLogout,
+          icon: const Icon(Icons.logout),
+          label: const Text('Çıkış yap'),
+        ),
+      ];
+      if (selected.role == ExperienceRole.employee) {
+        return EmployeeHomeScreen(
+          businessName: selected.business?.businessName,
+          onWorkOrders: widget.workOrderService == null
+              ? null
+              : () => _tenantNavigator?.currentState?.pushNamed<void>(
+                  '/work-orders',
+                ),
+          accountActions: actions,
+        );
+      }
+      if (selected.role == ExperienceRole.customer) {
+        return CustomerHomeScreen(
+          onVehicles: widget.customerVehicleService == null
+              ? null
+              : () => _openDirectory(false),
+          onBookings:
+              widget.customerBookingService == null ||
+                  widget.customerVehicleService == null
+              ? null
+              : () => _tenantNavigator?.currentState?.pushNamed<void>(
+                  '/customer-booking',
+                ),
+          accountActions: actions,
+        );
+      }
+    }
     return AuthLayout(
       allowBack: false,
       title: 'Oturum açıldı',
