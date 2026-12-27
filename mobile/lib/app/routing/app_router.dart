@@ -1,3 +1,8 @@
+import '../../features/employees/employees.dart';
+import '../../features/finance/finance.dart';
+import '../../features/customer_booking/customer_booking.dart';
+import '../../features/work_orders/work_orders.dart';
+import '../../features/scheduling/domain/scheduling.dart';
 import '../../features/service_catalog/domain/service_catalog.dart';
 import '../../features/customer_vehicles/domain/customer_vehicles.dart';
 
@@ -37,6 +42,11 @@ abstract final class AppRouter {
     BusinessSettingsService? settingsService,
     CustomerVehicleService? customerVehicleService,
     CatalogService? catalogService,
+    SchedulingService? schedulingService,
+    WorkOrderService? workOrderService,
+    CustomerBookingService? customerBookingService,
+    FinanceService? financeService,
+    EmployeeService? employeeService,
     AuthSubmission submission = const UnavailableAuthSubmission(),
   }) {
     return MaterialPageRoute<void>(
@@ -68,6 +78,11 @@ abstract final class AppRouter {
           settingsService: settingsService,
           customerVehicleService: customerVehicleService,
           catalogService: catalogService,
+          schedulingService: schedulingService,
+          workOrderService: workOrderService,
+          customerBookingService: customerBookingService,
+          financeService: financeService,
+          employeeService: employeeService,
           redemptionEnabled: redemptionService != null,
         ),
         welcome => WelcomeScreen(redemptionEnabled: redemptionService != null),

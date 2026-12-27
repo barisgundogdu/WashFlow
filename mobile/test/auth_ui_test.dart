@@ -120,6 +120,10 @@ void main() {
         );
         await fillLogin(tester);
         await tester.enterText(
+          find.byKey(const ValueKey('password')),
+          'new test password',
+        );
+        await tester.enterText(
           find.byKey(const ValueKey('confirmation')),
           'farkli',
         );
@@ -127,7 +131,7 @@ void main() {
         expect(find.text('Şifreler eşleşmiyor.'), findsOneWidget);
         await tester.enterText(
           find.byKey(const ValueKey('confirmation')),
-          'deneme',
+          'new test password',
         );
         await tapVisible(tester, find.byKey(const ValueKey('submit')));
         expect(

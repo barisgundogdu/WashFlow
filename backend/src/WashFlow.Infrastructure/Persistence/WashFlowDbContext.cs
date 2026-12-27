@@ -9,12 +9,29 @@ namespace WashFlow.Infrastructure.Persistence;
 public sealed class WashFlowDbContext(DbContextOptions<WashFlowDbContext> options)
     : DbContext(options)
 {
+    public DbSet<WashFlow.Domain.Finance.Payment> Payments => Set<WashFlow.Domain.Finance.Payment>();
+    public DbSet<WashFlow.Domain.Finance.ManualIncome> ManualIncomes => Set<WashFlow.Domain.Finance.ManualIncome>();
+    public DbSet<WashFlow.Domain.Finance.Expense> Expenses => Set<WashFlow.Domain.Finance.Expense>();
+    public DbSet<WashFlow.Domain.Finance.PaymentMethod> PaymentMethods => Set<WashFlow.Domain.Finance.PaymentMethod>();
     public DbSet<WashFlow.Domain.Catalog.BusinessService> BusinessServices => Set<WashFlow.Domain.Catalog.BusinessService>();
     public DbSet<WashFlow.Domain.Catalog.ServiceOffering> ServiceOfferings => Set<WashFlow.Domain.Catalog.ServiceOffering>();
     public DbSet<WeeklyOpeningDay> WeeklyOpeningDays => Set<WeeklyOpeningDay>();
     public DbSet<LocalCustomer> LocalCustomers => Set<LocalCustomer>();
     public DbSet<LocalVehicle> LocalVehicles => Set<LocalVehicle>();
     public DbSet<OwnedVehicle> OwnedVehicles => Set<OwnedVehicle>();
+    public DbSet<WashFlow.Domain.Scheduling.ServiceStageTemplate> ServiceStageTemplates => Set<WashFlow.Domain.Scheduling.ServiceStageTemplate>();
+    public DbSet<WashFlow.Domain.Scheduling.AppointmentStage> AppointmentStages => Set<WashFlow.Domain.Scheduling.AppointmentStage>();
+    public DbSet<WashFlow.Domain.Scheduling.WorkArea> WorkAreas => Set<WashFlow.Domain.Scheduling.WorkArea>();
+    public DbSet<WashFlow.Domain.Scheduling.ServiceSchedulingRequirement> ServiceSchedulingRequirements => Set<WashFlow.Domain.Scheduling.ServiceSchedulingRequirement>();
+    public DbSet<WashFlow.Domain.Scheduling.EmployeeAvailability> EmployeeAvailabilities => Set<WashFlow.Domain.Scheduling.EmployeeAvailability>();
+    public DbSet<WashFlow.Domain.Scheduling.Appointment> Appointments => Set<WashFlow.Domain.Scheduling.Appointment>();
+    public DbSet<WashFlow.Domain.Scheduling.AppointmentEvent> AppointmentEvents => Set<WashFlow.Domain.Scheduling.AppointmentEvent>();
+    public DbSet<WashFlow.Domain.Scheduling.AppointmentResourceReservation> AppointmentResourceReservations => Set<WashFlow.Domain.Scheduling.AppointmentResourceReservation>();
+    public DbSet<WashFlow.Infrastructure.Scheduling.SchedulingCreateReceipt> SchedulingCreateReceipts => Set<WashFlow.Infrastructure.Scheduling.SchedulingCreateReceipt>();
+    public DbSet<WashFlow.Domain.WorkOrders.WorkOrder> WorkOrders => Set<WashFlow.Domain.WorkOrders.WorkOrder>();
+    public DbSet<WashFlow.Domain.WorkOrders.WorkOrderStage> WorkOrderStages => Set<WashFlow.Domain.WorkOrders.WorkOrderStage>();
+    public DbSet<WashFlow.Domain.WorkOrders.WorkStageAssignment> WorkStageAssignments => Set<WashFlow.Domain.WorkOrders.WorkStageAssignment>();
+    public DbSet<WashFlow.Domain.WorkOrders.WorkOrderEvent> WorkOrderEvents => Set<WashFlow.Domain.WorkOrders.WorkOrderEvent>();
     public DbSet<User> Users => Set<User>();
     public DbSet<Business> Businesses => Set<Business>();
     public DbSet<BusinessMembership> BusinessMemberships => Set<BusinessMembership>();
@@ -54,7 +71,10 @@ public sealed class WashFlowDbContext(DbContextOptions<WashFlowDbContext> option
             else if (entry.State == EntityState.Modified)
             {
                 entry.Property(x => x.CreatedAt).IsModified = false;
-                entry.Entity.UpdatedAt = now;
+                // Scheduling aggregates supply an explicit operation timestamp, shared with their
+                // events/releases and TimeProvider. Do not replace it with a second wall clock.
+                if (entry.Entity.GetType().Namespace is not ("WashFlow.Domain.Scheduling" or "WashFlow.Domain.WorkOrders" or "WashFlow.Domain.Finance"))
+                    entry.Entity.UpdatedAt = now;
             }
         }
     }

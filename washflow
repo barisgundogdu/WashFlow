@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Repository-root WashFlow development command."""
+import runpy
+import sys
+from pathlib import Path
+root = Path(__file__).resolve().parent
+if len(sys.argv) > 1 and sys.argv[1] == 'phone':
+    sys.argv.pop(1)
+    runpy.run_path(str(root / 'scripts/qa/phone_demo.py'), run_name='__main__')
+else:
+    runpy.run_path(str(root / 'scripts/washflow_cli.py'), run_name='__main__')

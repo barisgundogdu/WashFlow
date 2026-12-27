@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-12-15T11:52:52.016210+00:00",
+  "baseSourceSha": "41e9714afe8649a348c098515ba5dc1cf75e9346",
+  "newCommit": null,
+  "backend": {
+    "unit": 263,
+    "postgres": 209,
+    "total": 472,
+    "failed": 0,
+    "skipped": 0
+  },
+  "targetedPostgres": 59,
+  "schedulingMatrix": "A-P:16/16PASS",
+  "finalDemoNativeTestsPassed": 2,
+  "extraQaRecoveryPhasePassed": 1,
+  "initialUninstallIncidentRecorded": true,
+  "finalNativeCommandsUsedNoUninstall": true,
+  "flutterUnitWidget": {
+    "passed": 394,
+    "rerunInFollowup": false,
+    "reason": "production Flutter source unchanged from earlier same-day passing suite"
+  },
+  "launcher": {
+    "passed": 25,
+    "rerunInFollowup": false
+  },
+  "flutterAnalyze": "clean after final harness",
+  "qaPort": 55440,
+  "qaIdentityVerified": true,
+  "legacyPublicRowsPreserved": true,
+  "catalogUnchanged": true,
+  "dockerContainerLifecycleChanges": false,
+  "original5432ConnectionUsed": false,
+  "old55439ConnectionUsed": false,
+  "privateConfigAndOriginalAccountsFileUnchanged": true,
+  "defaultKeychainResetCommand": false,
+  "allTaskOldSessionContinuityClaimed": false,
+  "runtime": "10.0.16",
+  "sdk": "10.0.405",
+  "runtimeSystemInstallationModified": false,
+  "sharedIntegrationChanged": false,
+  "pushedMergedOrDeployed": false,
+  "evidenceKind": "15 December pre-PR local verification; PR CI results are separate",
+  "historicalLauncherSafetyTests": 25,
+  "newSupervisorGuardTests": 6
+}

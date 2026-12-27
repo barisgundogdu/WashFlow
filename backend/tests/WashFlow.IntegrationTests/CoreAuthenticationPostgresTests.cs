@@ -26,6 +26,53 @@ public sealed class CoreAuthenticationPostgresTests(PostgresModelFixture fixture
         }));
     private static string Email() => $"{Guid.NewGuid():N}@example.test";
 
+    [PostgresTheory]
+    [InlineData(false, 11, false)]
+    [InlineData(true, 11, false)]
+    [InlineData(false, 12, true)]
+    [InlineData(true, 12, true)]
+    [InlineData(false, 1024, true)]
+    [InlineData(true, 1025, false)]
+    public async Task NewRegistrationPasswordBoundariesDoNotLeavePartialRecords(bool business, int length, bool accepted)
+    {
+        using var root = new ApiFactory(); using var api = CreateApi(root); using var client = api.CreateClient();
+        var email = Email(); var businessName = "QA password boundary " + Guid.NewGuid();
+        using var response = await client.PostAsJsonAsync("/api/v1/auth/" + (business ? "businesses" : "customers") + "/register",
+            new { fullName = "QA customer", ownerFullName = "QA owner", businessName, email, password = new string('x', length) });
+        Assert.Equal(accepted ? HttpStatusCode.Accepted : HttpStatusCode.BadRequest, response.StatusCode);
+        await using var db = new WashFlowDbContext(fixture.Options);
+        Assert.Equal(accepted ? 1 : 0, await db.Users.CountAsync(x => x.NormalizedEmail == User.NormalizeEmail(email)));
+        Assert.Equal(accepted && business ? 1 : 0, await db.Businesses.CountAsync(x => x.Name == businessName));
+        if (!accepted)
+        {
+            using var body = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            Assert.Contains("en az 12", body.RootElement.GetProperty("errors").GetProperty("password")[0].GetString());
+        }
+    }
+
+    [PostgresTheory]
+    [InlineData(1)]
+    [InlineData(11)]
+    public async Task LegacyShortPasswordsStillAuthenticateWithoutHashOrSecurityStampChanges(int length)
+    {
+        using var root = new ApiFactory(); using var api = CreateApi(root); using var client = api.CreateClient();
+        var password = new string('x', length);
+        var user = new User("QA legacy account", Email(), api.Services.GetRequiredService<IPasswordService>().Hash(password))
+            { EmailVerifiedAt = DateTimeOffset.UtcNow };
+        await using (var db = new WashFlowDbContext(fixture.Options))
+        {
+            db.Users.Add(user); await db.SaveChangesAsync();
+            user = await db.Users.AsNoTracking().SingleAsync(x => x.Id == user.Id);
+        }
+        using var response = await client.PostAsJsonAsync("/api/v1/auth/login", new { email = user.Email, password });
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        await using var verify = new WashFlowDbContext(fixture.Options);
+        var after = await verify.Users.SingleAsync(x => x.Id == user.Id);
+        Assert.Equal(user.PasswordHash, after.PasswordHash); Assert.Equal(user.SecurityStamp, after.SecurityStamp);
+        Assert.Equal(user.CreatedAt, after.CreatedAt); Assert.Equal(user.UpdatedAt, after.UpdatedAt);
+        Assert.Single(await verify.DeviceSessions.Where(x => x.UserId == user.Id).ToListAsync());
+    }
+
     [PostgresFact]
     public async Task RegistrationIsUnverifiedAndOwnerGrantBelongsOnlyToCreatedBusiness()
     {

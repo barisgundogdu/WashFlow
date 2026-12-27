@@ -68,6 +68,8 @@ class SessionController extends ChangeNotifier {
   List<AuthorizedExperience> _options = const [];
   List<AuthorizedExperience> get options => _options;
   AuthorizedExperience? _selected;
+  // A UI preference, never a grant: match it only against fresh server options.
+  String? _resumePreference;
   AuthorizedExperience? get selected => _selected;
   String? _message;
   String? get message => _message;
@@ -78,6 +80,7 @@ class SessionController extends ChangeNotifier {
     _generation++;
     _options = const [];
     _selected = null;
+    _resumePreference = null;
     _phase = phase;
     _message = null;
     notifyListeners();
@@ -95,8 +98,11 @@ class SessionController extends ChangeNotifier {
     if (_disposed || _detached || _ending || _phase == SessionPhase.signedOut) {
       return;
     }
-    final preferred = choose ? null : requestedId ?? _selected?.id;
+    final preferred = choose
+        ? null
+        : requestedId ?? _selected?.id ?? _resumePreference;
     _clear(SessionPhase.loading);
+    _resumePreference = preferred;
     final generation = _generation;
     AuthResult<UserContexts> result;
     try {
@@ -107,6 +113,7 @@ class SessionController extends ChangeNotifier {
       result = AuthFailure(AuthError(code: AuthErrorCode.unexpected));
     }
     if (!_current(generation)) return;
+    _resumePreference = null;
     switch (result) {
       case AuthFailure<UserContexts>(:final error):
         _fail(error);
@@ -169,7 +176,9 @@ class SessionController extends ChangeNotifier {
         !_detached &&
         !_ending &&
         _phase != SessionPhase.signedOut) {
+      final preferred = _selected?.id ?? _resumePreference;
       _clear(SessionPhase.loading);
+      _resumePreference = preferred;
     }
   }
 

@@ -10,6 +10,30 @@ Matcher failure(ApiErrorCode code) =>
     isA<ApiException>().having((e) => e.code, 'safe code', code);
 
 void main() {
+  test('Release transport uses HTTPS unless an iOS QA hotspot is enabled', () {
+    bool allows(String raw, {bool qa = false, bool debug = false}) =>
+        supportsApiOrigin(Uri.parse(raw), debug: debug, qaIosRelease: qa);
+    expect(allows('https://api.example.test/api'), isTrue);
+    expect(allows('http://172.20.10.2:5081'), isFalse);
+    expect(allows('http://172.20.10.2:5081', qa: true), isTrue);
+    expect(allows('http://172.20.10.14:5081/', qa: true), isTrue);
+    expect(allows('http://127.0.0.1:5080', debug: true), isTrue);
+    for (final raw in [
+      'http://172.20.10.1:5081',
+      'http://172.20.10.15:5081',
+      'http://172.20.10.2:5080',
+      'http://172.20.10.2',
+      'http://172.20.10.2:5081/path',
+      'http://172.20.10.2:5081?test=yes',
+      'http://172.20.10.2:5081#fragment',
+      'http://user@172.20.10.2:5081',
+      'http://192.168.1.2:5081',
+      'http://example.test:5081',
+    ]) {
+      expect(allows(raw, qa: true), isFalse, reason: raw);
+    }
+  });
+
   test(
     'GET and POST preserve deployment prefix, JSON and explicit bearer',
     () async {

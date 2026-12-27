@@ -7,6 +7,8 @@ public static class AuthValidation
     public static Dictionary<string, string[]> Registration(RegistrationRequest request, bool business)
     {
         var errors = Credentials(request.Email, request.Password);
+        if (!NewPasswordPolicy.IsValid(request.Password))
+            errors["password"] = [NewPasswordPolicy.Message];
         Name(errors, business ? "ownerFullName" : "fullName", business ? request.OwnerFullName : request.FullName, 200);
         if (business) Name(errors, "businessName", request.BusinessName, 200);
         return errors;
@@ -14,8 +16,8 @@ public static class AuthValidation
     public static Dictionary<string, string[]> Credentials(string? email, string? password)
     {
         var errors = Email(email);
-        // Do not invent a complexity policy; bound work/input and preserve the password exactly.
-        if (string.IsNullOrWhiteSpace(password) || password.Length > 1024)
+        // Login must continue accepting existing shorter passwords without trimming them.
+        if (string.IsNullOrWhiteSpace(password) || password.Length > NewPasswordPolicy.MaximumLength)
             errors["password"] = ["Şifre boş olamaz ve 1024 karakteri aşamaz."];
         return errors;
     }

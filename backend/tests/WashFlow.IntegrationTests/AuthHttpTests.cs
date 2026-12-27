@@ -8,6 +8,23 @@ namespace WashFlow.IntegrationTests;
 public sealed class AuthHttpTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     [Theory]
+    [InlineData("/api/v1/auth/customers/register")]
+    [InlineData("/api/v1/auth/businesses/register")]
+    [InlineData("/api/v1/employee-invitations/register")]
+    public async Task AllNewAccountEntrypointsRejectShortPasswordsBeforeDatabaseAccess(string path)
+    {
+        using var client = factory.CreateClient();
+        using var response = await client.PostAsJsonAsync(path, new {
+            fullName = "QA customer", ownerFullName = "QA owner", businessName = "QA business",
+            email = "qa@example.test", password = new string('x', 11), token = "invalid"
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Contains("en az 12", body.RootElement.GetProperty("errors").GetProperty("password")[0].GetString());
+        Assert.Equal("no-store", response.Headers.CacheControl?.ToString());
+    }
+
+    [Theory]
     [InlineData("customers/register")]
     [InlineData("businesses/register")]
     [InlineData("login")]

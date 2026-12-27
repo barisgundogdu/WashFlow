@@ -1,0 +1,8 @@
+{
+  "readinessStatus": 503,
+  "code": "unavailable",
+  "turkishErrorMessage": true,
+  "originalContainerStopped": false,
+  "qaHealthyApiUnchanged": true,
+  "failureApiStopped": true
+}

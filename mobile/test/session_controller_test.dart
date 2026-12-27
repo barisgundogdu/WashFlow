@@ -21,6 +21,58 @@ void main() {
     session.dispose();
   });
 
+  test('background resume retains role preference only after fresh server authorization', () async {
+    contexts.value = grants(
+      customer: true,
+      businesses: [
+        businessContext(roles: ['Employee']),
+      ],
+    );
+    await controller.refresh();
+    final employee = controller.options.singleWhere(
+      (x) => x.role == ExperienceRole.employee,
+    );
+    await controller.select(employee.id, generation: controller.generation);
+    controller.suspend();
+    controller.suspend();
+    expect(controller.selected, isNull);
+    expect(controller.options, isEmpty);
+    final pending = Completer<AuthResult<UserContexts>>();
+    contexts.handler = () => pending.future;
+    final resuming = controller.refresh();
+    expect(controller.selected, isNull);
+    pending.complete(AuthSuccess(contexts.value));
+    await resuming;
+    expect(controller.selected?.id, employee.id);
+  });
+
+  test('background preference never restores revoked membership or survives identity change', () async {
+    contexts.value = grants(
+      customer: true,
+      businesses: [
+        businessContext(roles: ['Employee']),
+      ],
+    );
+    await controller.refresh();
+    await controller.select(
+      controller.options.last.id,
+      generation: controller.generation,
+    );
+    controller.suspend();
+    contexts.value = grants(customer: true);
+    await controller.refresh();
+    expect(controller.selected?.role, ExperienceRole.customer);
+    expect(
+      controller.options.any((x) => x.role == ExperienceRole.employee),
+      isFalse,
+    );
+    controller.suspend();
+    session.changeIdentity();
+    await controller.refresh();
+    expect(controller.selected, isNull);
+    expect(controller.options, isEmpty);
+  });
+
   test(
     'zero/one/multiple experiences and combined business grants are distinct',
     () async {

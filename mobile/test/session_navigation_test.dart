@@ -39,14 +39,11 @@ void main() {
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     expect(find.text('Müşteri alanı'), findsNothing);
-    expect(find.text('İşletme sahibi alanı'), findsNothing);
+    expect(find.text('İşletme sahibi'), findsNothing);
     pending.complete(AuthSuccess(grants(customer: true)));
     await tester.pumpAndSettle();
     expect(find.text('Müşteri alanı'), findsOneWidget);
-    expect(
-      find.text('Randevu işlemleri henüz kullanıma açık değil.'),
-      findsOneWidget,
-    );
+    expect(find.text('Müşteri alanı'), findsOneWidget);
   });
 
   for (final role in ['Owner', 'Employee']) {
@@ -65,10 +62,26 @@ void main() {
           ),
         );
         expect(
-          find.text(role == 'Owner' ? 'İşletme sahibi alanı' : 'Çalışan alanı'),
+          find.text(role == 'Owner' ? 'İşletme sahibi' : 'Çalışan alanı'),
           findsOneWidget,
         );
         expect(find.textContaining('İşletme A'), findsOneWidget);
+        if (role == 'Owner') {
+          expect(find.text('İşletme A'), findsOneWidget);
+          expect(find.text('Oturum açıldı'), findsNothing);
+          expect(find.textContaining('Geçici ekran'), findsNothing);
+          expect(find.text('Hesap işlemleri'), findsOneWidget);
+          final logout = tester.widget<TextButton>(
+            find.widgetWithText(TextButton, 'Çıkış yap'),
+          );
+          final colors = Theme.of(tester.element(find.text('Çıkış yap')))
+              .colorScheme;
+          expect(logout.style?.foregroundColor?.resolve({}), colors.error);
+          expect(find.text('Hesap değiştir'), findsNothing);
+          expect(find.text('Planlama ve randevular'), findsNothing);
+          expect(find.text('Günlük işlemler'), findsNothing);
+          expect(find.text('İşletme yönetimi'), findsNothing);
+        }
         expect(find.byType(AuthorizedContextPicker), findsNothing);
       },
     );
@@ -93,7 +106,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(contexts.calls, 2);
       expect(find.text('Çalışan alanı'), findsOneWidget);
-      expect(find.text('İşletme sahibi alanı'), findsNothing);
+      expect(find.text('İşletme sahibi'), findsNothing);
+      await tester.ensureVisible(find.text('Hesap değiştir'));
       await tester.tap(find.text('Hesap değiştir'));
       await tester.pumpAndSettle();
       expect(contexts.calls, 3);
@@ -121,9 +135,11 @@ void main() {
       );
       expect(find.textContaining('Davet'), findsNothing);
       expect(find.byType(AuthorizedContextPicker), findsNothing);
+      await tester.ensureVisible(find.text('Yenile'));
       await tester.tap(find.text('Yenile'));
       await tester.pumpAndSettle();
       expect(contexts.calls, 2);
+      await tester.ensureVisible(find.text('Çıkış yap'));
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       expect(find.text('Tekrar hoş geldiniz'), findsOneWidget);
@@ -155,6 +171,8 @@ void main() {
       await tester.pumpAndSettle();
       final pending = Completer<AuthResult<UserContexts>>();
       contexts.handler = () => pending.future;
+      await tester.ensureVisible(find.text('Hesap değiştir'));
+      await tester.ensureVisible(find.text('Hesap değiştir'));
       await tester.tap(find.text('Hesap değiştir'));
       await tester.pump();
       expect(find.textContaining('İşletme A'), findsNothing);
@@ -178,10 +196,10 @@ void main() {
   ) async {
     final contexts = FakeContexts(grants(businesses: [businessContext()]));
     await open(tester, FakeSession(), contexts);
-    expect(find.text('İşletme sahibi alanı'), findsOneWidget);
+    expect(find.text('İşletme sahibi'), findsOneWidget);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await tester.pump();
-    expect(find.text('İşletme sahibi alanı'), findsNothing);
+    expect(find.text('İşletme sahibi'), findsNothing);
     contexts.value = grants();
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
@@ -217,7 +235,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Çalışan alanı'), findsOneWidget);
-      expect(find.text('İşletme sahibi alanı'), findsNothing);
+      expect(find.text('İşletme sahibi'), findsNothing);
       expect(find.textContaining('İşletme B'), findsNothing);
     },
   );
@@ -230,13 +248,14 @@ void main() {
     final session = FakeSession();
     await open(tester, session, contexts, settle: false);
     await tester.pump();
+    await tester.ensureVisible(find.text('Çıkış yap'));
     await tester.tap(find.text('Çıkış yap'));
     await tester.pumpAndSettle();
     expect(session.logouts, 1);
     expect(find.text('Tekrar hoş geldiniz'), findsOneWidget);
     pending.complete(AuthSuccess(grants(businesses: [businessContext()])));
     await tester.pumpAndSettle();
-    expect(find.text('İşletme sahibi alanı'), findsNothing);
+    expect(find.text('İşletme sahibi'), findsNothing);
     expect(find.text('Tekrar hoş geldiniz'), findsOneWidget);
   });
 
@@ -266,11 +285,13 @@ void main() {
       expect(find.textContaining('Sunucuya ulaşılamadı.'), findsOneWidget);
       contexts.handler = null;
       contexts.value = grants(customer: true);
+      await tester.ensureVisible(find.text('Yenile'));
       await tester.tap(find.text('Yenile'));
       await tester.pumpAndSettle();
       expect(find.text('Müşteri alanı'), findsOneWidget);
       contexts.handler = () async =>
           AuthFailure(AuthError(code: AuthErrorCode.unauthenticated));
+      await tester.ensureVisible(find.text('Yenile'));
       await tester.tap(find.text('Yenile'));
       await tester.pumpAndSettle();
       expect(find.text('Müşteri alanı'), findsNothing);
@@ -284,11 +305,13 @@ void main() {
       final session = FakeSession()
         ..logoutResult = AuthFailure(AuthError(code: AuthErrorCode.storage));
       await open(tester, session, FakeContexts(grants(customer: true)));
+      await tester.ensureVisible(find.text('Çıkış yap'));
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       expect(find.text('Müşteri alanı'), findsNothing);
       expect(find.textContaining('Güvenli oturum kaydı'), findsOneWidget);
       session.logoutResult = const AuthSuccess(null);
+      await tester.ensureVisible(find.text('Çıkış yap'));
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       expect(find.text('Tekrar hoş geldiniz'), findsOneWidget);
@@ -310,6 +333,7 @@ void main() {
       FakeContexts(grants(businesses: [businessContext()])),
     );
     expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.text('Çıkış yap'));
     await tester.ensureVisible(find.text('Çıkış yap'));
     await tester.tap(find.text('Çıkış yap'));
     await tester.pumpAndSettle();
@@ -358,6 +382,7 @@ void main() {
       final session = FakeSession()
         ..logoutResult = AuthFailure(AuthError(code: AuthErrorCode.network));
       await open(tester, session, FakeContexts(grants(customer: true)));
+      await tester.ensureVisible(find.text('Çıkış yap'));
       await tester.tap(find.text('Çıkış yap'));
       await tester.pumpAndSettle();
       expect(find.text('Müşteri alanı'), findsNothing);

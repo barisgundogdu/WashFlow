@@ -1,3 +1,13 @@
+import '../../employees/employees.dart';
+import '../../employees/employee_screen.dart';
+import '../../finance/finance.dart';
+import '../../finance/finance_screen.dart';
+import '../../customer_booking/customer_booking.dart';
+import '../../customer_booking/customer_booking_screen.dart';
+import '../../work_orders/work_orders.dart';
+import '../../work_orders/work_order_screen.dart';
+import '../../scheduling/presentation/scheduling_screen.dart';
+import '../../scheduling/domain/scheduling.dart';
 import '../../service_catalog/domain/service_catalog.dart';
 import '../../service_catalog/presentation/catalog_screen.dart';
 import '../../customer_vehicles/presentation/customer_directory_screen.dart';
@@ -31,6 +41,11 @@ class SessionScreen extends StatefulWidget {
     this.settingsService,
     this.customerVehicleService,
     this.catalogService,
+    this.schedulingService,
+    this.workOrderService,
+    this.customerBookingService,
+    this.financeService,
+    this.employeeService,
     this.redemptionEnabled = false,
   });
   final SessionService? service;
@@ -38,6 +53,11 @@ class SessionScreen extends StatefulWidget {
   final OwnerInvitationService? invitationService;
   final BusinessSettingsService? settingsService;
   final CatalogService? catalogService;
+  final SchedulingService? schedulingService;
+  final WorkOrderService? workOrderService;
+  final CustomerBookingService? customerBookingService;
+  final FinanceService? financeService;
+  final EmployeeService? employeeService;
   final CustomerVehicleService? customerVehicleService;
   final bool redemptionEnabled;
   @override
@@ -88,6 +108,14 @@ class _SessionScreenState extends State<SessionScreen>
         !identical(oldWidget.invitationService, widget.invitationService) ||
         !identical(oldWidget.settingsService, widget.settingsService) ||
         !identical(oldWidget.catalogService, widget.catalogService) ||
+        !identical(oldWidget.schedulingService, widget.schedulingService) ||
+        !identical(oldWidget.workOrderService, widget.workOrderService) ||
+        !identical(oldWidget.financeService, widget.financeService) ||
+        !identical(oldWidget.employeeService, widget.employeeService) ||
+        !identical(
+          oldWidget.customerBookingService,
+          widget.customerBookingService,
+        ) ||
         !identical(
           oldWidget.customerVehicleService,
           widget.customerVehicleService,
@@ -144,6 +172,135 @@ class _SessionScreenState extends State<SessionScreen>
     final busy =
         controller.phase == SessionPhase.loading ||
         controller.phase == SessionPhase.loggingOut;
+    final owner =
+        !busy &&
+        controller.phase == SessionPhase.ready &&
+        selected?.role == ExperienceRole.owner;
+    final ownerTextActionStyle = owner
+        ? TextButton.styleFrom(alignment: AlignmentDirectional.centerStart)
+        : null;
+    final accountActions = <Widget>[
+      if (widget.redemptionEnabled && controller.phase == SessionPhase.ready)
+        TextButton(
+          style: ownerTextActionStyle,
+          onPressed: () {
+            controller.releaseForInvitationFlow();
+            Navigator.of(
+              context,
+              rootNavigator: true,
+            ).pushNamedAndRemoveUntil(AppRouter.redeem, (_) => false);
+          },
+          child: const Text('Davet koduyla katıl'),
+        ),
+      if (controller.message case final message?)
+        Semantics(liveRegion: true, child: Text(message)),
+      if (!owner) const SizedBox(height: 16),
+      TextButton(
+        style: ownerTextActionStyle,
+        onPressed: busy ? null : controller.refresh,
+        child: const Text('Yenile'),
+      ),
+    ];
+    // Logout is available during reads and invalidates their responses immediately.
+    final onLogout = controller.phase == SessionPhase.loggingOut
+        ? null
+        : controller.logout;
+    if (owner && selected != null) {
+      return OwnerHomeScreen(
+        onEmployees: widget.employeeService == null
+            ? null
+            : () => _openOwner('/employees'),
+        onFinance: widget.financeService == null
+            ? null
+            : () => _openOwner('/finance'),
+        businessName: selected.business!.businessName,
+        accountActions: [
+          if (controller.options.length > 1)
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                alignment: AlignmentDirectional.centerStart,
+              ),
+              onPressed: controller.switchContext,
+              child: const Text('Hesap değiştir'),
+            ),
+          ...accountActions,
+          const Divider(height: 1),
+          TextButton(
+            style: TextButton.styleFrom(
+              alignment: AlignmentDirectional.centerStart,
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
+            onPressed: onLogout,
+            child: const Text('Çıkış yap'),
+          ),
+        ],
+        onWorkOrders: widget.workOrderService == null
+            ? null
+            : () => _openOwner('/work-orders'),
+        onScheduling:
+            widget.schedulingService == null ||
+                widget.catalogService == null ||
+                widget.settingsService == null ||
+                widget.customerVehicleService == null
+            ? null
+            : () => _openOwner('/scheduling'),
+        onCatalog: widget.catalogService == null
+            ? null
+            : () => _openOwner('/service-catalog'),
+        onCustomers: widget.customerVehicleService == null
+            ? null
+            : () => _openDirectory(true),
+        onSettings: widget.settingsService == null
+            ? null
+            : () => _openOwner('/business-settings'),
+        onInvitations: widget.invitationService == null
+            ? null
+            : _openInvitations,
+      );
+    }
+    if (selected != null && controller.phase == SessionPhase.ready) {
+      final actions = <Widget>[
+        if (controller.options.length > 1)
+          OutlinedButton.icon(
+            onPressed: controller.switchContext,
+            icon: const Icon(Icons.switch_account_outlined),
+            label: const Text('Hesap değiştir'),
+          ),
+        ...accountActions,
+        const Divider(),
+        TextButton.icon(
+          onPressed: onLogout,
+          icon: const Icon(Icons.logout),
+          label: const Text('Çıkış yap'),
+        ),
+      ];
+      if (selected.role == ExperienceRole.employee) {
+        return EmployeeHomeScreen(
+          businessName: selected.business?.businessName,
+          onWorkOrders: widget.workOrderService == null
+              ? null
+              : () => _tenantNavigator?.currentState?.pushNamed<void>(
+                  '/work-orders',
+                ),
+          accountActions: actions,
+        );
+      }
+      if (selected.role == ExperienceRole.customer) {
+        return CustomerHomeScreen(
+          onVehicles: widget.customerVehicleService == null
+              ? null
+              : () => _openDirectory(false),
+          onBookings:
+              widget.customerBookingService == null ||
+                  widget.customerVehicleService == null
+              ? null
+              : () => _tenantNavigator?.currentState?.pushNamed<void>(
+                  '/customer-booking',
+                ),
+          accountActions: actions,
+        );
+      }
+    }
     return AuthLayout(
       allowBack: false,
       title: 'Oturum açıldı',
@@ -158,25 +315,29 @@ class _SessionScreenState extends State<SessionScreen>
             if (selected != null)
               switch (selected.role) {
                 ExperienceRole.customer => CustomerHomeScreen(
+                  onBookings:
+                      widget.customerBookingService == null ||
+                          widget.customerVehicleService == null
+                      ? null
+                      : () {
+                          _tenantNavigator?.currentState?.pushNamed<void>(
+                            '/customer-booking',
+                          );
+                        },
                   onVehicles: widget.customerVehicleService == null
                       ? null
                       : () => _openDirectory(false),
                 ),
-                ExperienceRole.owner => OwnerHomeScreen(
-                  onCatalog: widget.catalogService == null
+                ExperienceRole.owner => const SizedBox.shrink(),
+                ExperienceRole.employee => EmployeeHomeScreen(
+                  onWorkOrders: widget.workOrderService == null
                       ? null
-                      : () => _openOwner('/service-catalog'),
-                  onCustomers: widget.customerVehicleService == null
-                      ? null
-                      : () => _openDirectory(true),
-                  onSettings: widget.settingsService == null
-                      ? null
-                      : () => _openOwner('/business-settings'),
-                  onInvitations: widget.invitationService == null
-                      ? null
-                      : _openInvitations,
+                      : () {
+                          _tenantNavigator?.currentState?.pushNamed<void>(
+                            '/work-orders',
+                          );
+                        },
                 ),
-                ExperienceRole.employee => const EmployeeHomeScreen(),
               }
             else if (controller.options.isEmpty)
               const Text(
@@ -197,32 +358,8 @@ class _SessionScreenState extends State<SessionScreen>
                 child: const Text('Hesap değiştir'),
               ),
           ],
-          if (widget.redemptionEnabled &&
-              controller.phase == SessionPhase.ready)
-            TextButton(
-              onPressed: () {
-                controller.releaseForInvitationFlow();
-                Navigator.of(
-                  context,
-                  rootNavigator: true,
-                ).pushNamedAndRemoveUntil(AppRouter.redeem, (_) => false);
-              },
-              child: const Text('Davet koduyla katıl'),
-            ),
-          if (controller.message case final message?)
-            Semantics(liveRegion: true, child: Text(message)),
-          const SizedBox(height: 16),
-          TextButton(
-            onPressed: busy ? null : controller.refresh,
-            child: const Text('Yenile'),
-          ),
-          FilledButton(
-            // Logout is available during reads and invalidates their responses immediately.
-            onPressed: controller.phase == SessionPhase.loggingOut
-                ? null
-                : controller.logout,
-            child: const Text('Çıkış yap'),
-          ),
+          ...accountActions,
+          FilledButton(onPressed: onLogout, child: const Text('Çıkış yap')),
         ],
       ),
     );
@@ -263,9 +400,17 @@ class _SessionScreenState extends State<SessionScreen>
     final selected = controller.selected;
     if (selected?.role != ExperienceRole.owner ||
         (switch (route) {
+          '/work-orders' => widget.workOrderService == null,
+          '/finance' => widget.financeService == null,
+          '/employees' => widget.employeeService == null,
           '/employee-invitations' => widget.invitationService == null,
           '/business-settings' => widget.settingsService == null,
           '/service-catalog' => widget.catalogService == null,
+          '/scheduling' =>
+            widget.schedulingService == null ||
+                widget.catalogService == null ||
+                widget.settingsService == null ||
+                widget.customerVehicleService == null,
           _ => true,
         })) {
       return;
@@ -337,6 +482,77 @@ class _SessionScreenState extends State<SessionScreen>
                 settings: settings,
                 builder: (_) {
                   if (settings.name == '/') return _layout();
+                  if (settings.name == '/customer-booking' &&
+                      currentScope(ExperienceRole.customer) &&
+                      widget.customerBookingService != null &&
+                      widget.customerVehicleService != null) {
+                    return CustomerBookingScreen(
+                      service: widget.customerBookingService!,
+                      vehicles: widget.customerVehicleService!,
+                      store: SecureCustomerAttemptStore(
+                        selected.id.split(':').last,
+                      ),
+                      isCurrent: () => currentScope(ExperienceRole.customer),
+                      onAuthorizationFailure: (error) =>
+                          controller.handleAuthorizationFailure(
+                            error,
+                            generation: generation,
+                          ),
+                    );
+                  }
+                  if (settings.name == '/employees' &&
+                      currentOwner() &&
+                      widget.employeeService != null) {
+                    return EmployeeScreen(
+                      service: widget.employeeService!,
+                      business: selected.business!.businessId,
+                      isCurrent: currentOwner,
+                      onAuthorizationFailure: (error) =>
+                          controller.handleAuthorizationFailure(
+                            error,
+                            generation: generation,
+                          ),
+                    );
+                  }
+                  if (settings.name == '/finance' &&
+                      currentOwner() &&
+                      widget.financeService != null) {
+                    return FinanceScreen(
+                      service: widget.financeService!,
+                      business: selected.business!.businessId,
+                      store: SecureFinanceAttemptStore(
+                        selected.business!.businessId,
+                        selected.business!.membershipId,
+                      ),
+                      isCurrent: currentOwner,
+                      onAuthorizationFailure: (error) =>
+                          controller.handleAuthorizationFailure(
+                            error,
+                            generation: generation,
+                          ),
+                    );
+                  }
+                  if (settings.name == '/work-orders' &&
+                      widget.workOrderService != null &&
+                      (currentOwner() ||
+                          currentScope(ExperienceRole.employee))) {
+                    final owner = currentOwner();
+                    return WorkOrderScreen(
+                      service: widget.workOrderService!,
+                      scheduling: owner ? widget.schedulingService : null,
+                      catalog: owner ? widget.catalogService : null,
+                      business: selected.business!.businessId,
+                      owner: owner,
+                      isCurrent: () => currentScope(
+                        owner ? ExperienceRole.owner : ExperienceRole.employee,
+                      ),
+                      onAuthorizationFailure: (error) =>
+                          controller.handleAuthorizationFailure(
+                            error,
+                            generation: generation,
+                          ),
+                    );
+                  }
                   if ((settings.name == '/local-customers' && currentOwner() ||
                           settings.name == '/my-vehicles' &&
                               currentScope(ExperienceRole.customer)) &&
@@ -355,6 +571,27 @@ class _SessionScreenState extends State<SessionScreen>
                           ),
                       onSwitch: controller.switchContext,
                       onLogout: controller.logout,
+                    );
+                  }
+                  if (settings.name == '/scheduling' &&
+                      currentOwner() &&
+                      widget.schedulingService != null &&
+                      widget.settingsService != null &&
+                      widget.catalogService != null &&
+                      widget.customerVehicleService != null) {
+                    return SchedulingScreen(
+                      business: selected.business!.businessId,
+                      ownerMembershipId: selected.business!.membershipId,
+                      service: widget.schedulingService!,
+                      settings: widget.settingsService!,
+                      catalog: widget.catalogService!,
+                      customers: widget.customerVehicleService!,
+                      isCurrent: currentOwner,
+                      onAuthorizationFailure: (error) =>
+                          controller.handleAuthorizationFailure(
+                            error,
+                            generation: generation,
+                          ),
                     );
                   }
                   if (settings.name == '/service-catalog' &&
