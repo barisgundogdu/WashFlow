@@ -95,6 +95,40 @@ public sealed class WorkOrderHttpPostgresTests(PostgresModelFixture fixture) : I
         await Json<WorkOrderView>(await client.PostAsJsonAsync($"{d.EmployeePath}/{order.Id}/stages/{order.Stages[stage].Id}/{action}", new WorkActionInput(request ?? Guid.NewGuid(), order.Version)));
 
     [PostgresFact]
+    public async Task EarlyStageStartHasSpecificConflictAndLeavesWorkUnchanged()
+    {
+        var clock = new Clock();
+        var morning = new DateTimeOffset(clock.Now.UtcDateTime.Date.AddHours(9), TimeSpan.Zero);
+        clock.Now = morning <= clock.Now ? morning : morning.AddDays(-1);
+        using var root = new ApiFactory();
+        using var api = Api(root, clock);
+        var d = await Seed(clock);
+        using var owner = Client(api, d.OwnerSession);
+        using var employee = Client(api, d.EmployeeSession);
+        using var unassigned = Client(api, d.OtherSession);
+        var order = await Json<WorkOrderView>(await owner.PostAsJsonAsync(d.Create, d.Input()));
+        var path = $"{d.EmployeePath}/{order.Id}/stages/{order.Stages[0].Id}/start";
+        var input = new WorkActionInput(Guid.NewGuid(), order.Version);
+
+        clock.Now = order.PlannedStartUtc.AddMinutes(-1);
+        // An employee who has no assigned stage must not learn whether the order exists.
+        await Fault(await unassigned.PostAsJsonAsync(path, input), HttpStatusCode.NotFound);
+        await Fault(await employee.PostAsJsonAsync(path, input), HttpStatusCode.Conflict, "plannedStartPending");
+
+        var unchanged = await Json<WorkOrderView>(await owner.GetAsync($"{d.Owner}/{order.Id}"));
+        Assert.Equal(order.Version, unchanged.Version);
+        Assert.Equal(new[] { "Ready", "Waiting" }, unchanged.Stages.Select(x => x.Status));
+        Assert.Null(unchanged.Stages[0].StartedAtUtc);
+        Assert.Equal(order.Events.Count, unchanged.Events.Count);
+
+        clock.Now = order.PlannedStartUtc;
+        var running = await Act(employee, d, unchanged, 0, "start", input.RequestId);
+        Assert.Equal("InProgress", running.Stages[0].Status);
+        var next = await Act(employee, d, running, 0, "complete");
+        Assert.Equal("Ready", next.Stages[1].Status);
+    }
+
+    [PostgresFact]
     public async Task EmployeeExecutesOrderedStagesWithPauseOverdueAuditAndSafeRetries()
     {
         var clock = new Clock(); using var root = new ApiFactory(); using var api = Api(root,clock); var d = await Seed(clock);

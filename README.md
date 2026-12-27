@@ -56,6 +56,11 @@ If the process, source fingerprint, port, volume or identity is inconsistent, st
 4. Approve the local codesign prompt only for your own identity. If iOS denies the initial launch, verify the developer under Settings → General → VPN & Device Management. Allow Local Network access for this development build. Relaunch from Flutter with the phone unlocked. A Debug app can depend on an attached debugger. Seeing an installed icon does not verify sign-in.
 5. The foreground HTTP bridge on the selected private address, port 5081, accepts one selected source address. It forwards approved API paths to loopback and never publishes PostgreSQL. Use a trusted private network and test accounts only. HTTP is unencrypted. Do not open firewall ports to the internet. End with Control-C in the phone terminal before `./washflow stop`. Recheck the network after an address change.
 
+A separately signed local iOS QA release can use the hotspot bridge without the Flutter debugger.
+The [transport policy](mobile/lib/core/network/README.md) describes the explicit build opt-in.
+The Mac must keep the verified API and single-client bridge running. If its hotspot IP changes,
+rebuild the signed QA copy for the newly verified origin. Use HTTPS for standard release builds.
+
 See [Flutter iOS setup](https://docs.flutter.dev/platform-integration/ios/setup), [Apple Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device/) and [local network privacy](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy).
 
 ## Scope limits

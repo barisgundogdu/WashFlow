@@ -114,7 +114,7 @@ public sealed class EfWorkOrderService(WashFlowDbContext db, TimeProvider clock)
     {
         var a = await db.Appointments.AsNoTracking().SingleAsync(x => x.BusinessId == b.Id && x.Id == order.AppointmentId, ct);
         var now = clock.GetUtcNow();
-        if (now < a.StartsAtUtc) Fail("invalidStatus", "Planlanan başlangıç saatini bekleyin.");
+        if (now < a.StartsAtUtc) Fail("plannedStartPending", "Planlanan başlangıç saatini bekleyin.");
         var start = new DateTimeOffset(now.UtcTicks - now.UtcTicks % TimeSpan.TicksPerMinute, TimeSpan.Zero);
         var remaining = stage.StartedAtUtc == null ? stage.EstimatedMinutes * 60000L :
             stage.EstimatedMinutes * 60000L - (long)((stage.PausedAtUtc ?? now) - stage.StartedAtUtc.Value).TotalMilliseconds + stage.PausedMilliseconds;

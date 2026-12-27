@@ -28,6 +28,18 @@ class IdentityTokens extends FakeSession implements AccessTokenProvider {
 }
 
 void main() {
+  test('early stage start explains that the planned time is still pending', () {
+    expect(
+      schedulingError(
+        SchedulingError(
+          code: AuthErrorCode.conflict,
+          reason: 'plannedStartPending',
+        ),
+      ),
+      'Planlanan başlangıç saatini bekleyin.',
+    );
+  });
+
   test(
     'identity change during token retrieval prevents sending request',
     () async {

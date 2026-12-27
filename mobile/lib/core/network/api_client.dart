@@ -26,6 +26,34 @@ class ApiException implements Exception {
   final ApiErrorCode code;
 }
 
+const _qaIosHotspotBuild = bool.fromEnvironment('WASHFLOW_QA_IOS_LAN_RELEASE');
+const _qaSessionScope = String.fromEnvironment('WASHFLOW_QA_SESSION_SCOPE');
+
+@visibleForTesting
+bool supportsApiOrigin(
+  Uri origin, {
+  required bool debug,
+  required bool qaIosRelease,
+}) {
+  if (!origin.hasAuthority ||
+      origin.host.isEmpty ||
+      origin.authority.contains('@') ||
+      origin.hasQuery ||
+      origin.hasFragment) {
+    return false;
+  }
+  if (origin.scheme == 'https') return true;
+  if (origin.scheme != 'http') return false;
+  if (debug) return true;
+  // The isolated iPhone hotspot uses one fixed bridge port. Ordinary release
+  // builds keep HTTPS even if their configured host is on a private network.
+  return qaIosRelease &&
+      origin.hasPort &&
+      origin.port == 5081 &&
+      (origin.path.isEmpty || origin.path == '/') &&
+      RegExp(r'^172\.20\.10\.(?:[2-9]|1[0-4])$').hasMatch(origin.host);
+}
+
 /// JSON transport only. Session storage/rotation and authorization stay outside.
 /// Requests never follow redirects or retry, including after a 401 or timeout.
 class ApiClient {
@@ -34,14 +62,19 @@ class ApiClient {
     http.Client? client,
     this.timeout = const Duration(seconds: 15),
   }) : _client = client ?? http.Client() {
-    if (!baseUrl.hasAuthority ||
-        baseUrl.host.isEmpty ||
-        baseUrl.userInfo.isNotEmpty ||
-        baseUrl.hasQuery ||
-        baseUrl.hasFragment ||
-        (baseUrl.scheme != 'https' &&
-            !(kDebugMode && baseUrl.scheme == 'http'))) {
-      throw ArgumentError('API URL must use HTTPS (HTTP is debug-only).');
+    if (!supportsApiOrigin(
+      baseUrl,
+      debug: kDebugMode,
+      qaIosRelease:
+          _qaIosHotspotBuild &&
+          _qaSessionScope.isNotEmpty &&
+          kReleaseMode &&
+          !kIsWeb &&
+          defaultTargetPlatform == TargetPlatform.iOS,
+    )) {
+      throw ArgumentError(
+        'API URL does not match the configured transport policy.',
+      );
     }
     if (timeout <= Duration.zero) {
       throw ArgumentError('API timeout must be positive.');

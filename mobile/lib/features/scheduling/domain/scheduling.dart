@@ -482,6 +482,7 @@ String schedulingError(AuthError e) {
     'areaInUse' ||
     'capacityInUse' => 'Mevcut randevular bu değişikliğe izin vermiyor.',
     'unsupportedStages' => 'Hizmetin aşama planını, toplam süresini ve çalışan sayısını kontrol edin.',
+    'plannedStartPending' => 'Planlanan başlangıç saatini bekleyin.',
     'invalidStatus' =>
       'Randevunun durumu bu işleme izin vermiyor. Güncel kaydı yükleyin.',
     _ => managementError(e),
